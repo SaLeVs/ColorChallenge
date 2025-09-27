@@ -129,7 +129,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2539356943768685842, guid: ff95627d7ff41834b9ddc618c28e1dfb, type: 3}
       propertyPath: originPoint.y
-      value: -2
+      value: -3
       objectReference: {fileID: 0}
     - target: {fileID: 3449896964603395755, guid: ff95627d7ff41834b9ddc618c28e1dfb, type: 3}
       propertyPath: m_LocalPosition.x
@@ -463,7 +463,6 @@ GameObject:
   - component: {fileID: 330585545}
   - component: {fileID: 330585544}
   - component: {fileID: 330585547}
-  - component: {fileID: 330585548}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -589,19 +588,6 @@ MonoBehaviour:
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
   m_Version: 2
---- !u!114 &330585548
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 330585543}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 066e445c386fddc4f9261f29fcf7eef1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::TestInputs
-  inputReader: {fileID: 11400000, guid: 9c5f180e0f0ea33459be3ea5021ce389, type: 2}
 --- !u!1 &410087039
 GameObject:
   m_ObjectHideFlags: 0
