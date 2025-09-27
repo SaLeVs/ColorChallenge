@@ -50,6 +50,38 @@
                 }
             ],
             "sceneName": "SampleScene"
+        },
+        {
+            "colors": [
+                {
+                    "objID": "GameScene_MANAGERS_0",
+                    "colorValue": "BFBF40FF"
+                },
+                {
+                    "objID": "GameScene_ENVORIMENT_4",
+                    "colorValue": "40BF40FF"
+                },
+                {
+                    "objID": "GameScene_CANVASES_7",
+                    "colorValue": "008080FF"
+                }
+            ],
+            "styles": [
+                {
+                    "objID": "GameScene_MANAGERS_0",
+                    "styleType": 1
+                },
+                {
+                    "objID": "GameScene_ENVORIMENT_4",
+                    "styleType": 1
+                },
+                {
+                    "objID": "GameScene_CANVASES_7",
+                    "styleType": 1
+                }
+            ],
+            "showComponents": [],
+            "sceneName": "GameScene"
         }
     ]
 }
