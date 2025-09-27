@@ -18,7 +18,6 @@ public class PlayerMovement : NetworkBehaviour
         if (!IsOwner) return;
 
         inputReader.OnMoveEvent += PlayerControls_OnMoveEvent;
-
     }
 
 
@@ -26,14 +25,12 @@ public class PlayerMovement : NetworkBehaviour
     {
         this._movementInput = movementInput.normalized;
         SendInputToServerRpc(this._movementInput);
-
     }
 
     [Rpc(SendTo.Server, RequireOwnership = false)]
     private void SendInputToServerRpc(Vector2 movementInput)
     {
         _serverMovementInput = movementInput;
-
     }
 
     private void FixedUpdate()
@@ -42,7 +39,6 @@ public class PlayerMovement : NetworkBehaviour
 
         Vector3 moveDirection = new Vector3(_serverMovementInput.x, 0f, _serverMovementInput.y);
         rb.MovePosition(rb.position + movementSpeed * Time.fixedDeltaTime * moveDirection);
-
     }
 
 
@@ -51,6 +47,5 @@ public class PlayerMovement : NetworkBehaviour
         if (!IsOwner) return;
 
         inputReader.OnMoveEvent -= PlayerControls_OnMoveEvent;
-
     }
 }
