@@ -10,7 +10,6 @@ public class PlayerDash : NetworkBehaviour
     
     [SerializeField] private float dashForce;
     [SerializeField] private float dashUpwardForce;
-    [SerializeField] private float dashDuration;
     [SerializeField] private float dashCooldown;
     
     private bool _isCooldownActive;

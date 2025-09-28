@@ -128,6 +128,14 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 2539356943768685842, guid: ff95627d7ff41834b9ddc618c28e1dfb, type: 3}
+      propertyPath: width
+      value: 50
+      objectReference: {fileID: 0}
+    - target: {fileID: 2539356943768685842, guid: ff95627d7ff41834b9ddc618c28e1dfb, type: 3}
+      propertyPath: length
+      value: 50
+      objectReference: {fileID: 0}
+    - target: {fileID: 2539356943768685842, guid: ff95627d7ff41834b9ddc618c28e1dfb, type: 3}
       propertyPath: originPoint.y
       value: -3
       objectReference: {fileID: 0}

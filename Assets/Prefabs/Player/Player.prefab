@@ -52,7 +52,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 589395650
+  GlobalObjectIdHash: 99622378
   InScenePlacedSourceGlobalObjectIdHash: 0
   DeferredDespawnTick: 0
   Ownership: 1
@@ -204,6 +204,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c081c4a70f303cd4f988ba574affc9b5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerDash
+  ShowTopMostFoldoutHeaderGroup: 1
+  inputReader: {fileID: 11400000, guid: 9c5f180e0f0ea33459be3ea5021ce389, type: 2}
+  rb: {fileID: 5000765923488125753}
+  orientation: {fileID: 2783072810644856875}
+  dashForce: 20
+  dashUpwardForce: 20
+  dashCooldown: 1
 --- !u!1 &4034100279649422880
 GameObject:
   m_ObjectHideFlags: 0
@@ -303,7 +310,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2783072810644856875}
   m_Layer: 0
-  m_Name: Direction
+  m_Name: Orientation
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
