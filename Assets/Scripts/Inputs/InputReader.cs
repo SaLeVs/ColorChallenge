@@ -10,6 +10,7 @@ public class InputReader : ScriptableObject, IPlayerActions
     public event Action<Vector2> OnMoveEvent;
     public event Action<bool> OnJumpEvent;  
     public event Action<bool> OnDashEvent;
+    public event Action<Vector2> OnCamMovementEvent;
     
     private PlayerControls playerControls;
     
@@ -63,6 +64,11 @@ public class InputReader : ScriptableObject, IPlayerActions
         {
             OnJumpEvent?.Invoke(false); 
         }
+    }
+
+    public void OnCamMovement(InputAction.CallbackContext context)
+    {
+        OnCamMovementEvent?.Invoke(context.ReadValue<Vector2>());
     }
 
     private void OnDisable()

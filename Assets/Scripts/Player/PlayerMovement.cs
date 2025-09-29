@@ -23,8 +23,8 @@ public class PlayerMovement : NetworkBehaviour
 
     private void PlayerControls_OnMoveEvent(Vector2 movementInput)
     {
-        this._movementInput = movementInput.normalized;
-        SendInputToServerRpc(this._movementInput);
+        _movementInput = movementInput.normalized;
+        SendInputToServerRpc(_movementInput);
     }
 
     [Rpc(SendTo.Server, RequireOwnership = false)]
