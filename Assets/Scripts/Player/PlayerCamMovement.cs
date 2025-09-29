@@ -1,29 +1,38 @@
+using System;
+using Unity.Cinemachine;
 using Unity.Netcode;
 using UnityEngine;
 
 public class PlayerCamMovement : NetworkBehaviour
 {
     [SerializeField] private InputReader inputReader;
+    [SerializeField] private Transform playerParent;
+    [SerializeField] private Transform playerGfx;
     [SerializeField] private Transform playerOrientation;
-
-    [SerializeField] private float sensitivityX;
-    [SerializeField] private float sensitivityY;
-
-    private float _xRotation;
-    private float _yRotation;
-
-    private float _mouseX;
-    private float _mouseY;
+    
+    [SerializeField] private float rotationSpeed;
     
     private Vector2 _camMovementInput;
     private Vector2 _serverCamMovementInput;
+    
+    private CinemachineVirtualCameraBase _cinemachineCamera;
     
     public override void OnNetworkSpawn()
     {
         if (!IsOwner) return;
         
-        inputReader.OnCamMovementEvent += InputReader_OnCamMovementEvent;
+        inputReader.OnMoveEvent += InputReader_OnCamMovementEvent;
+        _cinemachineCamera = FindFirstObjectByType<CinemachineVirtualCameraBase>();
         
+        if (_cinemachineCamera != null)
+        {
+            _cinemachineCamera.Follow = playerParent;
+            _cinemachineCamera.LookAt = playerParent;
+        }
+        else
+        {
+            Debug.LogError("No Cinemachine Virtual Camera found in the scene.");
+        }
     }
 
     private void InputReader_OnCamMovementEvent(Vector2 camMovementInput)
@@ -42,25 +51,23 @@ public class PlayerCamMovement : NetworkBehaviour
     {
         if (!IsServer) return;
 
-        _mouseX = _serverCamMovementInput.x * sensitivityX * Time.deltaTime;
-        _mouseY = _serverCamMovementInput.y * sensitivityY * Time.deltaTime;
-        
-        _yRotation += _mouseX;
-        _xRotation -= _mouseY;
-        
-        _xRotation = Mathf.Clamp(_xRotation, -90f, 90f);
-        
-        transform.rotation = Quaternion.Euler(_xRotation, _yRotation, 0f);
-        playerOrientation.rotation = Quaternion.Euler(0f, _yRotation, 0f);
-        
-        Debug.Log($"MouseX: {_mouseX}, MouseY: {_mouseY}, XRotation: {_xRotation}, YRotation: {_yRotation}");
+        Vector3 viewDir = playerParent.position - new Vector3(_cinemachineCamera.transform.position.x, playerParent.position.y, _cinemachineCamera.transform.position.z);
+        playerOrientation.forward = viewDir.normalized;
+
+
+        Vector3 inputDir = playerOrientation.forward * _serverCamMovementInput.y + playerOrientation.right * _serverCamMovementInput.x;
+
+        if (inputDir != Vector3.zero)
+            playerGfx.forward = Vector3.Slerp(playerGfx.forward, inputDir.normalized, Time.deltaTime * rotationSpeed);
+       
     }
 
     public override void OnNetworkDespawn()
     {
         if (!IsOwner) return;
         
-        inputReader.OnCamMovementEvent -= InputReader_OnCamMovementEvent;
+        inputReader.OnMoveEvent -= InputReader_OnCamMovementEvent;
+        _cinemachineCamera = null;
     }
 }
 
