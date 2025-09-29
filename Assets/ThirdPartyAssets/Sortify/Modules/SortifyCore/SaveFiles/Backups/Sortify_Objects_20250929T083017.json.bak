@@ -58,11 +58,11 @@
                     "colorValue": "BFBF40FF"
                 },
                 {
-                    "objID": "GameScene_ENVORIMENT_4",
+                    "objID": "GameScene_ENVORIMENT_5",
                     "colorValue": "40BF40FF"
                 },
                 {
-                    "objID": "GameScene_CANVASES_7",
+                    "objID": "GameScene_CANVASES_9",
                     "colorValue": "BF4040FF"
                 }
             ],
@@ -72,11 +72,11 @@
                     "styleType": 1
                 },
                 {
-                    "objID": "GameScene_ENVORIMENT_4",
+                    "objID": "GameScene_ENVORIMENT_5",
                     "styleType": 1
                 },
                 {
-                    "objID": "GameScene_CANVASES_7",
+                    "objID": "GameScene_CANVASES_9",
                     "styleType": 1
                 }
             ],
