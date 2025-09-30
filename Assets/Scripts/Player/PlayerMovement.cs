@@ -1,3 +1,4 @@
+using System;
 using Unity.Netcode;
 using UnityEngine;
 
@@ -7,8 +8,10 @@ public class PlayerMovement : NetworkBehaviour
     [SerializeField] private InputReader inputReader;
     [SerializeField] private Rigidbody rb;
     [SerializeField] private Transform orientation;
+    [SerializeField] private GroundCheck groundCheck;
     
     [SerializeField] private float movementSpeed;
+    [SerializeField] private float groundLinearDrag;
     
     private Vector2 _movementInput;
     private Vector2 _serverMovementInput;
@@ -19,8 +22,11 @@ public class PlayerMovement : NetworkBehaviour
         if (!IsOwner) return;
 
         inputReader.OnMoveEvent += PlayerControls_OnMoveEvent;
+        groundCheck.IsGrounded.OnValueChanged += GroundCheck_OnValueChanged;
         
     }
+
+    
 
 
     private void PlayerControls_OnMoveEvent(Vector2 movementInput)
@@ -34,14 +40,22 @@ public class PlayerMovement : NetworkBehaviour
     {
         _serverMovementInput = movementInput;
     }
+    
+    private void GroundCheck_OnValueChanged(bool previousValue, bool newValue)
+    {
+        if (!IsServer) return;
+
+        rb.linearDamping = newValue ? groundLinearDrag : 0f;
+    }
+    
 
     private void FixedUpdate()
     {
         if (!IsServer) return;
 
         _moveDirection = orientation.forward * _serverMovementInput.y + orientation.right * _serverMovementInput.x;
-        // rb.linearVelocity += _moveDirection * (movementSpeed * 10f * Time.fixedDeltaTime);
-        rb.AddForce(_moveDirection * (movementSpeed * 10f), ForceMode.Force);
+        rb.linearVelocity += _moveDirection * (movementSpeed * 10f * Time.fixedDeltaTime);
+        // rb.AddForce(_moveDirection * (movementSpeed * 10f), ForceMode.Force);
     }
 
 
@@ -50,5 +64,6 @@ public class PlayerMovement : NetworkBehaviour
         if (!IsOwner) return;
 
         inputReader.OnMoveEvent -= PlayerControls_OnMoveEvent;
+        groundCheck.IsGrounded.OnValueChanged -= GroundCheck_OnValueChanged;
     }
 }

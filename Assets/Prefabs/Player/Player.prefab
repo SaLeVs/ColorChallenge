@@ -430,13 +430,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GroundCheck
   ShowTopMostFoldoutHeaderGroup: 1
-  rb: {fileID: 5000765923488125753}
   groundCheck: {fileID: 4902134635819068106}
   whatIsGround:
     serializedVersion: 2
     m_Bits: 64
   height: 2
-  groundDrag: 5
 --- !u!114 &8271954838195923065
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -453,7 +451,9 @@ MonoBehaviour:
   inputReader: {fileID: 11400000, guid: 9c5f180e0f0ea33459be3ea5021ce389, type: 2}
   rb: {fileID: 5000765923488125753}
   orientation: {fileID: 2783072810644856875}
+  groundCheck: {fileID: 4278380876193921051}
   movementSpeed: 7
+  groundLinearDrag: 5
 --- !u!1 &4034100279649422880
 GameObject:
   m_ObjectHideFlags: 0
