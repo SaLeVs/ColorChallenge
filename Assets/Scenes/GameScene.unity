@@ -129,11 +129,15 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2539356943768685842, guid: ff95627d7ff41834b9ddc618c28e1dfb, type: 3}
       propertyPath: width
-      value: 50
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 2539356943768685842, guid: ff95627d7ff41834b9ddc618c28e1dfb, type: 3}
       propertyPath: length
-      value: 50
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 2539356943768685842, guid: ff95627d7ff41834b9ddc618c28e1dfb, type: 3}
+      propertyPath: cellSize
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 2539356943768685842, guid: ff95627d7ff41834b9ddc618c28e1dfb, type: 3}
       propertyPath: originPoint.y
@@ -547,7 +551,7 @@ Transform:
   m_GameObject: {fileID: 330585543}
   serializedVersion: 2
   m_LocalRotation: {x: 0.20106587, y: -0.000000014596849, z: 0.0000000029961156, w: 0.9795777}
-  m_LocalPosition: {x: 2.96221, y: -3.20438, z: 8.25886}
+  m_LocalPosition: {x: 0, y: 4, z: -7}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1072,7 +1076,7 @@ Canvas:
   serializedVersion: 3
   m_RenderMode: 1
   m_Camera: {fileID: 330585545}
-  m_PlaneDistance: 100
+  m_PlaneDistance: 1
   m_PixelPerfect: 0
   m_ReceivesEvents: 1
   m_OverrideSorting: 0
@@ -1082,7 +1086,7 @@ Canvas:
   m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 100
   m_TargetDisplay: 0
 --- !u!224 &1209474494
 RectTransform:

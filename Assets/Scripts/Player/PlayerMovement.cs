@@ -40,6 +40,7 @@ public class PlayerMovement : NetworkBehaviour
         if (!IsServer) return;
 
         _moveDirection = orientation.forward * _serverMovementInput.y + orientation.right * _serverMovementInput.x;
+        // rb.linearVelocity += _moveDirection * (movementSpeed * 10f * Time.fixedDeltaTime);
         rb.AddForce(_moveDirection * (movementSpeed * 10f), ForceMode.Force);
     }
 
