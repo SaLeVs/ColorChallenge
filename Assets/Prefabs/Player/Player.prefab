@@ -30,8 +30,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 923061112372360764}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.024242532, y: 0.20264935, z: 0.005018427, w: 0.9789384}
-  m_LocalPosition: {x: 0, y: 0.62550724, z: -2.9355373}
+  m_LocalRotation: {x: 0.07140704, y: 0.17795435, z: -0.012948564, w: 0.9813591}
+  m_LocalPosition: {x: 0, y: 2.25, z: -4}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -62,9 +62,9 @@ MonoBehaviour:
     CustomLookAtTarget: 1
   Lens:
     FieldOfView: 45
-    OrthographicSize: 5
-    NearClipPlane: 0.3
-    FarClipPlane: 1000
+    OrthographicSize: 10
+    NearClipPlane: 0.1
+    FarClipPlane: 5000
     Dutch: 0
     ModeOverride: 0
     PhysicalProperties:
@@ -92,10 +92,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3b5d7c088409d9a40b7b09aa707777f8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineOrbitalFollow
-  TargetOffset: {x: 0, y: 2, z: 0}
+  TargetOffset: {x: 0, y: 0, z: 0}
   TrackerSettings:
     BindingMode: 4
-    PositionDamping: {x: 0, y: 0, z: 0}
+    PositionDamping: {x: 1, y: 1, z: 1}
     AngularDampingMode: 0
     RotationDamping: {x: 1, y: 1, z: 1}
     QuaternionDamping: 1
@@ -104,14 +104,14 @@ MonoBehaviour:
   Orbits:
     Top:
       Radius: 2
-      Height: 1
+      Height: 5
     Center:
       Radius: 4
-      Height: 0
+      Height: 2.25
     Bottom:
-      Radius: 2
-      Height: -2
-    SplineCurvature: 0.3
+      Radius: 2.5
+      Height: 0.1
+    SplineCurvature: 0.5
   RecenteringTarget: 3
   HorizontalAxis:
     Value: 0
@@ -124,8 +124,8 @@ MonoBehaviour:
       Time: 2
     Restrictions: 0
   VerticalAxis:
-    Value: 0
-    Center: 0
+    Value: 17.5
+    Center: 17.5
     Range: {x: -10, y: 45}
     Wrap: 0
     Recentering:
