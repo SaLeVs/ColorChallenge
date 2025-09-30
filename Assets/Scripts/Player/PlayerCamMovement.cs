@@ -6,6 +6,7 @@ using UnityEngine;
 public class PlayerCamMovement : NetworkBehaviour
 {
     [SerializeField] private InputReader inputReader;
+    [SerializeField] private CinemachineVirtualCameraBase _cinemachineCamera;
     [SerializeField] private Transform playerParent;
     [SerializeField] private Transform playerGfx;
     [SerializeField] private Transform playerOrientation;
@@ -15,24 +16,14 @@ public class PlayerCamMovement : NetworkBehaviour
     private Vector2 _camMovementInput;
     private Vector2 _serverCamMovementInput;
     
-    private CinemachineVirtualCameraBase _cinemachineCamera;
+    
     
     public override void OnNetworkSpawn()
     {
         if (!IsOwner) return;
         
         inputReader.OnMoveEvent += InputReader_OnCamMovementEvent;
-        _cinemachineCamera = FindFirstObjectByType<CinemachineVirtualCameraBase>();
         
-        if (_cinemachineCamera != null)
-        {
-            _cinemachineCamera.Follow = playerParent;
-            _cinemachineCamera.LookAt = playerParent;
-        }
-        else
-        {
-            Debug.LogError("No Cinemachine Virtual Camera found in the scene.");
-        }
     }
 
     private void InputReader_OnCamMovementEvent(Vector2 camMovementInput)
