@@ -6,18 +6,20 @@ public class PlayerMovement : NetworkBehaviour
     
     [SerializeField] private InputReader inputReader;
     [SerializeField] private Rigidbody rb;
+    [SerializeField] private Transform orientation;
     
     [SerializeField] private float movementSpeed;
     
     private Vector2 _movementInput;
     private Vector2 _serverMovementInput;
-
+    private Vector3 _moveDirection;
 
     public override void OnNetworkSpawn()
     {
         if (!IsOwner) return;
 
         inputReader.OnMoveEvent += PlayerControls_OnMoveEvent;
+        
     }
 
 
@@ -37,8 +39,8 @@ public class PlayerMovement : NetworkBehaviour
     {
         if (!IsServer) return;
 
-        Vector3 moveDirection = new Vector3(_serverMovementInput.x, 0f, _serverMovementInput.y);
-        rb.MovePosition(rb.position + movementSpeed * Time.fixedDeltaTime * moveDirection);
+        _moveDirection = orientation.forward * _serverMovementInput.y + orientation.right * _serverMovementInput.x;
+        rb.AddForce(_moveDirection * (movementSpeed * 10f), ForceMode.Force);
     }
 
 
