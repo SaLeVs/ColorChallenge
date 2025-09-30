@@ -12,6 +12,7 @@ public class PlayerCamMovement : NetworkBehaviour
     [SerializeField] private Transform playerOrientation;
     
     [SerializeField] private float rotationSpeed;
+    [SerializeField] private int ownerCameraPriority = 15;
     
     private Vector2 _camMovementInput;
     private Vector2 _serverCamMovementInput;
@@ -23,6 +24,7 @@ public class PlayerCamMovement : NetworkBehaviour
         if (!IsOwner) return;
         
         inputReader.OnMoveEvent += InputReader_OnCamMovementEvent;
+        _cinemachineCamera.Priority = ownerCameraPriority;
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
     }
