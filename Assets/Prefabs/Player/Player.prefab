@@ -274,8 +274,8 @@ GameObject:
   - component: {fileID: 2585707542145046389}
   - component: {fileID: 896778772566904544}
   - component: {fileID: 5000765923488125753}
+  - component: {fileID: 4278380876193921051}
   - component: {fileID: 8271954838195923065}
-  - component: {fileID: 4493958099928772001}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -297,6 +297,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 5921608377242026768}
+  - {fileID: 4902134635819068106}
   - {fileID: 2783072810644856875}
   - {fileID: 1419540144999739350}
   m_Father: {fileID: 0}
@@ -313,7 +314,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 589395650
+  GlobalObjectIdHash: 99622378
   InScenePlacedSourceGlobalObjectIdHash: 0
   DeferredDespawnTick: 0
   Ownership: 1
@@ -416,6 +417,26 @@ Rigidbody:
   m_Interpolate: 1
   m_Constraints: 112
   m_CollisionDetection: 1
+--- !u!114 &4278380876193921051
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1544591811524114930}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f1fa52f504fec074ea53d32bc04c1523, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GroundCheck
+  ShowTopMostFoldoutHeaderGroup: 1
+  rb: {fileID: 5000765923488125753}
+  groundCheck: {fileID: 4902134635819068106}
+  whatIsGround:
+    serializedVersion: 2
+    m_Bits: 64
+  height: 2
+  groundDrag: 5
 --- !u!114 &8271954838195923065
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -432,26 +453,7 @@ MonoBehaviour:
   inputReader: {fileID: 11400000, guid: 9c5f180e0f0ea33459be3ea5021ce389, type: 2}
   rb: {fileID: 5000765923488125753}
   orientation: {fileID: 2783072810644856875}
-  movementSpeed: 6
---- !u!114 &4493958099928772001
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1544591811524114930}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c081c4a70f303cd4f988ba574affc9b5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerDash
-  ShowTopMostFoldoutHeaderGroup: 1
-  inputReader: {fileID: 11400000, guid: 9c5f180e0f0ea33459be3ea5021ce389, type: 2}
-  rb: {fileID: 5000765923488125753}
-  orientation: {fileID: 2783072810644856875}
-  dashForce: 20
-  dashUpwardForce: 20
-  dashCooldown: 1
+  movementSpeed: 7
 --- !u!1 &4034100279649422880
 GameObject:
   m_ObjectHideFlags: 0
@@ -610,6 +612,37 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 2, y: 2, z: 2}
   m_Center: {x: 0, y: 1, z: 0}
+--- !u!1 &5455512445483151730
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4902134635819068106}
+  m_Layer: 0
+  m_Name: GroundCheck
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4902134635819068106
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5455512445483151730}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 1, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8962117596692492650}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &7871067617012570812
 GameObject:
   m_ObjectHideFlags: 0
