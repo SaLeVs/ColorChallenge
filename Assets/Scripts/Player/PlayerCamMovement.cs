@@ -23,7 +23,8 @@ public class PlayerCamMovement : NetworkBehaviour
         if (!IsOwner) return;
         
         inputReader.OnMoveEvent += InputReader_OnCamMovementEvent;
-        
+        Cursor.lockState = CursorLockMode.Locked;
+        Cursor.visible = false;
     }
 
     private void InputReader_OnCamMovementEvent(Vector2 camMovementInput)
