@@ -7,6 +7,9 @@ public class PlayerCamMovement : NetworkBehaviour
 {
     [SerializeField] private InputReader inputReader;
     [SerializeField] private CinemachineVirtualCameraBase _cinemachineCamera;
+    
+    [SerializeField] private Transform combatLookAt;
+    
     [SerializeField] private Transform playerParent;
     [SerializeField] private Transform playerGfx;
     [SerializeField] private Transform playerOrientation;
@@ -45,15 +48,11 @@ public class PlayerCamMovement : NetworkBehaviour
     {
         if (!IsServer) return;
 
-        Vector3 viewDir = playerParent.position - new Vector3(_cinemachineCamera.transform.position.x, playerParent.position.y, _cinemachineCamera.transform.position.z);
+        Vector3 viewDir = combatLookAt.position - new Vector3(_cinemachineCamera.transform.position.x, combatLookAt.position.y, _cinemachineCamera.transform.position.z);
         playerOrientation.forward = viewDir.normalized;
-
-
-        Vector3 inputDir = playerOrientation.forward * _serverCamMovementInput.y + playerOrientation.right * _serverCamMovementInput.x;
-
-        if (inputDir != Vector3.zero)
-            playerGfx.forward = Vector3.Slerp(playerGfx.forward, inputDir.normalized, Time.deltaTime * rotationSpeed);
-       
+        
+        playerGfx.forward = viewDir.normalized;
+        
     }
 
     public override void OnNetworkDespawn()
