@@ -15,7 +15,12 @@ public class PlayerMovement : NetworkBehaviour
     
     private Vector2 _movementInput;
     private Vector2 _serverMovementInput;
+    
     private Vector3 _moveDirection;
+
+    private Vector3 _flatVelocity;
+    private Vector3 _limitedVelocity;
+    
 
     public override void OnNetworkSpawn()
     {
@@ -23,12 +28,9 @@ public class PlayerMovement : NetworkBehaviour
 
         inputReader.OnMoveEvent += PlayerControls_OnMoveEvent;
         groundCheck.IsGrounded.OnValueChanged += GroundCheck_OnValueChanged;
-        
     }
-
     
-
-
+    
     private void PlayerControls_OnMoveEvent(Vector2 movementInput)
     {
         _movementInput = movementInput.normalized;
@@ -40,15 +42,6 @@ public class PlayerMovement : NetworkBehaviour
     {
         _serverMovementInput = movementInput;
     }
-    
-    private void GroundCheck_OnValueChanged(bool previousValue, bool newValue)
-    {
-        if (!IsServer) return;
-
-        rb.linearDamping = newValue ? groundLinearDrag : 0f;
-    }
-    
-
     private void FixedUpdate()
     {
         if (!IsServer) return;
@@ -58,7 +51,32 @@ public class PlayerMovement : NetworkBehaviour
         // rb.AddForce(_moveDirection * (movementSpeed * 10f), ForceMode.Force);
     }
 
+    private void Update()
+    {
+        if (!IsServer) return;
+        
+        SpeedControl();
+    }
+    
+    
+    private void GroundCheck_OnValueChanged(bool previousValue, bool newValue)
+    {
+        if (!IsServer) return;
 
+        rb.linearDamping = newValue ? groundLinearDrag : 0f;
+    }
+
+    private void SpeedControl()
+    {
+        _flatVelocity = new Vector3(rb.linearVelocity.x, 0f, rb.linearVelocity.z);
+        
+        if(_flatVelocity.magnitude > movementSpeed)
+        {
+            _limitedVelocity = _flatVelocity.normalized * movementSpeed;
+            rb.linearVelocity = new Vector3(_limitedVelocity.x, rb.linearVelocity.y, _limitedVelocity.z);
+        }
+    }
+    
     public override void OnNetworkDespawn()
     {
         if (!IsOwner) return;
