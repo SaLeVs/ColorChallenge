@@ -113,7 +113,7 @@ MonoBehaviour:
       Radius: 3
       Height: -2
     SplineCurvature: 0.3
-  RecenteringTarget: 2
+  RecenteringTarget: 3
   HorizontalAxis:
     Value: 0
     Center: 0

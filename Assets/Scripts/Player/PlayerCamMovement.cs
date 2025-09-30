@@ -48,7 +48,7 @@ public class PlayerCamMovement : NetworkBehaviour
     {
         if (!IsServer) return;
 
-        Vector3 viewDir = combatLookAt.position - new Vector3(_cinemachineCamera.transform.position.x, combatLookAt.position.y, _cinemachineCamera.transform.position.z);
+        Vector3 viewDir = combatLookAt.position - new Vector3(Camera.main.transform.position.x, combatLookAt.position.y, Camera.main.transform.position.z);
         playerOrientation.forward = viewDir.normalized;
         
         playerGfx.forward = viewDir.normalized;
