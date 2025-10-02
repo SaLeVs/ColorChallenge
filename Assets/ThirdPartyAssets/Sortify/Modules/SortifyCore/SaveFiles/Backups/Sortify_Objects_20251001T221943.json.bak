@@ -88,6 +88,12 @@
             ],
             "showComponents": [],
             "sceneName": "GameScene"
+        },
+        {
+            "colors": [],
+            "styles": [],
+            "showComponents": [],
+            "sceneName": "FreeLook Deoccluder"
         }
     ]
 }

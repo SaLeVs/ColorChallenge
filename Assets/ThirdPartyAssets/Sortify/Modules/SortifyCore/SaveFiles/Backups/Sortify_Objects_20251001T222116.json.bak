@@ -52,12 +52,6 @@
             "sceneName": "SampleScene"
         },
         {
-            "colors": [],
-            "styles": [],
-            "showComponents": [],
-            "sceneName": "ThirdPersonWithAimMode"
-        },
-        {
             "colors": [
                 {
                     "objID": "GameScene_MANAGERS_0",
@@ -88,6 +82,18 @@
             ],
             "showComponents": [],
             "sceneName": "GameScene"
+        },
+        {
+            "colors": [],
+            "styles": [],
+            "showComponents": [],
+            "sceneName": "FreeLook Deoccluder"
+        },
+        {
+            "colors": [],
+            "styles": [],
+            "showComponents": [],
+            "sceneName": "ThirdPersonWithAimMode"
         }
     ]
 }
