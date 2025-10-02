@@ -27,7 +27,9 @@ public class PlayerCamMovement : NetworkBehaviour
         if (!IsOwner) return;
         
         inputReader.OnMoveEvent += InputReader_OnCamMovementEvent;
+        
         _cinemachineCamera.Priority = ownerCameraPriority;
+        
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
     }
@@ -47,7 +49,8 @@ public class PlayerCamMovement : NetworkBehaviour
     private void Update()
     {
         if (!IsServer) return;
-
+        
+        
         Vector3 viewDir = combatLookAt.position - new Vector3(Camera.main.transform.position.x, combatLookAt.position.y, Camera.main.transform.position.z);
         playerOrientation.forward = viewDir.normalized;
         

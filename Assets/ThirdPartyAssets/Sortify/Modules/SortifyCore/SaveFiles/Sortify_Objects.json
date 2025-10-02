@@ -52,6 +52,12 @@
             "sceneName": "SampleScene"
         },
         {
+            "colors": [],
+            "styles": [],
+            "showComponents": [],
+            "sceneName": "FreeLook Deoccluder"
+        },
+        {
             "colors": [
                 {
                     "objID": "GameScene_MANAGERS_0",
@@ -82,12 +88,6 @@
             ],
             "showComponents": [],
             "sceneName": "GameScene"
-        },
-        {
-            "colors": [],
-            "styles": [],
-            "showComponents": [],
-            "sceneName": "FreeLook Deoccluder"
         },
         {
             "colors": [],

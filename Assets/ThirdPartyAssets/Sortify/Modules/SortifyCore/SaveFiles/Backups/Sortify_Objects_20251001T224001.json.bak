@@ -55,6 +55,12 @@
             "colors": [],
             "styles": [],
             "showComponents": [],
+            "sceneName": "FreeLook Deoccluder"
+        },
+        {
+            "colors": [],
+            "styles": [],
+            "showComponents": [],
             "sceneName": "ThirdPersonWithAimMode"
         },
         {
@@ -88,12 +94,6 @@
             ],
             "showComponents": [],
             "sceneName": "GameScene"
-        },
-        {
-            "colors": [],
-            "styles": [],
-            "showComponents": [],
-            "sceneName": "FreeLook Deoccluder"
         }
     ]
 }

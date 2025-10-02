@@ -394,8 +394,9 @@ GameObject:
   - component: {fileID: 8223099980335837073}
   - component: {fileID: 5146335835670086228}
   - component: {fileID: 1399116794519961684}
-  - component: {fileID: 208991816531758032}
+  - component: {fileID: 6902685031304071226}
   - component: {fileID: 5511145285290841737}
+  - component: {fileID: 1253821706662798477}
   m_Layer: 0
   m_Name: CinemachineCamera
   m_TagString: Untagged
@@ -412,7 +413,7 @@ Transform:
   m_GameObject: {fileID: 5217964138106473134}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0.0000000014901161, z: 0, w: 1}
-  m_LocalPosition: {x: 0.8, y: 0.8000001, z: -4}
+  m_LocalPosition: {x: 2, y: 2.2, z: -4}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -474,7 +475,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineThirdPersonFollow
   Damping: {x: 0.1, y: 0.5, z: 0.3}
-  ShoulderOffset: {x: 0.8, y: -0.4, z: 0}
+  ShoulderOffset: {x: 2, y: 1, z: 0}
   VerticalArmLength: 1.2
   CameraSide: 1
   CameraDistance: 4
@@ -487,7 +488,7 @@ MonoBehaviour:
     CameraRadius: 0.2
     DampingIntoCollision: 0
     DampingFromCollision: 0.5
---- !u!114 &208991816531758032
+--- !u!114 &6902685031304071226
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -496,26 +497,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 5217964138106473134}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f38bda98361e1de48a4ca2bd86ea3c17, type: 3}
+  m_Script: {fileID: 11500000, guid: 4afa82ae3200b82408d605c3dbdd1e38, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineRotationComposer
-  Composition:
-    ScreenPosition: {x: 0, y: 0}
-    DeadZone:
-      Enabled: 0
-      Size: {x: 0.2, y: 0.2}
-    HardLimits:
-      Enabled: 0
-      Size: {x: 0.8, y: 0.8}
-      Offset: {x: 0, y: 0}
-  CenterOnActivate: 1
-  TargetOffset: {x: 0, y: 0, z: 0}
-  Damping: {x: 0, y: 0}
-  Lookahead:
-    Enabled: 0
-    Time: 0
-    Smoothing: 0
-    IgnoreY: 0
+  m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineRotateWithFollowTarget
+  Damping: 0
 --- !u!114 &5511145285290841737
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -534,6 +519,27 @@ MonoBehaviour:
   IgnoreTag: 
   AimDistance: 200
   NoiseCancellation: 1
+--- !u!114 &1253821706662798477
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5217964138106473134}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1924fb6413169064eaa5a7f1da15d480, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerCamMovement
+  ShowTopMostFoldoutHeaderGroup: 1
+  inputReader: {fileID: 11400000, guid: 9c5f180e0f0ea33459be3ea5021ce389, type: 2}
+  _cinemachineCamera: {fileID: 5146335835670086228}
+  combatLookAt: {fileID: 4860858340811828797}
+  playerParent: {fileID: 8962117596692492650}
+  playerGfx: {fileID: 5921608377242026768}
+  playerOrientation: {fileID: 2783072810644856875}
+  rotationSpeed: 15
+  ownerCameraPriority: 15
 --- !u!1 &5455512445483151730
 GameObject:
   m_ObjectHideFlags: 0
