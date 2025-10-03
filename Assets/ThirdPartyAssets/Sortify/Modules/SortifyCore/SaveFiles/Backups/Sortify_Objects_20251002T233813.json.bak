@@ -64,6 +64,12 @@
             "sceneName": "ThirdPersonWithAimMode"
         },
         {
+            "colors": [],
+            "styles": [],
+            "showComponents": [],
+            "sceneName": "ThirdPersonWithRoadieRun"
+        },
+        {
             "colors": [
                 {
                     "objID": "GameScene_MANAGERS_0",
