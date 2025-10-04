@@ -1,12 +1,6 @@
 {
     "objectsData": [
         {
-            "colors": [],
-            "styles": [],
-            "showComponents": [],
-            "sceneName": "Demo3DShader"
-        },
-        {
             "colors": [
                 {
                     "objID": "SampleScene_MANAGERS_0",
@@ -55,7 +49,19 @@
             "colors": [],
             "styles": [],
             "showComponents": [],
-            "sceneName": "FreeLook Deoccluder"
+            "sceneName": "Demo"
+        },
+        {
+            "colors": [],
+            "styles": [],
+            "showComponents": [],
+            "sceneName": "Prototype Map"
+        },
+        {
+            "colors": [],
+            "styles": [],
+            "showComponents": [],
+            "sceneName": "ThirdPersonWithRoadieRun"
         },
         {
             "colors": [],
@@ -67,7 +73,85 @@
             "colors": [],
             "styles": [],
             "showComponents": [],
-            "sceneName": "ThirdPersonWithRoadieRun"
+            "sceneName": "SplitScreenCar"
+        },
+        {
+            "colors": [],
+            "styles": [],
+            "showComponents": [],
+            "sceneName": "RunningRace"
+        },
+        {
+            "colors": [],
+            "styles": [],
+            "showComponents": [],
+            "sceneName": "MixingCamera"
+        },
+        {
+            "colors": [],
+            "styles": [],
+            "showComponents": [],
+            "sceneName": "Lock-on Target"
+        },
+        {
+            "colors": [],
+            "styles": [],
+            "showComponents": [],
+            "sceneName": "Impulse Wave"
+        },
+        {
+            "colors": [],
+            "styles": [],
+            "showComponents": [],
+            "sceneName": "FreeLook on Spherical Surface"
+        },
+        {
+            "colors": [],
+            "styles": [],
+            "showComponents": [],
+            "sceneName": "FreeLook Deoccluder"
+        },
+        {
+            "colors": [],
+            "styles": [],
+            "showComponents": [],
+            "sceneName": "FlyAround"
+        },
+        {
+            "colors": [],
+            "styles": [],
+            "showComponents": [],
+            "sceneName": "Cutscene"
+        },
+        {
+            "colors": [],
+            "styles": [],
+            "showComponents": [],
+            "sceneName": "Custom Blends"
+        },
+        {
+            "colors": [],
+            "styles": [],
+            "showComponents": [],
+            "sceneName": "ClearShot"
+        },
+        {
+            "colors": [],
+            "styles": [],
+            "showComponents": [],
+            "sceneName": "Brain Update Modes"
+        },
+        {
+            "colors": [],
+            "styles": [],
+            "showComponents": [],
+            "sceneName": "Demo3DShader"
+        },
+        {
+            "colors": [],
+            "styles": [],
+            "showComponents": [],
+            "sceneName": "Playground"
         },
         {
             "colors": [
