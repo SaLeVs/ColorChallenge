@@ -8,8 +8,6 @@ public class PlayerCamMovement : NetworkBehaviour
     [SerializeField] private InputReader inputReader;
     [SerializeField] private CinemachineVirtualCameraBase _cinemachineCamera;
     
-    [SerializeField] private Transform combatLookAt;
-    
     [SerializeField] private Transform playerParent;
     [SerializeField] private Transform playerGfx;
     [SerializeField] private Transform playerOrientation;
@@ -48,10 +46,10 @@ public class PlayerCamMovement : NetworkBehaviour
 
     private void Update()
     {
-        if (!IsServer) return;
+        if (!IsOwner) return; 
         
+        Vector3 viewDir = playerParent.position - new Vector3(Camera.main.transform.position.x, playerParent.position.y, Camera.main.transform.position.z);
         
-        Vector3 viewDir = combatLookAt.position - new Vector3(Camera.main.transform.position.x, combatLookAt.position.y, Camera.main.transform.position.z);
         playerOrientation.forward = viewDir.normalized;
         
         playerGfx.forward = viewDir.normalized;
