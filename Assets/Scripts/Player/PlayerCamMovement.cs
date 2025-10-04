@@ -10,6 +10,7 @@ public class PlayerCamMovement : NetworkBehaviour
     
     [SerializeField] private Transform playerGfx;
     [SerializeField] private Transform playerOrientation;
+    [SerializeField] private Transform cameraPivot;
     
     [SerializeField] private float rotationSpeed;
     [SerializeField] private int ownerCameraPriority = 15;
@@ -45,13 +46,14 @@ public class PlayerCamMovement : NetworkBehaviour
     {
         if (!IsOwner) return; 
         
-        yaw += _camMovementInput.x * sensitivity;
-        pitch -= _camMovementInput.y * sensitivity;
-        
+        yaw += _camMovementInput.x * sensitivity * rotationSpeed * Time.deltaTime;
+        pitch -= _camMovementInput.y * sensitivity * rotationSpeed * Time.deltaTime;
+
         pitch = Mathf.Clamp(pitch, pitchMin, pitchMax);
         
         playerOrientation.rotation = Quaternion.Euler(0f, yaw, 0f);
-        _cinemachineCamera.Follow.rotation = Quaternion.Euler(pitch, yaw, 0f);
+        
+        cameraPivot.rotation = Quaternion.Euler(pitch, yaw, 0f);
         
         playerGfx.forward = playerOrientation.forward;
         
