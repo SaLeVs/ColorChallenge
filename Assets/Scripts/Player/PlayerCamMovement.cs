@@ -8,23 +8,27 @@ public class PlayerCamMovement : NetworkBehaviour
     [SerializeField] private InputReader inputReader;
     [SerializeField] private CinemachineVirtualCameraBase _cinemachineCamera;
     
-    [SerializeField] private Transform playerParent;
     [SerializeField] private Transform playerGfx;
     [SerializeField] private Transform playerOrientation;
     
     [SerializeField] private float rotationSpeed;
     [SerializeField] private int ownerCameraPriority = 15;
+
+    [SerializeField] private float sensitivity = 1.5f;
+    [SerializeField] private float pitchMin = -40f;
+    [SerializeField] private float pitchMax = 80f;
+
+    private float yaw;
+    private float pitch;
     
     private Vector2 _camMovementInput;
-    private Vector2 _serverCamMovementInput;
-    
     
     
     public override void OnNetworkSpawn()
     {
         if (!IsOwner) return;
         
-        inputReader.OnMoveEvent += InputReader_OnCamMovementEvent;
+        inputReader.OnCamMovementEvent += InputReader_OnCamMovementEvent;
         
         _cinemachineCamera.Priority = ownerCameraPriority;
         
@@ -35,24 +39,21 @@ public class PlayerCamMovement : NetworkBehaviour
     private void InputReader_OnCamMovementEvent(Vector2 camMovementInput)
     {
        _camMovementInput = camMovementInput;
-       SendInputToServerRpc(_camMovementInput);
-    }
-
-    [Rpc(SendTo.Server, RequireOwnership = false)]
-    private void SendInputToServerRpc(Vector2 movementInput)
-    {
-        _serverCamMovementInput = movementInput;
     }
 
     private void Update()
     {
         if (!IsOwner) return; 
         
-        Vector3 viewDir = playerParent.position - new Vector3(Camera.main.transform.position.x, playerParent.position.y, Camera.main.transform.position.z);
+        yaw += _camMovementInput.x * sensitivity;
+        pitch -= _camMovementInput.y * sensitivity;
         
-        playerOrientation.forward = viewDir.normalized;
+        pitch = Mathf.Clamp(pitch, pitchMin, pitchMax);
         
-        playerGfx.forward = viewDir.normalized;
+        playerOrientation.rotation = Quaternion.Euler(0f, yaw, 0f);
+        _cinemachineCamera.Follow.rotation = Quaternion.Euler(pitch, yaw, 0f);
+        
+        playerGfx.forward = playerOrientation.forward;
         
     }
 
@@ -60,7 +61,7 @@ public class PlayerCamMovement : NetworkBehaviour
     {
         if (!IsOwner) return;
         
-        inputReader.OnMoveEvent -= InputReader_OnCamMovementEvent;
+        inputReader.OnCamMovementEvent -= InputReader_OnCamMovementEvent;
         _cinemachineCamera = null;
     }
 }

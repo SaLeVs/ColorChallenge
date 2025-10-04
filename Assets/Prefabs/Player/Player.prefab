@@ -13,8 +13,8 @@ GameObject:
   - component: {fileID: 2585707542145046389}
   - component: {fileID: 896778772566904544}
   - component: {fileID: 5000765923488125753}
-  - component: {fileID: 4278380876193921051}
   - component: {fileID: 8271954838195923065}
+  - component: {fileID: 4278380876193921051}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -53,7 +53,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 3125748891
+  GlobalObjectIdHash: 99622378
   InScenePlacedSourceGlobalObjectIdHash: 589395650
   DeferredDespawnTick: 0
   Ownership: 1
@@ -156,24 +156,6 @@ Rigidbody:
   m_Interpolate: 1
   m_Constraints: 112
   m_CollisionDetection: 1
---- !u!114 &4278380876193921051
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1544591811524114930}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f1fa52f504fec074ea53d32bc04c1523, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GroundCheck
-  ShowTopMostFoldoutHeaderGroup: 1
-  groundCheck: {fileID: 4902134635819068106}
-  whatIsGround:
-    serializedVersion: 2
-    m_Bits: 64
-  height: 2
 --- !u!114 &8271954838195923065
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -193,6 +175,24 @@ MonoBehaviour:
   groundCheck: {fileID: 4278380876193921051}
   movementSpeed: 7
   groundLinearDrag: 5
+--- !u!114 &4278380876193921051
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1544591811524114930}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f1fa52f504fec074ea53d32bc04c1523, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GroundCheck
+  ShowTopMostFoldoutHeaderGroup: 1
+  groundCheck: {fileID: 4902134635819068106}
+  whatIsGround:
+    serializedVersion: 2
+    m_Bits: 64
+  height: 2
 --- !u!1 &4034100279649422880
 GameObject:
   m_ObjectHideFlags: 0
@@ -501,12 +501,13 @@ MonoBehaviour:
   ShowTopMostFoldoutHeaderGroup: 1
   inputReader: {fileID: 11400000, guid: 9c5f180e0f0ea33459be3ea5021ce389, type: 2}
   _cinemachineCamera: {fileID: 5146335835670086228}
-  combatLookAt: {fileID: 4860858340811828797}
-  playerParent: {fileID: 8962117596692492650}
   playerGfx: {fileID: 5921608377242026768}
   playerOrientation: {fileID: 2783072810644856875}
   rotationSpeed: 15
   ownerCameraPriority: 15
+  sensitivity: 1.5
+  pitchMin: -40
+  pitchMax: 80
 --- !u!1 &5455512445483151730
 GameObject:
   m_ObjectHideFlags: 0
