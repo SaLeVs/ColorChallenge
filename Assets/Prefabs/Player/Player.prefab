@@ -504,8 +504,10 @@ MonoBehaviour:
   gfx: {fileID: 5921608377242026768}
   ownerCameraPriority: 15
   cinemachineCameraTarget: {fileID: 1651834494849962232}
-  topClamp: 50
-  bottomClamp: -10
+  sensitivityX: 2
+  sensitivityY: 2
+  topClamp: 10
+  bottomClamp: 0
   cameraAngleOverride: 0
   lockCameraPosition: 0
 --- !u!1 &5455512445483151730

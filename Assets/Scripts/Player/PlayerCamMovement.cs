@@ -10,6 +10,8 @@ public class PlayerCamMovement : NetworkBehaviour
     [SerializeField] private int ownerCameraPriority;
     
     [SerializeField] private GameObject cinemachineCameraTarget;
+    [SerializeField] private float sensitivityX = 1.0f;
+    [SerializeField] private float sensitivityY = 1.0f;
     [SerializeField] private float topClamp = 70.0f;
     [SerializeField] private float bottomClamp = -30.0f;
     [SerializeField] private float cameraAngleOverride;
@@ -46,8 +48,8 @@ public class PlayerCamMovement : NetworkBehaviour
         
         if (_camMovementInput.sqrMagnitude >= Threshold && !lockCameraPosition)
         {
-            _yaw += _camMovementInput.x;
-            _pitch += _camMovementInput.y;
+            _yaw += _camMovementInput.x * sensitivityX * Time.deltaTime;
+            _pitch -= _camMovementInput.y * sensitivityY * Time.deltaTime;
         }
         
         _yaw = ClampAngle(_yaw, float.MinValue, float.MaxValue);
