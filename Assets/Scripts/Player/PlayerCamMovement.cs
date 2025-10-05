@@ -1,4 +1,3 @@
-using System;
 using Unity.Cinemachine;
 using Unity.Netcode;
 using UnityEngine;
@@ -6,21 +5,18 @@ using UnityEngine;
 public class PlayerCamMovement : NetworkBehaviour
 {
     [SerializeField] private InputReader inputReader;
-    [SerializeField] private CinemachineVirtualCameraBase _cinemachineCamera;
+    [SerializeField] private CinemachineVirtualCameraBase cinemachineCamera;
+    [SerializeField] private int ownerCameraPriority;
     
-    [SerializeField] private Transform playerGfx;
-    [SerializeField] private Transform playerOrientation;
-    [SerializeField] private Transform cameraPivot;
+    [SerializeField] private GameObject cinemachineCameraTarget;
+    [SerializeField] private float topClamp = 70.0f;
+    [SerializeField] private float bottomClamp = -30.0f;
+    [SerializeField] private float cameraAngleOverride;
+    [SerializeField] private bool lockCameraPosition;
     
-    [SerializeField] private float rotationSpeed;
-    [SerializeField] private int ownerCameraPriority = 15;
-
-    [SerializeField] private float sensitivity = 1.5f;
-    [SerializeField] private float pitchMin = -40f;
-    [SerializeField] private float pitchMax = 80f;
-
-    private float yaw;
-    private float pitch;
+    private float _yaw;
+    private float _pitch;
+    private const float Threshold = 0.01f;
     
     private Vector2 _camMovementInput;
     
@@ -29,9 +25,10 @@ public class PlayerCamMovement : NetworkBehaviour
     {
         if (!IsOwner) return;
         
-        inputReader.OnCamMovementEvent += InputReader_OnCamMovementEvent;
         
-        _cinemachineCamera.Priority = ownerCameraPriority;
+        inputReader.OnCamMovementEvent += InputReader_OnCamMovementEvent;
+        _yaw = cinemachineCameraTarget.transform.rotation.eulerAngles.y;
+        cinemachineCamera.Priority = ownerCameraPriority;
         
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
@@ -42,21 +39,28 @@ public class PlayerCamMovement : NetworkBehaviour
        _camMovementInput = camMovementInput;
     }
 
-    private void Update()
+    private void LateUpdate()
     {
         if (!IsOwner) return; 
         
-        yaw += _camMovementInput.x * sensitivity * rotationSpeed * Time.deltaTime;
-        pitch -= _camMovementInput.y * sensitivity * rotationSpeed * Time.deltaTime;
-
-        pitch = Mathf.Clamp(pitch, pitchMin, pitchMax);
+        if (_camMovementInput.sqrMagnitude >= Threshold && !lockCameraPosition)
+        {
+            _yaw += _camMovementInput.x;
+            _pitch += _camMovementInput.y;
+        }
         
-        playerOrientation.rotation = Quaternion.Euler(0f, yaw, 0f);
+        _yaw = ClampAngle(_yaw, float.MinValue, float.MaxValue);
+        _pitch = ClampAngle(_pitch, bottomClamp, topClamp);
         
-        cameraPivot.rotation = Quaternion.Euler(pitch, yaw, 0f);
+        cinemachineCameraTarget.transform.rotation = Quaternion.Euler(_pitch + cameraAngleOverride, _yaw, 0.0f);
         
-        playerGfx.forward = playerOrientation.forward;
-        
+    }
+    
+    private static float ClampAngle(float lfAngle, float lfMin, float lfMax)
+    {
+        if (lfAngle < -360f) lfAngle += 360f;
+        if (lfAngle > 360f) lfAngle -= 360f;
+        return Mathf.Clamp(lfAngle, lfMin, lfMax);
     }
 
     public override void OnNetworkDespawn()
@@ -64,7 +68,7 @@ public class PlayerCamMovement : NetworkBehaviour
         if (!IsOwner) return;
         
         inputReader.OnCamMovementEvent -= InputReader_OnCamMovementEvent;
-        _cinemachineCamera = null;
+        cinemachineCamera = null;
     }
 }
 

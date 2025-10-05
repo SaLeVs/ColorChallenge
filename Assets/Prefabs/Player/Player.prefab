@@ -482,8 +482,8 @@ MonoBehaviour:
     Enabled: 1
     CollisionFilter:
       serializedVersion: 2
-      m_Bits: 193
-    IgnoreTag: 
+      m_Bits: 1
+    IgnoreTag: Player
     CameraRadius: 0.2
     DampingIntoCollision: 0
     DampingFromCollision: 0.5
@@ -501,15 +501,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerCamMovement
   ShowTopMostFoldoutHeaderGroup: 1
   inputReader: {fileID: 11400000, guid: 9c5f180e0f0ea33459be3ea5021ce389, type: 2}
-  _cinemachineCamera: {fileID: 5146335835670086228}
-  playerGfx: {fileID: 5921608377242026768}
-  playerOrientation: {fileID: 2783072810644856875}
-  cameraPivot: {fileID: 6481873890671623662}
-  rotationSpeed: 5
+  cinemachineCamera: {fileID: 5146335835670086228}
   ownerCameraPriority: 15
-  sensitivity: 1
-  pitchMin: -40
-  pitchMax: 80
+  cinemachineCameraTarget: {fileID: 1651834494849962232}
+  topClamp: 70
+  bottomClamp: -30
+  cameraAngleOverride: 0
+  lockCameraPosition: 0
 --- !u!1 &5455512445483151730
 GameObject:
   m_ObjectHideFlags: 0
