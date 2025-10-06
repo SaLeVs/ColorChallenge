@@ -11,11 +11,13 @@ public class PlayerMovement : NetworkBehaviour
     
     [SerializeField] private float movementSpeed;
     [SerializeField] private float groundLinearDrag;
+    [SerializeField] private float airMovementSpeedMultiplier;
     
     private Vector2 _movementInput;
     private Vector2 _serverMovementInput;
     
     private Vector3 _moveDirection;
+    private bool _isPlayerGrounded;
     
 
     public override void OnNetworkSpawn()
@@ -44,8 +46,17 @@ public class PlayerMovement : NetworkBehaviour
         if (!IsServer) return;
 
         _moveDirection = orientation.forward * _serverMovementInput.y + orientation.right * _serverMovementInput.x;
-        rb.linearVelocity += _moveDirection * (movementSpeed * 10f * Time.fixedDeltaTime);
-        // rb.AddForce(_moveDirection * (movementSpeed * 10f), ForceMode.Force);
+        
+        if (_isPlayerGrounded)
+        {
+            rb.linearVelocity += _moveDirection * (movementSpeed * 10f * Time.fixedDeltaTime);
+            // rb.AddForce(_moveDirection * (movementSpeed * 10f), ForceMode.Force); 
+        }
+        else
+        {
+            rb.linearVelocity += _moveDirection * (movementSpeed * 10f * airMovementSpeedMultiplier * Time.fixedDeltaTime);
+        }
+        
     }
     
     
@@ -54,6 +65,7 @@ public class PlayerMovement : NetworkBehaviour
         if (!IsServer) return;
 
         rb.linearDamping = newValue ? groundLinearDrag : 0f;
+        _isPlayerGrounded = newValue;
     }
     
     

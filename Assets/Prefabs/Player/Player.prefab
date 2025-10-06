@@ -177,6 +177,7 @@ MonoBehaviour:
   groundCheck: {fileID: 4278380876193921051}
   movementSpeed: 7
   groundLinearDrag: 5
+  airMovementSpeedMultiplier: 0.4
 --- !u!114 &68451943997723319
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -226,7 +227,7 @@ MonoBehaviour:
   rb: {fileID: 5000765923488125753}
   groundCheck: {fileID: 4278380876193921051}
   inputReader: {fileID: 11400000, guid: 9c5f180e0f0ea33459be3ea5021ce389, type: 2}
-  jumpForce: 10
+  jumpForce: 5
 --- !u!1 &1651834494849962232
 GameObject:
   m_ObjectHideFlags: 0
