@@ -10,6 +10,7 @@ public class InputReader : ScriptableObject, IPlayerActions
     public event Action<Vector2> OnMoveEvent;
     public event Action<bool> OnJumpEvent;  
     public event Action<bool> OnDashEvent;
+    public event Action<bool> OnSprintEvent;
     public event Action<Vector2> OnCamMovementEvent;
     
     private PlayerControls playerControls;
@@ -51,6 +52,18 @@ public class InputReader : ScriptableObject, IPlayerActions
         else if (context.canceled)
         {
             OnDashEvent?.Invoke(false);
+        }
+    }
+
+    public void OnSprint(InputAction.CallbackContext context)
+    {
+        if (context.started || context.performed)
+        {
+            OnSprintEvent?.Invoke(true);
+        }
+        else if (context.canceled)
+        {
+            OnSprintEvent?.Invoke(false);
         }
     }
 

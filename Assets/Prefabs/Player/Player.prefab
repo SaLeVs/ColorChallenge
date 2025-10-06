@@ -175,7 +175,8 @@ MonoBehaviour:
   rb: {fileID: 5000765923488125753}
   orientation: {fileID: 5921608377242026768}
   groundCheck: {fileID: 4278380876193921051}
-  movementSpeed: 7
+  walkSpeed: 7
+  sprintSpeed: 10
   groundLinearDrag: 5
   airMovementSpeedMultiplier: 0.4
 --- !u!114 &68451943997723319
@@ -191,7 +192,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerSpeedController
   ShowTopMostFoldoutHeaderGroup: 1
-  maxSpeed: 7
+  maxSpeed: 10
   rb: {fileID: 5000765923488125753}
 --- !u!114 &4278380876193921051
 MonoBehaviour:
