@@ -74,13 +74,13 @@ public class PlayerMovement : NetworkBehaviour
         
         if (_isPlayerGrounded)
         {
-            rb.linearVelocity += _moveDirection * (_currentMovementSpeed * 10f * Time.fixedDeltaTime);
-            Debug.Log($"CurrentSpeed: {_currentMovementSpeed}, Server is sprinting: {_serverIsSprinting}");
-            // rb.AddForce(_moveDirection * (movementSpeed * 10f), ForceMode.Force); 
+            //rb.linearVelocity += _moveDirection * (_currentMovementSpeed * 10f * Time.fixedDeltaTime);
+            rb.AddForce(_moveDirection * (_currentMovementSpeed * 10f), ForceMode.Force); 
         }
         else
         {
-            rb.linearVelocity += _moveDirection * (_currentMovementSpeed * 10f * airMovementSpeedMultiplier * Time.fixedDeltaTime);
+            //rb.linearVelocity += _moveDirection * (_currentMovementSpeed * 10f * airMovementSpeedMultiplier * Time.fixedDeltaTime);
+            rb.AddForce(_moveDirection * (_currentMovementSpeed * 10f * airMovementSpeedMultiplier), ForceMode.Force); 
         }
     }
     
