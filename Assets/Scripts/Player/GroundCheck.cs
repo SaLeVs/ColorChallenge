@@ -14,7 +14,6 @@ public class GroundCheck : NetworkBehaviour
         if(!IsServer) return;
         
         IsGrounded.Value = Physics.Raycast(groundCheck.position, Vector3.down, height, whatIsGround);
-        
     }
     
 }
