@@ -48,11 +48,11 @@ public class PlayerCamMovement : NetworkBehaviour
         if (_camMovementInput.sqrMagnitude >= Threshold && !lockCameraPosition)
         {
             _yaw += _camMovementInput.x * sensitivityX;
-           // _pitch -= _camMovementInput.y * sensitivityY;
+            _pitch -= _camMovementInput.y * sensitivityY;
         }
         
         _yaw = ClampAngle(_yaw, float.MinValue, float.MaxValue);
-       // _pitch = ClampAngle(_pitch, bottomClamp, topClamp);
+        _pitch = ClampAngle(_pitch, bottomClamp, topClamp);
         
         cinemachineCameraTarget.transform.rotation = Quaternion.Euler(_pitch, _yaw, 0.0f);
         
