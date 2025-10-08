@@ -55,7 +55,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 589395650
+  GlobalObjectIdHash: 99622378
   InScenePlacedSourceGlobalObjectIdHash: 589395650
   DeferredDespawnTick: 0
   Ownership: 1
@@ -517,7 +517,7 @@ MonoBehaviour:
     Enabled: 1
     CollisionFilter:
       serializedVersion: 2
-      m_Bits: 1
+      m_Bits: 65
     IgnoreTag: Player
     CameraRadius: 0.15
     DampingIntoCollision: 0
@@ -542,9 +542,8 @@ MonoBehaviour:
   cinemachineCameraTarget: {fileID: 1651834494849962232}
   sensitivityX: 1
   sensitivityY: 1
-  topClamp: 10
-  bottomClamp: 0
-  cameraAngleOverride: 0
+  topClamp: 90
+  bottomClamp: -10
   lockCameraPosition: 0
 --- !u!1 &5455512445483151730
 GameObject:

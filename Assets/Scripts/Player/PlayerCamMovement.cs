@@ -10,11 +10,10 @@ public class PlayerCamMovement : NetworkBehaviour
     [SerializeField] private int ownerCameraPriority;
     
     [SerializeField] private GameObject cinemachineCameraTarget;
-    [SerializeField] private float sensitivityX = 1.0f;
-    [SerializeField] private float sensitivityY = 1.0f;
+    [SerializeField] private float sensitivityX = 0.5f;
+    [SerializeField] private float sensitivityY = 0.5f;
     [SerializeField] private float topClamp = 70.0f;
     [SerializeField] private float bottomClamp = -30.0f;
-    [SerializeField] private float cameraAngleOverride;
     [SerializeField] private bool lockCameraPosition;
     
     private float _yaw;
@@ -49,13 +48,13 @@ public class PlayerCamMovement : NetworkBehaviour
         if (_camMovementInput.sqrMagnitude >= Threshold && !lockCameraPosition)
         {
             _yaw += _camMovementInput.x * sensitivityX;
-            _pitch -= _camMovementInput.y * sensitivityY;
+           // _pitch -= _camMovementInput.y * sensitivityY;
         }
         
         _yaw = ClampAngle(_yaw, float.MinValue, float.MaxValue);
-        _pitch = ClampAngle(_pitch, bottomClamp, topClamp);
+       // _pitch = ClampAngle(_pitch, bottomClamp, topClamp);
         
-        cinemachineCameraTarget.transform.rotation = Quaternion.Euler(_pitch + cameraAngleOverride, _yaw, 0.0f);
+        cinemachineCameraTarget.transform.rotation = Quaternion.Euler(_pitch, _yaw, 0.0f);
         
         gfx.rotation = Quaternion.Euler(0f, _yaw, 0f);
     }
