@@ -19,7 +19,7 @@ public class PlayerCamMovement : NetworkBehaviour
     
     private float _yaw;
     private float _pitch;
-    private const float Threshold = 0.01f;
+    private const float Threshold = 0.1f;
     
     private Vector2 _camMovementInput;
     
@@ -48,8 +48,8 @@ public class PlayerCamMovement : NetworkBehaviour
         
         if (_camMovementInput.sqrMagnitude >= Threshold && !lockCameraPosition)
         {
-            _yaw += _camMovementInput.x * sensitivityX * Time.deltaTime;
-            _pitch -= _camMovementInput.y * sensitivityY * Time.deltaTime;
+            _yaw += _camMovementInput.x * sensitivityX;
+            _pitch -= _camMovementInput.y * sensitivityY;
         }
         
         _yaw = ClampAngle(_yaw, float.MinValue, float.MaxValue);
