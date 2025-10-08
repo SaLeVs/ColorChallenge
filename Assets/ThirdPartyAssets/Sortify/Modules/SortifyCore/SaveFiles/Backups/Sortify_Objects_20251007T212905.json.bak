@@ -154,6 +154,12 @@
             "sceneName": "Playground"
         },
         {
+            "colors": [],
+            "styles": [],
+            "showComponents": [],
+            "sceneName": "0"
+        },
+        {
             "colors": [
                 {
                     "objID": "GameScene_MANAGERS_0",
