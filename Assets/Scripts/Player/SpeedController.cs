@@ -26,4 +26,14 @@ public class SpeedController : NetworkBehaviour
             rb.linearVelocity = new Vector3(_limitedVelocity.x, rb.linearVelocity.y, _limitedVelocity.z);
         }
     }
+    
+    public void SetMaxSpeed(float newMaxSpeed)
+    {
+        maxSpeed = newMaxSpeed;
+    }
+    
+    public float GetMaxSpeed()
+    {
+        return maxSpeed;
+    }
 }

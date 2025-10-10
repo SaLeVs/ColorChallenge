@@ -56,7 +56,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 589395650
+  GlobalObjectIdHash: 99622378
   InScenePlacedSourceGlobalObjectIdHash: 589395650
   DeferredDespawnTick: 0
   Ownership: 1
@@ -246,7 +246,8 @@ MonoBehaviour:
   inputReader: {fileID: 11400000, guid: 9c5f180e0f0ea33459be3ea5021ce389, type: 2}
   rb: {fileID: 5000765923488125753}
   orientation: {fileID: 5921608377242026768}
-  dashForce: 10
+  speedController: {fileID: 68451943997723319}
+  dashForce: 20
   dashUpwardForce: 10
   dashCooldown: 3
 --- !u!1 &1651834494849962232

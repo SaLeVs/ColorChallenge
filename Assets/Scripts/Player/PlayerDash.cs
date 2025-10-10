@@ -7,18 +7,23 @@ public class PlayerDash : NetworkBehaviour
     [SerializeField] private InputReader inputReader;
     [SerializeField] private Rigidbody rb;
     [SerializeField] private Transform orientation;
+    [SerializeField] private SpeedController speedController;
     
     [SerializeField] private float dashForce;
-    [SerializeField] private float dashUpwardForce;
     [SerializeField] private float dashCooldown;
+    [SerializeField] private float dashDuration;
     
     private bool _isCooldownActive;
     private Coroutine _dashCoroutine;
     private WaitForSeconds _dashCooldownTimer;
+    private WaitForSeconds _dashTimer;
+    private float _originalMaxSpeed;
     
     public override void OnNetworkSpawn()
     {
         _dashCooldownTimer = new WaitForSeconds(dashCooldown);
+        _dashTimer = new WaitForSeconds(dashDuration);
+        _originalMaxSpeed = speedController.GetMaxSpeed();
         
         if (!IsOwner) return;
 
@@ -40,7 +45,8 @@ public class PlayerDash : NetworkBehaviour
         if (_isCooldownActive) return;
 
         _isCooldownActive = true;
-        Vector3 forceToApply = orientation.forward * dashForce + orientation.up * dashUpwardForce;
+        speedController.SetMaxSpeed(dashForce);
+        Vector3 forceToApply = orientation.forward * dashForce + orientation.up * dashForce;
         rb.AddForce(forceToApply, ForceMode.Impulse);
 
         if (_dashCoroutine == null)
@@ -51,8 +57,11 @@ public class PlayerDash : NetworkBehaviour
 
     private IEnumerator DashCoroutine()
     {
+        yield return _dashTimer;
+        speedController.SetMaxSpeed(_originalMaxSpeed);
         yield return _dashCooldownTimer;
         _isCooldownActive = false;
+        _dashCoroutine = null;
     }
     
     public override void OnNetworkDespawn()
