@@ -46,7 +46,7 @@ public class PlayerDash : NetworkBehaviour
 
         _isCooldownActive = true;
         speedController.SetMaxSpeed(dashForce);
-        Vector3 forceToApply = orientation.forward * dashForce + orientation.up * dashForce;
+        Vector3 forceToApply = orientation.forward * dashForce;
         rb.AddForce(forceToApply, ForceMode.Impulse);
 
         if (_dashCoroutine == null)
@@ -59,6 +59,7 @@ public class PlayerDash : NetworkBehaviour
     {
         yield return _dashTimer;
         speedController.SetMaxSpeed(_originalMaxSpeed);
+        
         yield return _dashCooldownTimer;
         _isCooldownActive = false;
         _dashCoroutine = null;
