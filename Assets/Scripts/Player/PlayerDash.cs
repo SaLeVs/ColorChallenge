@@ -1,6 +1,7 @@
 using System.Collections;
 using Unity.Netcode;
 using UnityEngine;
+using UnityEngine.Windows;
 
 public class PlayerDash : NetworkBehaviour
 {
@@ -18,6 +19,7 @@ public class PlayerDash : NetworkBehaviour
     private WaitForSeconds _dashCooldownTimer;
     private WaitForSeconds _dashTimer;
     private float _originalMaxSpeed;
+    private Vector2 moveDirection;
     
     public override void OnNetworkSpawn()
     {
@@ -28,7 +30,13 @@ public class PlayerDash : NetworkBehaviour
         if (!IsOwner) return;
 
         inputReader.OnDashEvent += InputReader_OnDashEvent;
+        inputReader.OnMoveEvent += InputReader_OnMoveEvent;
         
+    }
+
+    private void InputReader_OnMoveEvent(Vector2 context)
+    {
+        moveDirection = context.normalized;
     }
 
     private void InputReader_OnDashEvent(bool isDashing)
@@ -44,10 +52,19 @@ public class PlayerDash : NetworkBehaviour
     {
         if (_isCooldownActive) return;
 
+        Vector3 dashDirection = orientation.forward * moveDirection.y + orientation.right * moveDirection.x;
+
+        if (dashDirection.sqrMagnitude < 0.1f)
+        {
+            dashDirection = orientation.forward;
+        }
+           
+        dashDirection.Normalize();
+
         _isCooldownActive = true;
         speedController.SetMaxSpeed(dashForce);
-        Vector3 forceToApply = orientation.forward * dashForce;
-        rb.AddForce(forceToApply, ForceMode.Impulse);
+
+        rb.AddForce(dashDirection * dashForce, ForceMode.Impulse);
 
         if (_dashCoroutine == null)
         {
