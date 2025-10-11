@@ -247,7 +247,7 @@ MonoBehaviour:
   rb: {fileID: 5000765923488125753}
   orientation: {fileID: 5921608377242026768}
   speedController: {fileID: 68451943997723319}
-  dashForce: 50
+  dashForce: 25
   dashCooldown: 1
   dashDuration: 0.5
 --- !u!1 &1651834494849962232
