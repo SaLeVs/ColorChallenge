@@ -293,7 +293,7 @@ GameObject:
   - component: {fileID: 2832842694751236719}
   - component: {fileID: 4692597944596204103}
   - component: {fileID: 114412993634418525}
-  - component: {fileID: 7628477780450577502}
+  - component: {fileID: 4304490330567387887}
   m_Layer: 7
   m_Name: GFX
   m_TagString: Untagged
@@ -394,7 +394,7 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 2, y: 2, z: 2}
   m_Center: {x: 0, y: 1, z: 0}
---- !u!114 &7628477780450577502
+--- !u!114 &4304490330567387887
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
