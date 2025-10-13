@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 896778772566904544}
   - component: {fileID: 5000765923488125753}
   - component: {fileID: 4278380876193921051}
+  - component: {fileID: 24899854424979943}
   - component: {fileID: 8271954838195923065}
   m_Layer: 7
   m_Name: Player
@@ -174,6 +175,21 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 64
   height: 1.1
+--- !u!114 &24899854424979943
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1544591811524114930}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 59a6a25c5ea38dd458adfd8936ddf964, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SpeedController
+  ShowTopMostFoldoutHeaderGroup: 1
+  maxSpeed: 7
+  rb: {fileID: 5000765923488125753}
 --- !u!114 &8271954838195923065
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -191,6 +207,7 @@ MonoBehaviour:
   rb: {fileID: 5000765923488125753}
   orientation: {fileID: 5921608377242026768}
   groundCheck: {fileID: 4278380876193921051}
+  speedController: {fileID: 24899854424979943}
   walkSpeed: 7
   sprintSpeed: 10
   groundLinearDrag: 5

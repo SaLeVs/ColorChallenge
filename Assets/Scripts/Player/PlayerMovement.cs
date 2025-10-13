@@ -9,6 +9,7 @@ public class PlayerMovement : NetworkBehaviour
     [SerializeField] private Rigidbody rb;
     [SerializeField] private Transform orientation;
     [SerializeField] private GroundCheck groundCheck;
+    [SerializeField] private SpeedController speedController;
     
     [SerializeField] private float walkSpeed;
     [SerializeField] private float sprintSpeed;
@@ -88,6 +89,7 @@ public class PlayerMovement : NetworkBehaviour
     {
         _moveDirection = orientation.forward * _serverMovementInput.y + orientation.right * _serverMovementInput.x;
         _currentMovementSpeed = _serverIsSprinting ? sprintSpeed : walkSpeed;
+        speedController.SetMaxSpeedServer(_currentMovementSpeed);
         
         if (_serverIsGrounded)
         {
