@@ -64,6 +64,13 @@ public class PlayerMovement : NetworkBehaviour
         _serverIsGrounded = isPlayerGrounded;
     }
     
+    private void Update()
+    {
+        if (!IsOwner) return;
+
+        SendInputToServerRpc(_movementInput, _serverIsSprinting);
+    }
+    
     private void FixedUpdate()
     {
         if (!IsServer) return;
@@ -75,6 +82,7 @@ public class PlayerMovement : NetworkBehaviour
     {
         _moveDirection = orientation.forward * _serverMovementInput.y + orientation.right * _serverMovementInput.x;
         _currentMovementSpeed = _serverIsSprinting ? sprintSpeed : walkSpeed;
+        Debug.Log($"Current Speed: {_currentMovementSpeed}, ServerMovementInput: {_serverMovementInput}, IsSprinting: {_serverIsSprinting}, IsGrounded: {_serverIsGrounded}");
         
         if (_serverIsGrounded)
         {
