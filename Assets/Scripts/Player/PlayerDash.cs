@@ -28,6 +28,7 @@ public class PlayerDash : NetworkBehaviour
         _dashCooldownTimer = new WaitForSeconds(dashCooldown);
         _dashTimer = new WaitForSeconds(dashDuration);
         _originalMaxSpeed = speedController.GetMaxSpeed();
+        Debug.Log($" DASH - Original Max Speed: {_originalMaxSpeed}");
         
         if (!IsOwner) return;
 
@@ -46,7 +47,7 @@ public class PlayerDash : NetworkBehaviour
     {
         if (isDashing)
         {
-            SendDashRequestServerRpc(orientation.rotation);
+            SendDashRequestServerRpc(orientation);
         }
     }
     
@@ -57,21 +58,23 @@ public class PlayerDash : NetworkBehaviour
     }
     
     [Rpc(SendTo.Server, RequireOwnership = false)]
-    private void SendDashRequestServerRpc(Quaternion clientOrientation)
+    private void SendDashRequestServerRpc(Transform clientOrientation)
     {
         if (_isCooldownActive) return;
 
-        Vector3 dashDirection = orientation.forward * _serverMovementInput.y + orientation.right * _serverMovementInput.x;
+        Vector3 dashDirection = clientOrientation.forward * _serverMovementInput.y + clientOrientation.right * _serverMovementInput.x;
 
         if (dashDirection.sqrMagnitude < 0.1f)
         {
-            dashDirection = orientation.forward;
+            dashDirection = clientOrientation.forward;
         }
            
         dashDirection.Normalize();
 
         _isCooldownActive = true;
         speedController.SetMaxSpeedServer(dashForce);
+        Debug.Log($" DASH - dash force: {dashForce}");
+        Debug.Log($" DASH - Max speed on get max speed: {speedController.GetMaxSpeed()}");
 
         rb.AddForce(dashDirection * dashForce, ForceMode.Impulse);
 
@@ -85,6 +88,8 @@ public class PlayerDash : NetworkBehaviour
     {
         yield return _dashTimer;
         speedController.SetMaxSpeedServer(_originalMaxSpeed);
+        Debug.Log($" DASH - Set new max speed server: {_originalMaxSpeed}");
+        Debug.Log($" DASH - Max speed on get max speed after dash: {speedController.GetMaxSpeed()}");
         
         yield return _dashCooldownTimer;
         _isCooldownActive = false;
