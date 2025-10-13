@@ -26,11 +26,16 @@ public class PlayerMovement : NetworkBehaviour
 
     public override void OnNetworkSpawn()
     {
+        if (IsServer)
+        {
+            groundCheck.IsGrounded.OnValueChanged += GroundCheck_OnValueChanged;
+        }
+        
         if (!IsOwner) return;
 
         inputReader.OnMoveEvent += PlayerControls_OnMoveEvent;
         inputReader.OnSprintEvent += PlayerControls_OnSprintEvent;
-        groundCheck.IsGrounded.OnValueChanged += GroundCheck_OnValueChanged;
+        
     }
 
     private void PlayerControls_OnMoveEvent(Vector2 movementInput)
@@ -48,7 +53,7 @@ public class PlayerMovement : NetworkBehaviour
     
     private void GroundCheck_OnValueChanged(bool previousValue, bool newValue)
     {
-        SendGroundCheckToServerRpc(newValue);
+        _serverIsGrounded = newValue;
         rb.linearDamping = _serverIsGrounded ? groundLinearDrag : 0f;
     }
     
@@ -58,16 +63,11 @@ public class PlayerMovement : NetworkBehaviour
         _serverMovementInput = movementInput;
         _serverIsSprinting = isSprinting;
     }
+    
     [Rpc(SendTo.Server, RequireOwnership = false)]
     private void SendOrientationToServerRpc(Quaternion clientRotation)
     {
         orientation.rotation = clientRotation;
-    }
-    
-    [Rpc(SendTo.Server, RequireOwnership = false)]
-    private void SendGroundCheckToServerRpc(bool isPlayerGrounded)
-    {
-        _serverIsGrounded = isPlayerGrounded;
     }
     
     private void FixedUpdate()
@@ -87,20 +87,24 @@ public class PlayerMovement : NetworkBehaviour
             //rb.linearVelocity += _moveDirection * (_currentMovementSpeed * 10f * Time.fixedDeltaTime);
             rb.AddForce(_moveDirection * (_currentMovementSpeed * 10f), ForceMode.Force); 
         }
-       /* else
+        else
         {
             //rb.linearVelocity += _moveDirection * (_currentMovementSpeed * 10f * airMovementSpeedMultiplier * Time.fixedDeltaTime);
             rb.AddForce(_moveDirection * (_currentMovementSpeed * 10f * airMovementSpeedMultiplier), ForceMode.Force); 
-        } */
+        } 
     }
     
     
     public override void OnNetworkDespawn()
     {
+        if (IsServer)
+        {
+            groundCheck.IsGrounded.OnValueChanged -= GroundCheck_OnValueChanged;
+        }
+        
         if (!IsOwner) return;
 
         inputReader.OnMoveEvent -= PlayerControls_OnMoveEvent;
         inputReader.OnSprintEvent -= PlayerControls_OnSprintEvent;
-        groundCheck.IsGrounded.OnValueChanged -= GroundCheck_OnValueChanged;
     }
 }
