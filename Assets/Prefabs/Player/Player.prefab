@@ -16,6 +16,7 @@ GameObject:
   - component: {fileID: 4278380876193921051}
   - component: {fileID: 24899854424979943}
   - component: {fileID: 8271954838195923065}
+  - component: {fileID: 179112678543541392}
   m_Layer: 7
   m_Name: Player
   m_TagString: Untagged
@@ -54,7 +55,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 589395650
+  GlobalObjectIdHash: 99622378
   InScenePlacedSourceGlobalObjectIdHash: 589395650
   DeferredDespawnTick: 0
   Ownership: 1
@@ -212,6 +213,26 @@ MonoBehaviour:
   sprintSpeed: 10
   groundLinearDrag: 5
   airMovementSpeedMultiplier: 0.4
+--- !u!114 &179112678543541392
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1544591811524114930}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c081c4a70f303cd4f988ba574affc9b5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerDash
+  ShowTopMostFoldoutHeaderGroup: 1
+  inputReader: {fileID: 11400000, guid: 9c5f180e0f0ea33459be3ea5021ce389, type: 2}
+  rb: {fileID: 5000765923488125753}
+  orientation: {fileID: 5921608377242026768}
+  speedController: {fileID: 24899854424979943}
+  dashForce: 25
+  dashCooldown: 3
+  dashDuration: 0.6
 --- !u!1 &1651834494849962232
 GameObject:
   m_ObjectHideFlags: 0

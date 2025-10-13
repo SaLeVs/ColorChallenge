@@ -11,10 +11,6 @@ public class SpeedController : NetworkBehaviour
     
     void Update()
     {
-        if (IsOwner)
-        {
-            Debug.Log("Current Speed: " + rb.linearVelocity.magnitude);
-        }
         if (!IsServer) return;
         
         SpeedControl();
@@ -43,6 +39,5 @@ public class SpeedController : NetworkBehaviour
         maxSpeed = newMaxSpeed;
     }
     
-    public void SetMaxSpeed(float newMaxSpeed) => maxSpeed = newMaxSpeed;
     public float GetMaxSpeed() => maxSpeed;
 }

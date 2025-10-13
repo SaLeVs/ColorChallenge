@@ -19,7 +19,9 @@ public class PlayerDash : NetworkBehaviour
     private WaitForSeconds _dashCooldownTimer;
     private WaitForSeconds _dashTimer;
     private float _originalMaxSpeed;
-    private Vector2 moveDirection;
+    private Vector2 _moveDirection;
+    private Vector2 _serverMovementInput;
+    
     
     public override void OnNetworkSpawn()
     {
@@ -36,23 +38,30 @@ public class PlayerDash : NetworkBehaviour
 
     private void InputReader_OnMoveEvent(Vector2 context)
     {
-        moveDirection = context.normalized;
+        _moveDirection = context.normalized;
+        SendInputToServerRpc(_moveDirection);
     }
 
     private void InputReader_OnDashEvent(bool isDashing)
     {
         if (isDashing)
         {
-            SendDashRequestServerRpc();
+            SendDashRequestServerRpc(orientation.rotation);
         }
     }
-
+    
     [Rpc(SendTo.Server, RequireOwnership = false)]
-    private void SendDashRequestServerRpc()
+    private void SendInputToServerRpc(Vector2 movementInput)
+    {
+        _serverMovementInput = movementInput;
+    }
+    
+    [Rpc(SendTo.Server, RequireOwnership = false)]
+    private void SendDashRequestServerRpc(Quaternion clientOrientation)
     {
         if (_isCooldownActive) return;
 
-        Vector3 dashDirection = orientation.forward * moveDirection.y + orientation.right * moveDirection.x;
+        Vector3 dashDirection = orientation.forward * _serverMovementInput.y + orientation.right * _serverMovementInput.x;
 
         if (dashDirection.sqrMagnitude < 0.1f)
         {
@@ -62,7 +71,7 @@ public class PlayerDash : NetworkBehaviour
         dashDirection.Normalize();
 
         _isCooldownActive = true;
-        speedController.SetMaxSpeed(dashForce);
+        speedController.SetMaxSpeedServer(dashForce);
 
         rb.AddForce(dashDirection * dashForce, ForceMode.Impulse);
 
@@ -75,7 +84,7 @@ public class PlayerDash : NetworkBehaviour
     private IEnumerator DashCoroutine()
     {
         yield return _dashTimer;
-        speedController.SetMaxSpeed(_originalMaxSpeed);
+        speedController.SetMaxSpeedServer(_originalMaxSpeed);
         
         yield return _dashCooldownTimer;
         _isCooldownActive = false;
@@ -87,5 +96,6 @@ public class PlayerDash : NetworkBehaviour
         if (!IsOwner) return;
 
         inputReader.OnDashEvent -= InputReader_OnDashEvent;
+        inputReader.OnMoveEvent -= InputReader_OnMoveEvent;
     }
 }
