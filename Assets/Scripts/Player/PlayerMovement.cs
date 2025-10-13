@@ -1,3 +1,4 @@
+using System;
 using Unity.Netcode;
 using UnityEngine;
 
@@ -42,7 +43,6 @@ public class PlayerMovement : NetworkBehaviour
     {
         _movementInput = movementInput.normalized;
         SendInputToServerRpc(_movementInput, _serverIsSprinting);
-        SendOrientationToServerRpc(orientation.rotation);
     }
     
     private void PlayerControls_OnSprintEvent(bool isSprinting)
@@ -69,7 +69,14 @@ public class PlayerMovement : NetworkBehaviour
     {
         orientation.rotation = clientRotation;
     }
-    
+
+    private void Update()
+    {
+        if (!IsOwner) return;
+        
+        SendOrientationToServerRpc(orientation.rotation);
+    }
+
     private void FixedUpdate()
     {
         if (!IsServer) return;
