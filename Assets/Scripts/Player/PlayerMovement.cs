@@ -87,11 +87,11 @@ public class PlayerMovement : NetworkBehaviour
             //rb.linearVelocity += _moveDirection * (_currentMovementSpeed * 10f * Time.fixedDeltaTime);
             rb.AddForce(_moveDirection * (_currentMovementSpeed * 10f), ForceMode.Force); 
         }
-        else
+       /* else
         {
             //rb.linearVelocity += _moveDirection * (_currentMovementSpeed * 10f * airMovementSpeedMultiplier * Time.fixedDeltaTime);
             rb.AddForce(_moveDirection * (_currentMovementSpeed * 10f * airMovementSpeedMultiplier), ForceMode.Force); 
-        }
+        } */
     }
     
     
