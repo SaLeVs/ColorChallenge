@@ -17,7 +17,7 @@ public class PlayerDash : NetworkBehaviour
     private bool _isCooldownActive;
     private Coroutine _dashCoroutine;
     private WaitForSeconds _dashCooldownTimer;
-    private WaitForSeconds _dashTimer;
+    private WaitForFixedUpdate _waitForFixedDeltaTime;
     private float _originalMaxSpeed;
     private Vector2 _moveDirection;
     private Vector2 _serverMovementInput;
@@ -26,70 +26,63 @@ public class PlayerDash : NetworkBehaviour
     public override void OnNetworkSpawn()
     {
         _dashCooldownTimer = new WaitForSeconds(dashCooldown);
-        _dashTimer = new WaitForSeconds(dashDuration);
+        _waitForFixedDeltaTime = new WaitForFixedUpdate();;
         _originalMaxSpeed = speedController.GetMaxSpeed();
-        Debug.Log($" DASH - Original Max Speed: {_originalMaxSpeed}");
         
         if (!IsOwner) return;
 
         inputReader.OnDashEvent += InputReader_OnDashEvent;
         inputReader.OnMoveEvent += InputReader_OnMoveEvent;
-        
     }
 
     private void InputReader_OnMoveEvent(Vector2 context)
     {
         _moveDirection = context.normalized;
-        SendInputToServerRpc(_moveDirection);
     }
 
     private void InputReader_OnDashEvent(bool isDashing)
     {
         if (isDashing)
         {
-            SendDashRequestServerRpc(orientation);
+            Vector3 dashDirection = orientation.forward * _moveDirection.y + orientation.right * _moveDirection.x;
+
+            if (dashDirection.sqrMagnitude < 0.1f)
+            {
+                dashDirection = orientation.forward;
+            }
+           
+            dashDirection.Normalize();
+            SendDashRequestServerRpc(dashDirection);
         }
     }
     
     [Rpc(SendTo.Server, RequireOwnership = false)]
-    private void SendInputToServerRpc(Vector2 movementInput)
-    {
-        _serverMovementInput = movementInput;
-    }
-    
-    [Rpc(SendTo.Server, RequireOwnership = false)]
-    private void SendDashRequestServerRpc(Transform clientOrientation)
+    private void SendDashRequestServerRpc(Vector3 dashDirection)
     {
         if (_isCooldownActive) return;
 
-        Vector3 dashDirection = clientOrientation.forward * _serverMovementInput.y + clientOrientation.right * _serverMovementInput.x;
-
-        if (dashDirection.sqrMagnitude < 0.1f)
-        {
-            dashDirection = clientOrientation.forward;
-        }
-           
-        dashDirection.Normalize();
-
         _isCooldownActive = true;
         speedController.SetMaxSpeedServer(dashForce);
-        Debug.Log($" DASH - dash force: {dashForce}");
-        Debug.Log($" DASH - Max speed on get max speed: {speedController.GetMaxSpeed()}");
-
-        rb.AddForce(dashDirection * dashForce, ForceMode.Impulse);
 
         if (_dashCoroutine == null)
         {
-            _dashCoroutine = StartCoroutine(DashCoroutine());
+            _dashCoroutine = StartCoroutine(DashCoroutine(dashDirection));
         }
     }
 
-    private IEnumerator DashCoroutine()
+    private IEnumerator DashCoroutine(Vector3 dashDirection)
     {
-        yield return _dashTimer;
+        float timer = 0f;
+
+        while (timer < dashDuration)
+        {
+            timer += Time.fixedDeltaTime;
+            rb.AddForce(dashDirection * dashForce, ForceMode.VelocityChange);
+            yield return _waitForFixedDeltaTime;
+        }
+        
+        
         speedController.SetMaxSpeedServer(_originalMaxSpeed);
-        Debug.Log($" DASH - Set new max speed server: {_originalMaxSpeed}");
-        Debug.Log($" DASH - Max speed on get max speed after dash: {speedController.GetMaxSpeed()}");
         
         yield return _dashCooldownTimer;
         _isCooldownActive = false;
