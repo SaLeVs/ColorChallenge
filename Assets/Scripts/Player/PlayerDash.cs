@@ -42,18 +42,18 @@ public class PlayerDash : NetworkBehaviour
 
     private void InputReader_OnDashEvent(bool isDashing)
     {
-        if (isDashing)
-        {
-            Vector3 dashDirection = orientation.forward * _moveDirection.y + orientation.right * _moveDirection.x;
+        if (!isDashing) return;
+        
+        Vector3 dashDirection = orientation.forward * _moveDirection.y + orientation.right * _moveDirection.x;
 
-            if (dashDirection.sqrMagnitude < 0.1f)
-            {
-                dashDirection = orientation.forward;
-            }
-           
-            dashDirection.Normalize();
-            SendDashRequestServerRpc(dashDirection);
+        if (dashDirection.sqrMagnitude < 0.1f)
+        {
+            dashDirection = orientation.forward;
         }
+           
+        dashDirection.Normalize();
+        SendDashRequestServerRpc(dashDirection);
+            
     }
     
     [Rpc(SendTo.Server, RequireOwnership = false)]
