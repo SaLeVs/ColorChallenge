@@ -14,14 +14,14 @@ public class PlayerMovement : NetworkBehaviour
     [SerializeField] private float groundLinearDrag;
     [SerializeField] private float airMovementSpeedMultiplier;
     
+    private Vector3 _moveDirection;
     private Vector2 _movementInput;
     private Vector2 _serverMovementInput;
     
     private bool _serverIsSprinting;
     private float _currentMovementSpeed;
     
-    private Vector3 _moveDirection;
-    private bool _isPlayerGrounded;
+    private bool _serverIsGrounded;
     
 
     public override void OnNetworkSpawn()
@@ -47,10 +47,8 @@ public class PlayerMovement : NetworkBehaviour
     
     private void GroundCheck_OnValueChanged(bool previousValue, bool newValue)
     {
-        if (!IsServer) return;
-
-        rb.linearDamping = newValue ? groundLinearDrag : 0f;
-        _isPlayerGrounded = newValue;
+        SendGroundCheckToServerRpc(newValue);
+        rb.linearDamping = _serverIsGrounded ? groundLinearDrag : 0f;
     }
     
     [Rpc(SendTo.Server, RequireOwnership = false)]
@@ -58,6 +56,12 @@ public class PlayerMovement : NetworkBehaviour
     {
         _serverMovementInput = movementInput;
         _serverIsSprinting = isSprinting;
+    }
+    
+    [Rpc(SendTo.Server, RequireOwnership = false)]
+    private void SendGroundCheckToServerRpc(bool isPlayerGrounded)
+    {
+        _serverIsGrounded = isPlayerGrounded;
     }
     
     private void FixedUpdate()
@@ -72,7 +76,7 @@ public class PlayerMovement : NetworkBehaviour
         _moveDirection = orientation.forward * _serverMovementInput.y + orientation.right * _serverMovementInput.x;
         _currentMovementSpeed = _serverIsSprinting ? sprintSpeed : walkSpeed;
         
-        if (_isPlayerGrounded)
+        if (_serverIsGrounded)
         {
             //rb.linearVelocity += _moveDirection * (_currentMovementSpeed * 10f * Time.fixedDeltaTime);
             rb.AddForce(_moveDirection * (_currentMovementSpeed * 10f), ForceMode.Force); 
@@ -90,6 +94,7 @@ public class PlayerMovement : NetworkBehaviour
         if (!IsOwner) return;
 
         inputReader.OnMoveEvent -= PlayerControls_OnMoveEvent;
+        inputReader.OnSprintEvent -= PlayerControls_OnSprintEvent;
         groundCheck.IsGrounded.OnValueChanged -= GroundCheck_OnValueChanged;
     }
 }
