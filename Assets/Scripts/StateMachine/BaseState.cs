@@ -13,7 +13,7 @@ public abstract class BaseState : IState
     protected const float crossFadeDuration = 0.01f;
     
     
-    protected BaseState(PlayerController playerController)
+    protected BaseState(PlayerController playerController, Animator animator)
     {
         this.playerController = playerController;
         animator = playerController.GetComponent<Animator>();

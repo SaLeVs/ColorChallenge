@@ -66,12 +66,12 @@ public class StateMachine : MonoBehaviour
     
     public void AddTransition(IState from, IState target, IPredicated condition)
     {
-        GetOrAddNode(from).AddTransition(target, condition);
+        GetOrAddNode(from).AddTransition(GetOrAddNode(target).state, condition);
     }
     
     public void AddAnyTransition(IState target, IPredicated condition)
     {
-        anyTransitions.Add(new Transition(target, condition));
+        anyTransitions.Add(new Transition(GetOrAddNode(target).state, condition));
     }
 
     StateNode GetOrAddNode(IState state)
