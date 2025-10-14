@@ -1,4 +1,3 @@
-using System;
 using Unity.Netcode;
 using UnityEngine;
 
@@ -19,10 +18,10 @@ public class PlayerMovement : NetworkBehaviour
     private Vector2 _movementInput;
     private Vector2 _serverMovementInput;
     
-    private bool _serverIsSprinting;
     private float _currentMovementSpeed;
     
     private bool _serverIsGrounded;
+    private bool _serverIsSprinting;
     
 
     public override void OnNetworkSpawn()
@@ -31,18 +30,6 @@ public class PlayerMovement : NetworkBehaviour
         {
             groundCheck.IsGrounded.OnValueChanged += GroundCheck_OnValueChanged;
         }
-        
-        if (!IsOwner) return;
-
-        
-        inputReader.OnSprintEvent += PlayerControls_OnSprintEvent;
-        
-    }
-    
-    private void PlayerControls_OnSprintEvent(bool isSprinting)
-    {
-        _serverIsSprinting = isSprinting;
-        SendIsSprintingToServerRpc(_serverIsSprinting);
     }
     
     private void GroundCheck_OnValueChanged(bool previousValue, bool newValue)
@@ -63,13 +50,6 @@ public class PlayerMovement : NetworkBehaviour
         _serverIsSprinting = isSprinting;
     }
     
-    
-    [Rpc(SendTo.Server, RequireOwnership = false)]
-    public void SendOrientationToServerRpc(Quaternion clientRotation)
-    {
-        orientation.rotation = clientRotation;
-    }
-
     private void Update()
     {
         if (!IsOwner) return;
@@ -77,6 +57,12 @@ public class PlayerMovement : NetworkBehaviour
         SendOrientationToServerRpc(orientation.rotation);
     }
     
+
+    [Rpc(SendTo.Server, RequireOwnership = false)]
+    private void SendOrientationToServerRpc(Quaternion clientRotation)
+    {
+        orientation.rotation = clientRotation;
+    }
     
     public void Movement()
     {
@@ -105,9 +91,5 @@ public class PlayerMovement : NetworkBehaviour
         {
             groundCheck.IsGrounded.OnValueChanged -= GroundCheck_OnValueChanged;
         }
-        
-        if (!IsOwner) return;
-        
-        inputReader.OnSprintEvent -= PlayerControls_OnSprintEvent;
     }
 }

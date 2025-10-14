@@ -5,7 +5,7 @@ public class WalkState : BaseState
     private PlayerMovement playerMovement;
     private Vector2 _movementInput;
     
-    public WalkState(PlayerController playerController, Vector2 movementInput, Vector3 orientation, Animator animator) : base(playerController, animator)
+    public WalkState(PlayerController playerController, Vector2 movementInput, Animator animator) : base(playerController, animator)
     {
         _movementInput = movementInput;
         playerMovement = playerController.GetComponent<PlayerMovement>();
@@ -15,11 +15,6 @@ public class WalkState : BaseState
     {
         animator.CrossFade(WalkHash, crossFadeDuration);
         playerMovement.SendInputToServerRpc(_movementInput);
-    }
-
-    public override void OnUpdate()
-    {
-        playerMovement.SendOrientationToServerRpc();
     }
 
     public override void OnFixedUpdate()
