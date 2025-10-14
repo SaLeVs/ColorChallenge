@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 5000765923488125753}
   - component: {fileID: 4278380876193921051}
   - component: {fileID: 24899854424979943}
+  - component: {fileID: 641930318777906037}
   - component: {fileID: 8271954838195923065}
   - component: {fileID: 179112678543541392}
   - component: {fileID: 1905855126354342878}
@@ -56,7 +57,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 589395650
+  GlobalObjectIdHash: 99622378
   InScenePlacedSourceGlobalObjectIdHash: 589395650
   DeferredDespawnTick: 0
   Ownership: 1
@@ -192,6 +193,21 @@ MonoBehaviour:
   ShowTopMostFoldoutHeaderGroup: 1
   maxSpeed: 7
   rb: {fileID: 5000765923488125753}
+--- !u!114 &641930318777906037
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1544591811524114930}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 48e0e1fcd9d440e469c378b1ecaf6a11, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerController
+  ShowTopMostFoldoutHeaderGroup: 1
+  inputReader: {fileID: 11400000, guid: 9c5f180e0f0ea33459be3ea5021ce389, type: 2}
+  animator: {fileID: 6632841647919455764}
 --- !u!114 &8271954838195923065
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -295,6 +311,7 @@ GameObject:
   - component: {fileID: 4692597944596204103}
   - component: {fileID: 114412993634418525}
   - component: {fileID: 4304490330567387887}
+  - component: {fileID: 6632841647919455764}
   m_Layer: 7
   m_Name: GFX
   m_TagString: Untagged
@@ -441,6 +458,28 @@ MonoBehaviour:
   SwitchTransformSpaceWhenParented: 0
   Interpolate: 1
   SlerpPosition: 0
+--- !u!95 &6632841647919455764
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4034100279649422880}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 0}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &5217964138106473134
 GameObject:
   m_ObjectHideFlags: 0

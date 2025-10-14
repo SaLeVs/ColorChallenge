@@ -4,7 +4,6 @@ using UnityEngine;
 
 public class PlayerMovement : NetworkBehaviour
 {
-    
     [SerializeField] private InputReader inputReader;
     [SerializeField] private Rigidbody rb;
     [SerializeField] private Transform orientation;
@@ -35,21 +34,15 @@ public class PlayerMovement : NetworkBehaviour
         
         if (!IsOwner) return;
 
-        inputReader.OnMoveEvent += PlayerControls_OnMoveEvent;
+        
         inputReader.OnSprintEvent += PlayerControls_OnSprintEvent;
         
-    }
-
-    private void PlayerControls_OnMoveEvent(Vector2 movementInput)
-    {
-        _movementInput = movementInput.normalized;
-        SendInputToServerRpc(_movementInput, _serverIsSprinting);
     }
     
     private void PlayerControls_OnSprintEvent(bool isSprinting)
     {
         _serverIsSprinting = isSprinting;
-        SendInputToServerRpc(_movementInput, _serverIsSprinting);
+        SendIsSprintingToServerRpc(_serverIsSprinting);
     }
     
     private void GroundCheck_OnValueChanged(bool previousValue, bool newValue)
@@ -59,14 +52,20 @@ public class PlayerMovement : NetworkBehaviour
     }
     
     [Rpc(SendTo.Server, RequireOwnership = false)]
-    private void SendInputToServerRpc(Vector2 movementInput, bool isSprinting)
+    public void SendInputToServerRpc(Vector2 movementInput)
     {
         _serverMovementInput = movementInput;
-        _serverIsSprinting = isSprinting;
     }
     
     [Rpc(SendTo.Server, RequireOwnership = false)]
-    private void SendOrientationToServerRpc(Quaternion clientRotation)
+    public void SendIsSprintingToServerRpc(bool isSprinting)
+    {
+        _serverIsSprinting = isSprinting;
+    }
+    
+    
+    [Rpc(SendTo.Server, RequireOwnership = false)]
+    public void SendOrientationToServerRpc(Quaternion clientRotation)
     {
         orientation.rotation = clientRotation;
     }
@@ -77,16 +76,12 @@ public class PlayerMovement : NetworkBehaviour
         
         SendOrientationToServerRpc(orientation.rotation);
     }
-
-    private void FixedUpdate()
+    
+    
+    public void Movement()
     {
         if (!IsServer) return;
-
-        Movement();
-    }
-    
-    private void Movement()
-    {
+        
         _moveDirection = orientation.forward * _serverMovementInput.y + orientation.right * _serverMovementInput.x;
         _currentMovementSpeed = _serverIsSprinting ? sprintSpeed : walkSpeed;
         speedController.SetMaxSpeedServer(_currentMovementSpeed);
@@ -112,8 +107,7 @@ public class PlayerMovement : NetworkBehaviour
         }
         
         if (!IsOwner) return;
-
-        inputReader.OnMoveEvent -= PlayerControls_OnMoveEvent;
+        
         inputReader.OnSprintEvent -= PlayerControls_OnSprintEvent;
     }
 }
