@@ -14,6 +14,7 @@ public class WalkState : BaseState
     public override void OnEnter()
     {
         // animator.CrossFade(WalkHash, crossFadeDuration);
+        Debug.Log($"ChangeState - Enter: WakState" );
     }
 
     public override void OnUpdate()
@@ -31,5 +32,10 @@ public class WalkState : BaseState
     public override void SetMovement(Vector2 movement)
     {
         _movementInput = movement;
+    }
+
+    public override void OnExit()
+    {
+        Debug.Log($"ChangeState - Exit: WakState" );
     }
 }

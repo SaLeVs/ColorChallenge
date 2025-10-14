@@ -11,10 +11,29 @@ public class SprintState : BaseState
         playerMovement = playerController.GetComponent<PlayerMovement>();
     }
     
-    public override void OnUpdate()
+    public override void OnEnter()
+    {
+        // animator.CrossFade(RunHash, crossFadeDuration);
+        if (!playerController.IsOwner) return;
+        
+        _isSprinting = true;
+        playerMovement.SendIsSprintingToServerRpc(_isSprinting);
+        
+        Debug.Log($"ChangeState - Enter: SprintState" );
+    }
+
+    public override void OnFixedUpdate()
+    {
+        playerMovement.Movement();
+    }
+
+    public override void OnExit()
     {
         if (!playerController.IsOwner) return;
         
-        playerMovement.SendIsSprintingToServerRpc(_isSprinting);
+        _isSprinting = false;
+        playerMovement.SendIsSprintingToServerRpc(false);
+        
+        Debug.Log($"ChangeState - Exit: SprintState" );
     }
 }

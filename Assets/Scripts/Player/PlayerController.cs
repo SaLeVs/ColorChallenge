@@ -35,7 +35,6 @@ public class PlayerController : NetworkBehaviour
         At(_walkState, _sprintState, new FunctionPredicated(() => _serverIsSprinting));
         At(_sprintState, _walkState, new FunctionPredicated(() => !_serverIsSprinting));
         Any(_walkState, _jumpState, new FunctionPredicated(() => playerJump.IsJumping));
-        Any(_sprintState, _jumpState, new FunctionPredicated(() => playerJump.IsJumping));
         At(_jumpState, _walkState, new FunctionPredicated(() => !playerJump.IsJumping));
         At(_jumpState, _sprintState, new FunctionPredicated(() => !playerJump.IsJumping && Mathf.Approximately(playerMovement.CurrentMovementSpeed, playerMovement.SprintSpeed)));
         
@@ -53,6 +52,7 @@ public class PlayerController : NetworkBehaviour
     private void PlayerControls_OnSprintEvent(bool isSprinting)
     {
         _serverIsSprinting = isSprinting;
+        Debug.Log("Sprint: " + _serverIsSprinting);
         stateMachine.SetState(_sprintState);
     }
     

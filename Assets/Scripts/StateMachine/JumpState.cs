@@ -12,9 +12,16 @@ public class JumpState : BaseState
     public override void OnEnter()
     {
         // animator.CrossFade(JumpHash, crossFadeDuration);
+        Debug.Log($"ChangeState - Enter: jumpState" );
+        
         if (!playerJump.IsOwner) return;
 
         playerJump.SendJumpRequestServerRpc();
+    }
+    
+    public override void OnExit()
+    {
+        Debug.Log($"ChangeState - Exit: jumpState" );
     }
 
 }

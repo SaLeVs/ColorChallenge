@@ -1,4 +1,3 @@
-using Unity.Netcode;
 using UnityEngine;
 
 public abstract class BaseState : IState
@@ -29,7 +28,6 @@ public abstract class BaseState : IState
     public virtual void OnExit() { }
     
     public virtual void SetMovement(Vector2 movement) {}
-    public virtual void SetSprinting(bool sprint) {}
     public virtual void RequestJump() {}
     
 }
