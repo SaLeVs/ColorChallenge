@@ -36,12 +36,16 @@ public class PlayerController : NetworkBehaviour
         At(_sprintState, _walkState, new FunctionPredicated(() => !_serverIsSprinting));
         Any(_walkState, _jumpState, new FunctionPredicated(() => playerJump.IsJumping));
         Any(_sprintState, _jumpState, new FunctionPredicated(() => playerJump.IsJumping));
+        
+        stateMachine.SetState(_walkState);
     }
 
     private void PlayerControls_OnMoveEvent(Vector2 movementInput)
     {
         _movementInput = movementInput.normalized;
+
         stateMachine.SetState(_walkState);
+        _walkState.SetMovement(_movementInput);
     }
     
     private void PlayerControls_OnSprintEvent(bool isSprinting)

@@ -15,11 +15,11 @@ GameObject:
   - component: {fileID: 5000765923488125753}
   - component: {fileID: 4278380876193921051}
   - component: {fileID: 24899854424979943}
+  - component: {fileID: 9207540321727549505}
   - component: {fileID: 641930318777906037}
   - component: {fileID: 8271954838195923065}
   - component: {fileID: 179112678543541392}
   - component: {fileID: 1905855126354342878}
-  - component: {fileID: 9207540321727549505}
   m_Layer: 7
   m_Name: Player
   m_TagString: Untagged
@@ -194,6 +194,19 @@ MonoBehaviour:
   ShowTopMostFoldoutHeaderGroup: 1
   maxSpeed: 7
   rb: {fileID: 5000765923488125753}
+--- !u!114 &9207540321727549505
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1544591811524114930}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 944111570e6015e4d8b62ce31a18c8eb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StateMachine
+  ShowTopMostFoldoutHeaderGroup: 1
 --- !u!114 &641930318777906037
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -208,6 +221,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
   ShowTopMostFoldoutHeaderGroup: 1
   inputReader: {fileID: 11400000, guid: 9c5f180e0f0ea33459be3ea5021ce389, type: 2}
+  playerMovement: {fileID: 8271954838195923065}
+  playerJump: {fileID: 1905855126354342878}
   animator: {fileID: 6632841647919455764}
 --- !u!114 &8271954838195923065
 MonoBehaviour:
@@ -268,19 +283,6 @@ MonoBehaviour:
   groundCheck: {fileID: 4278380876193921051}
   inputReader: {fileID: 11400000, guid: 9c5f180e0f0ea33459be3ea5021ce389, type: 2}
   jumpForce: 5
---- !u!114 &9207540321727549505
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1544591811524114930}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 944111570e6015e4d8b62ce31a18c8eb, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::StateMachine
-  ShowTopMostFoldoutHeaderGroup: 1
 --- !u!1 &1651834494849962232
 GameObject:
   m_ObjectHideFlags: 0

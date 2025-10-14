@@ -17,27 +17,19 @@ public abstract class BaseState : IState
     protected BaseState(PlayerController playerController, Animator animator)
     {
         this.playerController = playerController;
-        animator = playerController.GetComponent<Animator>();
+        this.animator = animator;
     }
     
-    public virtual void OnEnter()
-    {
-        
-    }
+    public virtual void OnEnter() { }
 
-    public virtual void OnUpdate()
-    {
-        
-    }
+    public virtual void OnUpdate() { }
 
-    public virtual void OnFixedUpdate()
-    {
-        
-    }
+    public virtual void OnFixedUpdate() { }
 
-    public virtual void OnExit()
-    {
-        
-    }
+    public virtual void OnExit() { }
+    
+    public virtual void SetMovement(Vector2 movement) {}
+    public virtual void SetSprinting(bool sprint) {}
+    public virtual void RequestJump() {}
     
 }
