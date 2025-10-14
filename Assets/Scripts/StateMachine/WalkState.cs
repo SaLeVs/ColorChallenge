@@ -14,9 +14,16 @@ public class WalkState : BaseState
     public override void OnEnter()
     {
         animator.CrossFade(WalkHash, crossFadeDuration);
-        playerMovement.SendInputToServerRpc(_movementInput);
+        
     }
 
+    public override void OnUpdate()
+    {
+        if (!playerController.IsOwner) return;
+        
+        playerMovement.SendInputToServerRpc(_movementInput);
+    }
+    
     public override void OnFixedUpdate()
     {
         playerMovement.Movement();

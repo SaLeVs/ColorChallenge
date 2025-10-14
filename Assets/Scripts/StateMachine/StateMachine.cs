@@ -16,8 +16,9 @@ public class StateMachine : NetworkBehaviour
         if (transition != null)
         {
             ChangeState(transition.TargetState);
-            currentStateNode.state?.OnUpdate();
         }
+        
+        currentStateNode.state?.OnUpdate();
     }
     
     public void FixedUpdate()

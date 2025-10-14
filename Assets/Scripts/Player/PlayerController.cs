@@ -12,6 +12,10 @@ public class PlayerController : NetworkBehaviour
     private Quaternion _orientation;
     private bool _serverIsSprinting;
     
+    private WalkState _walkState;
+    private SprintState _sprintState;
+    private JumpState _jumpState;
+    
     public override void OnNetworkSpawn()
     {
         if (!IsOwner) return;
@@ -20,11 +24,11 @@ public class PlayerController : NetworkBehaviour
         inputReader.OnSprintEvent += PlayerControls_OnSprintEvent;
         inputReader.OnJumpEvent += PlayerControls_OnJumpEvent;
         
-        stateMachine = new StateMachine();
+        stateMachine = GetComponent<StateMachine>();
         
-        var walkState = new WalkState(this, _movementInput, animator);
-        var sprintState = new SprintState(this, _serverIsSprinting, animator);
-        var jumpState = new JumpState(this, animator);
+        _walkState = new WalkState(this, _movementInput, animator);
+        _sprintState = new SprintState(this, _serverIsSprinting, animator);
+        _jumpState = new JumpState(this, animator);
         
         
     }
@@ -32,20 +36,20 @@ public class PlayerController : NetworkBehaviour
     private void PlayerControls_OnMoveEvent(Vector2 movementInput)
     {
         _movementInput = movementInput.normalized;
-        stateMachine.SetState(new WalkState(this, _movementInput, animator));
+        stateMachine.SetState(_walkState);
     }
     
     private void PlayerControls_OnSprintEvent(bool isSprinting)
     {
         _serverIsSprinting = isSprinting;
-        stateMachine.SetState(new SprintState(this, _serverIsSprinting, animator));
+        stateMachine.SetState(_sprintState);
     }
     
     private void PlayerControls_OnJumpEvent(bool isJumping)
     {
         if (!isJumping) return;
         
-        stateMachine.SetState(new JumpState(this, animator));
+       stateMachine.SetState(_jumpState);
     }
     
     
