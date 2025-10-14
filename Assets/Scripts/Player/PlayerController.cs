@@ -12,10 +12,9 @@ public class PlayerController : NetworkBehaviour
     private StateMachine stateMachine;
     private Vector2 _movementInput;
     private Quaternion _orientation;
-    private bool _serverIsSprinting;
+    private bool _isSprinting;
     
-    private WalkState _walkState;
-    private SprintState _sprintState;
+    private MovementState movementState;
     private JumpState _jumpState;
     
     public override void OnNetworkSpawn()
@@ -28,32 +27,27 @@ public class PlayerController : NetworkBehaviour
         
         stateMachine = GetComponent<StateMachine>();
         
-        _walkState = new WalkState(this, _movementInput, animator);
-        _sprintState = new SprintState(this, _serverIsSprinting, animator);
+        movementState = new MovementState(this, _movementInput,_isSprinting, animator);
         _jumpState = new JumpState(this, animator);
         
-        At(_walkState, _sprintState, new FunctionPredicated(() => _serverIsSprinting));
-        At(_sprintState, _walkState, new FunctionPredicated(() => !_serverIsSprinting));
-        Any(_walkState, _jumpState, new FunctionPredicated(() => playerJump.IsJumping));
-        At(_jumpState, _walkState, new FunctionPredicated(() => !playerJump.IsJumping));
-        At(_jumpState, _sprintState, new FunctionPredicated(() => !playerJump.IsJumping && Mathf.Approximately(playerMovement.CurrentMovementSpeed, playerMovement.SprintSpeed)));
+        Any(movementState, _jumpState, new FunctionPredicated(() => playerJump.IsJumping));
+        At(_jumpState, movementState, new FunctionPredicated(() => !playerJump.IsJumping));
         
-        stateMachine.SetState(_walkState);
+        stateMachine.SetState(movementState);
     }
 
     private void PlayerControls_OnMoveEvent(Vector2 movementInput)
     {
         _movementInput = movementInput.normalized;
-
-        stateMachine.SetState(_walkState);
-        _walkState.SetMovement(_movementInput);
+        movementState.SetMovement(_movementInput, _isSprinting);
     }
     
     private void PlayerControls_OnSprintEvent(bool isSprinting)
     {
-        _serverIsSprinting = isSprinting;
-        Debug.Log("Sprint: " + _serverIsSprinting);
-        stateMachine.SetState(_sprintState);
+        Debug.Log($"Sprint Event: {isSprinting}");
+        
+        _isSprinting = isSprinting;
+        movementState.SetMovement(_movementInput, _isSprinting);
     }
     
     private void PlayerControls_OnJumpEvent(bool isJumping)

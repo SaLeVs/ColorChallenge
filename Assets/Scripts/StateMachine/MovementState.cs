@@ -1,20 +1,16 @@
 using UnityEngine;
 
-public class WalkState : BaseState
+public class MovementState : BaseState
 {
     private PlayerMovement playerMovement;
     private Vector2 _movementInput;
+    private bool _isSprinting;
     
-    public WalkState(PlayerController playerController,Vector2 movementInput, Animator animator) : base(playerController, animator)
+    public MovementState(PlayerController playerController,Vector2 movementInput, bool isSprinting, Animator animator) : base(playerController, animator)
     {
         _movementInput = movementInput;
+        _isSprinting = isSprinting;
         playerMovement = playerController.GetComponent<PlayerMovement>();
-    }
-    
-    public override void OnEnter()
-    {
-        // animator.CrossFade(WalkHash, crossFadeDuration);
-        Debug.Log($"ChangeState - Enter: WakState" );
     }
 
     public override void OnUpdate()
@@ -29,13 +25,11 @@ public class WalkState : BaseState
         playerMovement.Movement();
     }
     
-    public override void SetMovement(Vector2 movement)
+    public override void SetMovement(Vector2 movement, bool isSprinting)
     {
         _movementInput = movement;
+        _isSprinting = isSprinting;
+        playerMovement.SendIsSprintingToServerRpc(_isSprinting);
     }
-
-    public override void OnExit()
-    {
-        Debug.Log($"ChangeState - Exit: WakState" );
-    }
+    
 }
