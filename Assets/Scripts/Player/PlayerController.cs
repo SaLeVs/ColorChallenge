@@ -9,7 +9,7 @@ public class PlayerController : NetworkBehaviour
     [SerializeField] private PlayerJump playerJump;
     [SerializeField] private Animator animator;
     
-    private StateMachine stateMachine;
+    [SerializeField] private StateMachine stateMachine;
     private Vector2 _movementInput;
     private Quaternion _orientation;
     private bool _isSprinting;
@@ -25,12 +25,10 @@ public class PlayerController : NetworkBehaviour
         inputReader.OnSprintEvent += PlayerControls_OnSprintEvent;
         inputReader.OnJumpEvent += PlayerControls_OnJumpEvent;
         
-        stateMachine = GetComponent<StateMachine>();
-        
         movementState = new MovementState(this, _movementInput,_isSprinting, animator);
         _jumpState = new JumpState(this, animator);
         
-        Any(movementState, _jumpState, new FunctionPredicated(() => playerJump.IsJumping));
+        At(movementState, _jumpState, new FunctionPredicated(() => playerJump.IsJumping));
         At(_jumpState, movementState, new FunctionPredicated(() => !playerJump.IsJumping));
         
         stateMachine.SetState(movementState);
@@ -44,8 +42,6 @@ public class PlayerController : NetworkBehaviour
     
     private void PlayerControls_OnSprintEvent(bool isSprinting)
     {
-        Debug.Log($"Sprint Event: {isSprinting}");
-        
         _isSprinting = isSprinting;
         movementState.SetMovement(_movementInput, _isSprinting);
     }
@@ -67,4 +63,5 @@ public class PlayerController : NetworkBehaviour
     {
         stateMachine.AddAnyTransition(target, predicated);
     }
+    
 }
