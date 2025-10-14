@@ -13,7 +13,7 @@ public class WalkState : BaseState
     
     public override void OnEnter()
     {
-        animator.CrossFade(WalkHash, crossFadeDuration);
+        // animator.CrossFade(WalkHash, crossFadeDuration);
     }
 
     public override void OnUpdate()

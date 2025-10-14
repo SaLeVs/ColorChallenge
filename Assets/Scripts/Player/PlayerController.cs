@@ -36,6 +36,8 @@ public class PlayerController : NetworkBehaviour
         At(_sprintState, _walkState, new FunctionPredicated(() => !_serverIsSprinting));
         Any(_walkState, _jumpState, new FunctionPredicated(() => playerJump.IsJumping));
         Any(_sprintState, _jumpState, new FunctionPredicated(() => playerJump.IsJumping));
+        At(_jumpState, _walkState, new FunctionPredicated(() => !playerJump.IsJumping));
+        At(_jumpState, _sprintState, new FunctionPredicated(() => !playerJump.IsJumping && Mathf.Approximately(playerMovement.CurrentMovementSpeed, playerMovement.SprintSpeed)));
         
         stateMachine.SetState(_walkState);
     }

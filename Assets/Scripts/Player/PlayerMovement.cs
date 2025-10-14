@@ -23,6 +23,9 @@ public class PlayerMovement : NetworkBehaviour
     private bool _serverIsGrounded;
     private bool _serverIsSprinting;
     
+    public float CurrentMovementSpeed => _currentMovementSpeed;
+    public float WalkSpeed => walkSpeed;
+    public float SprintSpeed => sprintSpeed;
 
     public override void OnNetworkSpawn()
     {

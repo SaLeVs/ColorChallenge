@@ -10,9 +10,11 @@ public class SprintState : BaseState
         _isSprinting = isSprinting;
         playerMovement = playerController.GetComponent<PlayerMovement>();
     }
-
-    public override void OnEnter()
+    
+    public override void OnUpdate()
     {
+        if (!playerController.IsOwner) return;
+        
         playerMovement.SendIsSprintingToServerRpc(_isSprinting);
     }
 }
