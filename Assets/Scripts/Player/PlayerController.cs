@@ -5,6 +5,8 @@ using UnityEngine;
 public class PlayerController : NetworkBehaviour
 {
     [SerializeField] private InputReader inputReader;
+    [SerializeField] private PlayerMovement playerMovement;
+    [SerializeField] private PlayerJump playerJump;
     [SerializeField] private Animator animator;
     
     private StateMachine stateMachine;
@@ -30,7 +32,10 @@ public class PlayerController : NetworkBehaviour
         _sprintState = new SprintState(this, _serverIsSprinting, animator);
         _jumpState = new JumpState(this, animator);
         
-        
+        At(_walkState, _sprintState, new FunctionPredicated(() => _serverIsSprinting));
+        At(_sprintState, _walkState, new FunctionPredicated(() => !_serverIsSprinting));
+        Any(_walkState, _jumpState, new FunctionPredicated(() => playerJump.IsJumping));
+        Any(_sprintState, _jumpState, new FunctionPredicated(() => playerJump.IsJumping));
     }
 
     private void PlayerControls_OnMoveEvent(Vector2 movementInput)
