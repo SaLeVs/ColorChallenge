@@ -15,7 +15,6 @@ public class PlayerMovement : NetworkBehaviour
     [SerializeField] private float airMovementSpeedMultiplier;
     
     private Vector3 _moveDirection;
-    private Vector2 _movementInput;
     private Vector2 _serverMovementInput;
     
     private float _currentMovementSpeed;
