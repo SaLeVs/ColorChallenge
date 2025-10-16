@@ -10,9 +10,14 @@ public class PlayerController : NetworkBehaviour
     [SerializeField] private Animator animator;
     
     [SerializeField] private StateMachine stateMachine;
+
+    public Vector2 MovementInput => _movementInput;
+    public bool IsSprinting => _isSprinting;
+    
     private Vector2 _movementInput;
-    private Quaternion _orientation;
     private bool _isSprinting;
+    
+    private Quaternion _orientation;
     
     private MovementState movementState;
     private JumpState _jumpState;
@@ -25,7 +30,7 @@ public class PlayerController : NetworkBehaviour
         inputReader.OnSprintEvent += PlayerControls_OnSprintEvent;
         inputReader.OnJumpEvent += PlayerControls_OnJumpEvent;
         
-        movementState = new MovementState(this, _movementInput,_isSprinting, animator);
+        movementState = new MovementState(this, animator);
         _jumpState = new JumpState(this, animator);
         
         At(movementState, _jumpState, new FunctionPredicated(() => playerJump.IsJumping));
@@ -37,13 +42,11 @@ public class PlayerController : NetworkBehaviour
     private void PlayerControls_OnMoveEvent(Vector2 movementInput)
     {
         _movementInput = movementInput.normalized;
-        movementState.SetMovement(_movementInput, _isSprinting);
     }
     
     private void PlayerControls_OnSprintEvent(bool isSprinting)
     {
         _isSprinting = isSprinting;
-        movementState.SetMovement(_movementInput, _isSprinting);
     }
     
     private void PlayerControls_OnJumpEvent(bool isJumping)

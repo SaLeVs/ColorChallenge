@@ -6,10 +6,8 @@ public class MovementState : BaseState
     private Vector2 _movementInput;
     private bool _isSprinting;
     
-    public MovementState(PlayerController playerController,Vector2 movementInput, bool isSprinting, Animator animator) : base(playerController, animator)
+    public MovementState(PlayerController playerController, Animator animator) : base(playerController, animator)
     {
-        _movementInput = movementInput;
-        _isSprinting = isSprinting;
         playerMovement = playerController.GetComponent<PlayerMovement>();
     }
 
@@ -17,19 +15,16 @@ public class MovementState : BaseState
     {
         if (!playerController.IsOwner) return;
         
+        _movementInput = playerController.MovementInput;
+        _isSprinting = playerController.IsSprinting;
+        
         playerMovement.SendInputToServerRpc(_movementInput);
+        playerMovement.SendIsSprintingToServerRpc(_isSprinting);
     }
     
     public override void OnFixedUpdate()
     {
         playerMovement.Movement();
-    }
-    
-    public override void SetMovement(Vector2 movement, bool isSprinting)
-    {
-        _movementInput = movement;
-        _isSprinting = isSprinting;
-        playerMovement.SendIsSprintingToServerRpc(_isSprinting);
     }
     
 }
