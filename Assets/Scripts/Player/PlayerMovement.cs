@@ -1,10 +1,8 @@
-using System;
 using Unity.Netcode;
 using UnityEngine;
 
 public class PlayerMovement : NetworkBehaviour
 {
-    
     [SerializeField] private InputReader inputReader;
     [SerializeField] private Rigidbody rb;
     [SerializeField] private Transform orientation;
@@ -17,13 +15,12 @@ public class PlayerMovement : NetworkBehaviour
     [SerializeField] private float airMovementSpeedMultiplier;
     
     private Vector3 _moveDirection;
-    private Vector2 _movementInput;
     private Vector2 _serverMovementInput;
     
-    private bool _serverIsSprinting;
     private float _currentMovementSpeed;
     
     private bool _serverIsGrounded;
+    private bool _serverIsSprinting;
     
 
     public override void OnNetworkSpawn()
@@ -32,24 +29,6 @@ public class PlayerMovement : NetworkBehaviour
         {
             groundCheck.IsGrounded.OnValueChanged += GroundCheck_OnValueChanged;
         }
-        
-        if (!IsOwner) return;
-
-        inputReader.OnMoveEvent += PlayerControls_OnMoveEvent;
-        inputReader.OnSprintEvent += PlayerControls_OnSprintEvent;
-        
-    }
-
-    private void PlayerControls_OnMoveEvent(Vector2 movementInput)
-    {
-        _movementInput = movementInput.normalized;
-        SendInputToServerRpc(_movementInput, _serverIsSprinting);
-    }
-    
-    private void PlayerControls_OnSprintEvent(bool isSprinting)
-    {
-        _serverIsSprinting = isSprinting;
-        SendInputToServerRpc(_movementInput, _serverIsSprinting);
     }
     
     private void GroundCheck_OnValueChanged(bool previousValue, bool newValue)
@@ -59,34 +38,35 @@ public class PlayerMovement : NetworkBehaviour
     }
     
     [Rpc(SendTo.Server, RequireOwnership = false)]
-    private void SendInputToServerRpc(Vector2 movementInput, bool isSprinting)
+    public void SendInputToServerRpc(Vector2 movementInput)
     {
         _serverMovementInput = movementInput;
-        _serverIsSprinting = isSprinting;
     }
     
     [Rpc(SendTo.Server, RequireOwnership = false)]
-    private void SendOrientationToServerRpc(Quaternion clientRotation)
+    public void SendIsSprintingToServerRpc(bool isSprinting)
     {
-        orientation.rotation = clientRotation;
+        _serverIsSprinting = isSprinting;
     }
-
+    
     private void Update()
     {
         if (!IsOwner) return;
         
         SendOrientationToServerRpc(orientation.rotation);
     }
+    
 
-    private void FixedUpdate()
+    [Rpc(SendTo.Server, RequireOwnership = false)]
+    private void SendOrientationToServerRpc(Quaternion clientRotation)
     {
-        if (!IsServer) return;
-
-        Movement();
+        orientation.rotation = clientRotation;
     }
     
-    private void Movement()
+    public void Movement()
     {
+        if (!IsServer) return;
+        
         _moveDirection = orientation.forward * _serverMovementInput.y + orientation.right * _serverMovementInput.x;
         _currentMovementSpeed = _serverIsSprinting ? sprintSpeed : walkSpeed;
         speedController.SetMaxSpeedServer(_currentMovementSpeed);
@@ -110,10 +90,5 @@ public class PlayerMovement : NetworkBehaviour
         {
             groundCheck.IsGrounded.OnValueChanged -= GroundCheck_OnValueChanged;
         }
-        
-        if (!IsOwner) return;
-
-        inputReader.OnMoveEvent -= PlayerControls_OnMoveEvent;
-        inputReader.OnSprintEvent -= PlayerControls_OnSprintEvent;
     }
 }

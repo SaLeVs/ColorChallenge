@@ -10,25 +10,10 @@ public class PlayerJump : NetworkBehaviour
     
     [SerializeField] private float jumpForce;
     
-    
-    public override void OnNetworkSpawn()
-    {
-        if (!IsOwner) return;
-        
-        inputReader.OnJumpEvent += InputReader_OnJumpEvent;
-    }
-    
-    
-    private void InputReader_OnJumpEvent(bool isJumping)
-    {
-        if (!isJumping) return;
-        
-        SendJumpRequestServerRpc();
-    }
-    
+    public bool IsJumping => !groundCheck.IsGrounded.Value;
     
     [Rpc(SendTo.Server, RequireOwnership = false)]
-    private void SendJumpRequestServerRpc()
+    public void SendJumpRequestServerRpc()
     {
         if (!groundCheck.IsGrounded.Value) return;
         
@@ -36,11 +21,4 @@ public class PlayerJump : NetworkBehaviour
         rb.AddForce(transform.up * jumpForce, ForceMode.Impulse);
     }
     
-    
-    public override void OnNetworkDespawn()
-    {
-        if (!IsOwner) return;
-
-        inputReader.OnJumpEvent -= InputReader_OnJumpEvent;
-    }
 }

@@ -3,22 +3,59 @@ using UnityEngine;
 
 public class PlayerController : NetworkBehaviour
 {
+    [SerializeField] private InputReader inputReader;
+    [SerializeField] private PlayerMovement playerMovement;
+    [SerializeField] private PlayerJump playerJump;
     [SerializeField] private Animator animator;
-    private StateMachine stateMachine;
+    
+    [SerializeField] private StateMachine stateMachine;
+
+    public Vector2 MovementInput => _movementInput;
+    public bool IsSprinting => _isSprinting;
+    
+    private Vector2 _movementInput;
+    private bool _isSprinting;
+    
+    private Quaternion _orientation;
+    
+    private MovementState movementState;
+    private JumpState _jumpState;
     
     public override void OnNetworkSpawn()
     {
         if (!IsOwner) return;
-          
-        stateMachine = new StateMachine();
         
-        var LocomotionState = new walkState(this, animator);
-        var JumpState = new JumpState(this, animator);
+        inputReader.OnMoveEvent += PlayerControls_OnMoveEvent;
+        inputReader.OnSprintEvent += PlayerControls_OnSprintEvent;
+        inputReader.OnJumpEvent += PlayerControls_OnJumpEvent;
         
+        movementState = new MovementState(this, animator);
+        _jumpState = new JumpState(this, animator);
         
-       // At(LocomotionState, JumpState, new FunctionPredicated(() => jump
+        At(movementState, _jumpState, new FunctionPredicated(() => playerJump.IsJumping));
+        At(_jumpState, movementState, new FunctionPredicated(() => !playerJump.IsJumping));
+        
+        stateMachine.SetState(movementState);
     }
 
+    private void PlayerControls_OnMoveEvent(Vector2 movementInput)
+    {
+        _movementInput = movementInput.normalized;
+    }
+    
+    private void PlayerControls_OnSprintEvent(bool isSprinting)
+    {
+        _isSprinting = isSprinting;
+    }
+    
+    private void PlayerControls_OnJumpEvent(bool isJumping)
+    {
+        if (!isJumping) return;
+        
+       stateMachine.SetState(_jumpState);
+    }
+    
+    
     private void At(IState from, IState target, IPredicated predicated)
     {
         stateMachine.AddTransition(from, target, predicated);
@@ -28,4 +65,5 @@ public class PlayerController : NetworkBehaviour
     {
         stateMachine.AddAnyTransition(target, predicated);
     }
+    
 }

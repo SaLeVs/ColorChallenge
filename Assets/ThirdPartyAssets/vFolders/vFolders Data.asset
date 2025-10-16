@@ -32,6 +32,8 @@ MonoBehaviour:
     - d768efc1d37bc64468f20ff559b83456
     - 7c1dea4b97dd4444e9961f8edbeef61c
     - d6c546efa1b15f0458f353b06d5b46f1
+    - c32a33cf228e13748ab6be0f8b16bc8e
+    - f27260f9c368cf54da7d204db9c72457
     values:
     - iconNameOrGuid: Settings Icon
       colorIndex: 1
@@ -103,6 +105,14 @@ MonoBehaviour:
       isColorRecursive: 0
     - iconNameOrGuid: Rigidbody Icon
       colorIndex: 4
+      isIconRecursive: 0
+      isColorRecursive: 0
+    - iconNameOrGuid: 
+      colorIndex: 5
+      isIconRecursive: 0
+      isColorRecursive: 0
+    - iconNameOrGuid: AnimationClip Icon
+      colorIndex: 10
       isIconRecursive: 0
       isColorRecursive: 0
   bookmarks:

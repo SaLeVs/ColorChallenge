@@ -1,9 +1,10 @@
 using System;
 using System.Collections.Generic;
+using Unity.Netcode;
 using Unity.VisualScripting;
 using UnityEngine;
 
-public class StateMachine : MonoBehaviour
+public class StateMachine : NetworkBehaviour
 {
     StateNode currentStateNode;
     Dictionary<Type, StateNode> stateNodes = new();
@@ -15,8 +16,9 @@ public class StateMachine : MonoBehaviour
         if (transition != null)
         {
             ChangeState(transition.TargetState);
-            currentStateNode.state?.OnUpdate();
         }
+        
+        currentStateNode.state?.OnUpdate();
     }
     
     public void FixedUpdate()
