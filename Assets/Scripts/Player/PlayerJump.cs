@@ -3,10 +3,8 @@ using UnityEngine;
 
 public class PlayerJump : NetworkBehaviour
 {
-    
     [SerializeField] private Rigidbody rb;
     [SerializeField] private GroundCheck groundCheck;
-    [SerializeField] private InputReader inputReader;
     
     [SerializeField] private float jumpForce;
     

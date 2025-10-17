@@ -4,7 +4,6 @@ using UnityEngine;
 public class PlayerController : NetworkBehaviour
 {
     [SerializeField] private InputReader inputReader;
-    [SerializeField] private Transform orientation;
     [SerializeField] private Animator animator;
     
     [SerializeField] private PlayerMovement playerMovement;
@@ -16,7 +15,7 @@ public class PlayerController : NetworkBehaviour
     
     public Vector2 MovementInput => _movementInput;
     public bool IsSprinting => _isSprinting;
-    public Vector3 DashDirection => _dashDirection;
+    public bool IsDashing => _isDashing;
     
     
     private Vector2 _movementInput;
@@ -54,19 +53,8 @@ public class PlayerController : NetworkBehaviour
     private void PlayerControls_OnDashEvent(bool isDashing)
     {
         _isDashing = isDashing;
-        Debug.Log($"isDashing: {isDashing}");
         
         if (!isDashing) return;
-        
-        Vector3 dashDirection = orientation.forward * _movementInput.y + orientation.right * _movementInput.x;
-
-        if (dashDirection.sqrMagnitude < 0.1f)
-        {
-            dashDirection = orientation.forward;
-        }
-           
-        dashDirection.Normalize();
-
         
         stateMachine.SetState(_dashState);
     }

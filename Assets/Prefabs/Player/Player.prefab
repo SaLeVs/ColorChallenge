@@ -221,7 +221,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
   ShowTopMostFoldoutHeaderGroup: 1
   inputReader: {fileID: 11400000, guid: 9c5f180e0f0ea33459be3ea5021ce389, type: 2}
-  orientation: {fileID: 5921608377242026768}
   animator: {fileID: 6632841647919455764}
   playerMovement: {fileID: 8271954838195923065}
   playerJump: {fileID: 1905855126354342878}
@@ -240,7 +239,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
   ShowTopMostFoldoutHeaderGroup: 1
-  inputReader: {fileID: 11400000, guid: 9c5f180e0f0ea33459be3ea5021ce389, type: 2}
   rb: {fileID: 5000765923488125753}
   orientation: {fileID: 5921608377242026768}
   groundCheck: {fileID: 4278380876193921051}
@@ -264,6 +262,7 @@ MonoBehaviour:
   ShowTopMostFoldoutHeaderGroup: 1
   rb: {fileID: 5000765923488125753}
   speedController: {fileID: 24899854424979943}
+  orientation: {fileID: 5921608377242026768}
   dashForce: 15
   dashCooldown: 1.5
   dashDuration: 0.3
@@ -282,7 +281,6 @@ MonoBehaviour:
   ShowTopMostFoldoutHeaderGroup: 1
   rb: {fileID: 5000765923488125753}
   groundCheck: {fileID: 4278380876193921051}
-  inputReader: {fileID: 11400000, guid: 9c5f180e0f0ea33459be3ea5021ce389, type: 2}
   jumpForce: 5
 --- !u!1 &1651834494849962232
 GameObject:

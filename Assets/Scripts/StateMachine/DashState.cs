@@ -13,7 +13,6 @@ public class DashState : BaseState
     {
         if (!playerDash.IsOwner) return;
         
-        Debug.Log("DashState");
-        playerDash.SendDashRequestServerRpc(playerController.DashDirection);
+        playerDash.SendDashRequestServerRpc(playerController.IsDashing,playerController.MovementInput);
     }
 }

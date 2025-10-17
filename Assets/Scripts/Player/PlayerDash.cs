@@ -7,6 +7,7 @@ public class PlayerDash : NetworkBehaviour
 {
     [SerializeField] private Rigidbody rb;
     [SerializeField] private SpeedController speedController;
+    [SerializeField] private Transform orientation;
     
     [SerializeField] private float dashForce;
     [SerializeField] private float dashCooldown;
@@ -28,17 +29,26 @@ public class PlayerDash : NetworkBehaviour
     
     
     [Rpc(SendTo.Server, RequireOwnership = false)]
-    public void SendDashRequestServerRpc(Vector3 dashDirection)
+    public void SendDashRequestServerRpc(bool isDashing, Vector2 movementInput)
     {
+        if (!isDashing) return;
         if (_isCooldownActive) return;
+        
+        Vector3 dashDirection = orientation.forward * movementInput.y + orientation.right * movementInput.x;
 
+        if (dashDirection.sqrMagnitude < 0.1f)
+        {
+            dashDirection = orientation.forward;
+        }
+           
+        dashDirection.Normalize();
+        
         _isCooldownActive = true;
         speedController.SetMaxSpeedServer(dashForce);
 
         if (_dashCoroutine == null)
         {
             _dashCoroutine = StartCoroutine(DashCoroutine(dashDirection));
-            Debug.Log($"Dash started in direction: {dashDirection}");
         }
     }
 
