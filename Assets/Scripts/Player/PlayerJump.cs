@@ -5,10 +5,10 @@ public class PlayerJump : NetworkBehaviour
 {
     [SerializeField] private Rigidbody rb;
     [SerializeField] private GroundCheck groundCheck;
-    
     [SerializeField] private float jumpForce;
     
     public bool IsJumping => !groundCheck.IsGrounded.Value;
+    
     
     [Rpc(SendTo.Server, RequireOwnership = false)]
     public void SendJumpRequestServerRpc()

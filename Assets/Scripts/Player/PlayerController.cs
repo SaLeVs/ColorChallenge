@@ -44,6 +44,7 @@ public class PlayerController : NetworkBehaviour
         
         At(_movementState, _jumpState, new FunctionPredicated(() => playerJump.IsJumping));
         At(_jumpState, _movementState, new FunctionPredicated(() => !playerJump.IsJumping));
+        
         At(_movementState, _dashState, new FunctionPredicated(() => _isDashing));
         At(_dashState, _movementState, new FunctionPredicated(() => !_isDashing));
         
