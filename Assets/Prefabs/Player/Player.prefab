@@ -58,7 +58,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 589395650
+  GlobalObjectIdHash: 99622378
   InScenePlacedSourceGlobalObjectIdHash: 589395650
   DeferredDespawnTick: 0
   Ownership: 1
@@ -221,9 +221,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
   ShowTopMostFoldoutHeaderGroup: 1
   inputReader: {fileID: 11400000, guid: 9c5f180e0f0ea33459be3ea5021ce389, type: 2}
+  orientation: {fileID: 5921608377242026768}
+  animator: {fileID: 6632841647919455764}
   playerMovement: {fileID: 8271954838195923065}
   playerJump: {fileID: 1905855126354342878}
-  animator: {fileID: 6632841647919455764}
+  playerDash: {fileID: 179112678543541392}
   stateMachine: {fileID: 9207540321727549505}
 --- !u!114 &8271954838195923065
 MonoBehaviour:
@@ -260,9 +262,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerDash
   ShowTopMostFoldoutHeaderGroup: 1
-  inputReader: {fileID: 11400000, guid: 9c5f180e0f0ea33459be3ea5021ce389, type: 2}
   rb: {fileID: 5000765923488125753}
-  orientation: {fileID: 5921608377242026768}
   speedController: {fileID: 24899854424979943}
   dashForce: 15
   dashCooldown: 1.5

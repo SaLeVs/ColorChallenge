@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class DashState : BaseState
 {
-    [SerializeField] private PlayerDash playerDash;
+    private PlayerDash playerDash;
     
     public DashState(PlayerController playerController, Animator animator) : base(playerController, animator)
     {
@@ -12,7 +12,8 @@ public class DashState : BaseState
     public override void OnEnter()
     {
         if (!playerDash.IsOwner) return;
-
+        
+        Debug.Log("DashState");
         playerDash.SendDashRequestServerRpc(playerController.DashDirection);
     }
 }

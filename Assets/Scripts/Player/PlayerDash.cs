@@ -38,6 +38,7 @@ public class PlayerDash : NetworkBehaviour
         if (_dashCoroutine == null)
         {
             _dashCoroutine = StartCoroutine(DashCoroutine(dashDirection));
+            Debug.Log($"Dash started in direction: {dashDirection}");
         }
     }
 

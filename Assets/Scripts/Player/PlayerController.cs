@@ -54,6 +54,7 @@ public class PlayerController : NetworkBehaviour
     private void PlayerControls_OnDashEvent(bool isDashing)
     {
         _isDashing = isDashing;
+        Debug.Log($"isDashing: {isDashing}");
         
         if (!isDashing) return;
         
