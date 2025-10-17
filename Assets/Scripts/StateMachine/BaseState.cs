@@ -27,6 +27,4 @@ public abstract class BaseState : IState
 
     public virtual void OnExit() { }
     
-    public virtual void SetMovement(Vector2 movement, bool isSprinting) {}
-    
 }

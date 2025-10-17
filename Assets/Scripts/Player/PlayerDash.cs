@@ -5,9 +5,7 @@ using UnityEngine.Windows;
 
 public class PlayerDash : NetworkBehaviour
 {
-    [SerializeField] private InputReader inputReader;
     [SerializeField] private Rigidbody rb;
-    [SerializeField] private Transform orientation;
     [SerializeField] private SpeedController speedController;
     
     [SerializeField] private float dashForce;
@@ -19,8 +17,6 @@ public class PlayerDash : NetworkBehaviour
     private WaitForSeconds _dashCooldownTimer;
     private WaitForFixedUpdate _waitForFixedDeltaTime;
     private float _originalMaxSpeed;
-    private Vector2 _moveDirection;
-    private Vector2 _serverMovementInput;
     
     
     public override void OnNetworkSpawn()
@@ -28,36 +24,11 @@ public class PlayerDash : NetworkBehaviour
         _dashCooldownTimer = new WaitForSeconds(dashCooldown);
         _waitForFixedDeltaTime = new WaitForFixedUpdate();;
         _originalMaxSpeed = speedController.GetMaxSpeed();
-        
-        if (!IsOwner) return;
-
-        inputReader.OnDashEvent += InputReader_OnDashEvent;
-        inputReader.OnMoveEvent += InputReader_OnMoveEvent;
-    }
-
-    private void InputReader_OnMoveEvent(Vector2 context)
-    {
-        _moveDirection = context.normalized;
-    }
-
-    private void InputReader_OnDashEvent(bool isDashing)
-    {
-        if (!isDashing) return;
-        
-        Vector3 dashDirection = orientation.forward * _moveDirection.y + orientation.right * _moveDirection.x;
-
-        if (dashDirection.sqrMagnitude < 0.1f)
-        {
-            dashDirection = orientation.forward;
-        }
-           
-        dashDirection.Normalize();
-        SendDashRequestServerRpc(dashDirection);
-            
     }
     
+    
     [Rpc(SendTo.Server, RequireOwnership = false)]
-    private void SendDashRequestServerRpc(Vector3 dashDirection)
+    public void SendDashRequestServerRpc(Vector3 dashDirection)
     {
         if (_isCooldownActive) return;
 
@@ -89,11 +60,4 @@ public class PlayerDash : NetworkBehaviour
         _dashCoroutine = null;
     }
     
-    public override void OnNetworkDespawn()
-    {
-        if (!IsOwner) return;
-
-        inputReader.OnDashEvent -= InputReader_OnDashEvent;
-        inputReader.OnMoveEvent -= InputReader_OnMoveEvent;
-    }
 }

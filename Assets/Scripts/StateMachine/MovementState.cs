@@ -13,7 +13,7 @@ public class MovementState : BaseState
 
     public override void OnUpdate()
     {
-        if (!playerController.IsOwner) return;
+        if (!playerMovement.IsOwner) return;
         
         _movementInput = playerController.MovementInput;
         _isSprinting = playerController.IsSprinting;
