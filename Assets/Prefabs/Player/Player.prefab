@@ -58,7 +58,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 99622378
+  GlobalObjectIdHash: 589395650
   InScenePlacedSourceGlobalObjectIdHash: 589395650
   DeferredDespawnTick: 0
   Ownership: 1
@@ -245,6 +245,7 @@ MonoBehaviour:
   speedController: {fileID: 24899854424979943}
   walkSpeed: 7
   sprintSpeed: 10
+  rotationSpeed: 7
   groundLinearDrag: 5
   airMovementSpeedMultiplier: 0.4
 --- !u!114 &179112678543541392

@@ -4,12 +4,14 @@ using UnityEngine;
 public class PlayerMovement : NetworkBehaviour
 {
     [SerializeField] private Rigidbody rb;
+    [SerializeField] private Transform gfx;
     [SerializeField] private Transform orientation;
     [SerializeField] private GroundCheck groundCheck;
     [SerializeField] private SpeedController speedController;
     
     [SerializeField] private float walkSpeed;
     [SerializeField] private float sprintSpeed;
+    [SerializeField] private float rotationSpeed;
     [SerializeField] private float groundLinearDrag;
     [SerializeField] private float airMovementSpeedMultiplier;
     
@@ -69,6 +71,13 @@ public class PlayerMovement : NetworkBehaviour
         _moveDirection = orientation.forward * _serverMovementInput.y + orientation.right * _serverMovementInput.x;
         _currentMovementSpeed = _serverIsSprinting ? sprintSpeed : walkSpeed;
         speedController.SetMaxSpeedServer(_currentMovementSpeed);
+        
+
+        if (_moveDirection.sqrMagnitude > 0.01f)
+        {
+            Quaternion targetRot = Quaternion.LookRotation(_moveDirection.normalized);
+            gfx.rotation = Quaternion.Slerp(gfx.rotation, targetRot, Time.deltaTime * rotationSpeed);
+        }
         
         if (_serverIsGrounded)
         {
