@@ -56,7 +56,7 @@ public class PlayerCamMovement : NetworkBehaviour
         
         cinemachineCameraTarget.transform.rotation = Quaternion.Euler(_pitch, _yaw, 0.0f);
         
-        gfx.rotation = Quaternion.Euler(0f, _yaw, 0f);
+        // gfx.rotation = Quaternion.Euler(0f, _yaw, 0f);
     }
     
     private float ClampAngle(float lfAngle, float lfMin, float lfMax)
