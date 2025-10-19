@@ -6,6 +6,7 @@ public class PlayerCamMovement : NetworkBehaviour
 {
     [SerializeField] private InputReader inputReader;
     [SerializeField] private CinemachineVirtualCameraBase cinemachineCamera;
+    [SerializeField] private Transform orientation;
     [SerializeField] private int ownerCameraPriority;
     
     [SerializeField] private GameObject cinemachineCameraTarget;
@@ -54,6 +55,8 @@ public class PlayerCamMovement : NetworkBehaviour
         _pitch = ClampAngle(_pitch, bottomClamp, topClamp);
         
         cinemachineCameraTarget.transform.rotation = Quaternion.Euler(_pitch, _yaw, 0.0f);
+        
+        orientation.rotation = Quaternion.Euler(0f, _yaw, 0f);
     }
     
     private float ClampAngle(float lfAngle, float lfMin, float lfMax)
