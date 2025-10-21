@@ -18,7 +18,6 @@ public abstract class State : MonoBehaviour
     protected virtual void OnEnter() { }
     protected virtual void OnExit() { }
     protected virtual void OnUpdate(float deltaTime) {  }
-    protected virtual void OnFixedUpdate() { }
     
     internal void Enter()
     {
@@ -48,11 +47,23 @@ public abstract class State : MonoBehaviour
     
     internal void Update(float deltaTime)
     {
-        OnUpdate(deltaTime);
+        State state = GetTransition();
+        
+        if (state != null)
+        {
+            stateMachine.transitionSequencer.RequestTransition(this, state);
+            return;
+        }
 
         if (activeChild != null)
         {
             activeChild.Update(deltaTime);
         }
+        OnUpdate(deltaTime);
+    }
+
+    public State Leaf()
+    {
+        State state = GetTransition();
     }
 }

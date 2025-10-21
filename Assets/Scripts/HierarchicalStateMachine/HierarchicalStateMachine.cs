@@ -1,16 +1,12 @@
-using UnityEngine;
 
-public class HierarchicalStateMachine : MonoBehaviour
+public class HierarchicalStateMachine
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    public readonly State rootState;
+    public readonly TransitionSequencer transitionSequencer;
+    
+    public HierarchicalStateMachine(State rootState)
     {
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
+        this.rootState = rootState;
+        transitionSequencer = new TransitionSequencer(this);
     }
 }
