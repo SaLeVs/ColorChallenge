@@ -38,17 +38,17 @@ public class PlayerController : NetworkBehaviour
         inputReader.OnJumpEvent += PlayerControls_OnJumpEvent;
         inputReader.OnDashEvent += PlayerControls_OnDashEvent;
         
-        _movementState = new MovementState(this, animator);
+        //_movementState = new MovementState(this, animator);
         _jumpState = new JumpState(this, animator);
         _dashState = new DashState(this, animator);
         
-        At(_movementState, _jumpState, new FunctionPredicated(() => playerJump.IsJumping));
-        At(_jumpState, _movementState, new FunctionPredicated(() => !playerJump.IsJumping));
+       // At(_movementState, _jumpState, new FunctionPredicated(() => playerJump.IsJumping));
+       //At(_jumpState, _movementState, new FunctionPredicated(() => !playerJump.IsJumping));
         
-        At(_movementState, _dashState, new FunctionPredicated(() => _isDashing));
-        At(_dashState, _movementState, new FunctionPredicated(() => !_isDashing));
+       // At(_movementState, _dashState, new FunctionPredicated(() => _isDashing));
+       // At(_dashState, _movementState, new FunctionPredicated(() => !_isDashing));
         
-        stateMachine.SetState(_movementState);
+       // stateMachine.SetState(_movementState);
     }
 
     private void PlayerControls_OnDashEvent(bool isDashing)
