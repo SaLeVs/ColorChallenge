@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public abstract class State : MonoBehaviour
@@ -64,6 +65,21 @@ public abstract class State : MonoBehaviour
 
     public State Leaf()
     {
-        State state = GetTransition();
+        State state = this;
+        
+        while (state.activeChild != null)
+        {
+            state = state.activeChild;
+        }
+
+        return state;
+    }
+
+    public IEnumerable<State> PathToRoot()
+    {
+        for (State state = this; state != null; state = state.parent)
+        {
+            yield return state;
+        }
     }
 }
