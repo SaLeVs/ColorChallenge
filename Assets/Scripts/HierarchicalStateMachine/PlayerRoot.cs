@@ -1,19 +1,19 @@
 using UnityEngine;
 
-public class PlayerStates : State
+public class PlayerRoot : State
 {
-    public readonly Grounded Grounded;
-    public readonly AirBorne Airborne;
+    public readonly GroundedState Grounded;
+    public readonly AirborneState Airborne;
     
     private readonly PlayerStateData _playerStateData;
     
-    
-    
-    public PlayerStates(HierarchicalStateMachine stateMachine, PlayerStateData data) : base(stateMachine, null)
+    public PlayerRoot(HierarchicalStateMachine stateMachine, PlayerStateData data) : base(stateMachine, null)
     {
         _playerStateData = data;
-        Grounded = new Grounded(stateMachine, this, _playerStateData);
-        Airborne = new AirBorne(stateMachine, this, _playerStateData);
+        Grounded = new GroundedState(stateMachine, this, _playerStateData);
+        Airborne = new AirborneState(stateMachine, this, _playerStateData);
     }
     
+    protected override State GetInitialState() => Grounded;
+    protected override State GetTransition() => _playerStateData.isGrounded ? null : Airborne;
 }
