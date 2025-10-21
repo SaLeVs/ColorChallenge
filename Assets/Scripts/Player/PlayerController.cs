@@ -31,12 +31,7 @@ public class PlayerController : NetworkBehaviour
     
     public override void OnNetworkSpawn()
     {
-        if (!IsOwner) return;
         
-        inputReader.OnMoveEvent += PlayerControls_OnMoveEvent;
-        inputReader.OnSprintEvent += PlayerControls_OnSprintEvent;
-        inputReader.OnJumpEvent += PlayerControls_OnJumpEvent;
-        inputReader.OnDashEvent += PlayerControls_OnDashEvent;
         
         //_movementState = new MovementState(this, animator);
         _jumpState = new JumpState(this, animator);
@@ -51,31 +46,7 @@ public class PlayerController : NetworkBehaviour
        // stateMachine.SetState(_movementState);
     }
 
-    private void PlayerControls_OnDashEvent(bool isDashing)
-    {
-        _isDashing = isDashing;
-        
-        if (!isDashing) return;
-        
-        stateMachine.SetState(_dashState);
-    }
-
-    private void PlayerControls_OnMoveEvent(Vector2 movementInput)
-    {
-        _movementInput = movementInput.normalized;
-    }
     
-    private void PlayerControls_OnSprintEvent(bool isSprinting)
-    {
-        _isSprinting = isSprinting;
-    }
-    
-    private void PlayerControls_OnJumpEvent(bool isJumping)
-    {
-        if (!isJumping) return;
-        
-       stateMachine.SetState(_jumpState);
-    }
     
     
     private void At(IState from, IState target, IPredicated predicated)

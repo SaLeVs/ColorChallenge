@@ -16,13 +16,22 @@ public class PlayerStateDriver : NetworkBehaviour
     [SerializeField] private PlayerMovement playerMovement;
     [SerializeField] private PlayerDash playerDash;
     [SerializeField] private PlayerJump playerJump;
+    [SerializeField] private SpeedController playerSpeedController;
     
     private HierarchicalStateMachine _stateMachine;
     private State _rootState;
     private String _lastPath;
     
+    private Vector2 _lastMoveInput;
+    private bool _lastSprintState;
+    
     public override void OnNetworkSpawn()
     {
+        if (IsServer)
+        {
+            groundCheck.IsGrounded.OnValueChanged += GroundCheck_OnValueChanged;
+        }
+        
         if (!IsOwner) return;
         
         _rootState = new PlayerRoot(null, playerStateData);
@@ -30,6 +39,48 @@ public class PlayerStateDriver : NetworkBehaviour
         var stateMachineBuilder = new StateMachineBuilder(_rootState);
         _stateMachine = stateMachineBuilder.Build();
         
+        inputReader.OnMoveEvent += PlayerControls_OnMoveEvent;
+        inputReader.OnSprintEvent += PlayerControls_OnSprintEvent;
+        inputReader.OnJumpEvent += PlayerControls_OnJumpEvent;
+        inputReader.OnDashEvent += PlayerControls_OnDashEvent;
+        
+        playerStateData.playerMovement = playerMovement;
+        playerStateData.playerDash = playerDash;
+        playerStateData.playerJump = playerJump;
+        
+    }
+    
+    private void GroundCheck_OnValueChanged(bool previousValue, bool newValue)
+    {
+        playerStateData.isGrounded = newValue;
+    }
+    
+    private void PlayerControls_OnDashEvent(bool isDashing)
+    {
+        playerStateData.isDashing = isDashing;
+        
+    }
+
+    private void PlayerControls_OnMoveEvent(Vector2 movementInput)
+    {
+        playerStateData.moveInput = movementInput;
+
+        if (playerStateData.moveInput != _lastMoveInput)
+        {
+            playerMovement.SendInputToServerRpc(playerStateData.moveInput);
+            _lastMoveInput = playerStateData.moveInput;
+        }
+    }
+    
+    private void PlayerControls_OnSprintEvent(bool isSprinting)
+    {
+        playerStateData.isSprinting = isSprinting;
+        playerMovement.SendIsSprintingToServerRpc(playerStateData.isSprinting);
+    }
+    
+    private void PlayerControls_OnJumpEvent(bool isJumping)
+    {
+        playerStateData.isJumping = isJumping;
         
     }
     
@@ -55,14 +106,12 @@ public class PlayerStateDriver : NetworkBehaviour
 [Serializable]
 public class PlayerStateData
 {
-   public Vector2 moveInput;
-    public float  walkSpeed;
-    public float  runSpeed;
-    public float  dashSpeed;
-    public float  jumpForce;
-    public bool  isRunning;
-    public bool  isWalking;
+    public Vector2 moveInput;
     public bool isGrounded;
     public bool isDashing;
     public bool isJumping;
+    public bool  isSprinting;
+    public PlayerMovement playerMovement;
+    public PlayerJump playerJump;
+    public PlayerDash playerDash;
 }

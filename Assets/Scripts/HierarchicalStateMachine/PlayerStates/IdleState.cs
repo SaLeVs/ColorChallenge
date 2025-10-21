@@ -9,9 +9,9 @@ public class IdleState : State
         _playerStateData = data;
     }
 
-    protected override void OnEnter()
+    protected override void OnUpdate(float deltaTime)
     {
-        // Set velocity to zero or play idle animation
+        _playerStateData.playerMovement.Movement();
     }
     
     protected override State GetTransition() 

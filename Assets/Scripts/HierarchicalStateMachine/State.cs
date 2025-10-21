@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using UnityEngine;
 
 public abstract class State
 {
@@ -18,20 +19,21 @@ public abstract class State
     protected virtual void OnEnter() { }
     protected virtual void OnExit() { }
     protected virtual void OnUpdate(float deltaTime) {  }
+    protected virtual void OnFixedUpdate(float fixedDeltaTime) { }
     
     internal void Enter()
     {
         if (parent != null)
         {
             parent.activeChild = this;
-            OnEnter();
-            
-            State initialState = GetInitialState();
+        }
 
-            if (initialState != null)
-            {
-                initialState.Enter();
-            }
+        OnEnter();
+    
+        State initialState = GetInitialState();
+        if (initialState != null)
+        {
+            initialState.Enter();
         }
     }
 
@@ -60,6 +62,23 @@ public abstract class State
             activeChild.Update(deltaTime);
         }
         OnUpdate(deltaTime);
+    }
+    
+    internal void FixedUpdate(float fixedDeltaTime)
+    {
+        State state = GetTransition();
+        
+        if (state != null)
+        {
+            stateMachine.transitionSequencer.RequestTransition(this, state);
+            return;
+        }
+
+        if (activeChild != null)
+        {
+            activeChild.FixedUpdate(fixedDeltaTime);
+        }
+        OnFixedUpdate(fixedDeltaTime);
     }
 
     public State Leaf()
