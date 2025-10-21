@@ -25,6 +25,10 @@ public class PlayerStateDriver : NetworkBehaviour
     {
         if (!IsOwner) return;
         
+        _rootState = new PlayerRoot(null, playerStateData);
+        
+        var stateMachineBuilder = new StateMachineBuilder(_rootState);
+        _stateMachine = stateMachineBuilder.Build();
         
         
     }
@@ -51,7 +55,7 @@ public class PlayerStateDriver : NetworkBehaviour
 [Serializable]
 public class PlayerStateData
 {
-   public Vector3 moveDirection;
+   public Vector2 moveInput;
     public float  walkSpeed;
     public float  runSpeed;
     public float  dashSpeed;
@@ -60,4 +64,5 @@ public class PlayerStateData
     public bool  isWalking;
     public bool isGrounded;
     public bool isDashing;
+    public bool isJumping;
 }

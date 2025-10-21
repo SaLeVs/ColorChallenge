@@ -2,8 +2,10 @@ using UnityEngine;
 
 public class GroundedState : State
 {
-    
     private readonly PlayerStateData _playerStateData;
+
+    public readonly IdleState Idle;
+    public readonly MovementState Movement;
     
     public GroundedState(HierarchicalStateMachine stateMachine, State parent, PlayerStateData data) : base(stateMachine, parent)
     {
@@ -15,5 +17,16 @@ public class GroundedState : State
         Debug.Log("Entered Grounded State");
     }
 
-   
+    protected override State GetInitialState() => Idle;
+
+    protected override State GetTransition()
+    {
+        if (_playerStateData.isJumping)
+        {
+            _playerStateData.isJumping = false;
+            return ((PlayerRoot)parent).Airborne;
+        }
+        
+        return _playerStateData.isGrounded ? null : ((PlayerRoot)parent).Airborne;
+    }
 }
