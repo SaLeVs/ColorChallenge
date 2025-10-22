@@ -6,12 +6,14 @@ public class GroundedState : State
 
     public readonly IdleState Idle;
     public readonly MovementState Movement;
+    public readonly JumpState Jump;
     
     public GroundedState(HierarchicalStateMachine stateMachine, State parent, PlayerStateData data) : base(stateMachine, parent)
     {
         _playerStateData = data;
         Idle = new IdleState(stateMachine, this, data);
         Movement = new MovementState(stateMachine, this, data);
+        Jump = new JumpState(stateMachine, this, data);
     }
     
     protected override void OnEnter()
@@ -23,12 +25,12 @@ public class GroundedState : State
 
     protected override State GetTransition()
     {
-        if (_playerStateData.isJumping)
-        {
-            _playerStateData.isJumping = false;
+        if (!_playerStateData.isGrounded)
             return ((PlayerRoot)parent).Airborne;
-        }
         
-        return _playerStateData.isGrounded ? null : ((PlayerRoot)parent).Airborne;
+        if (_playerStateData.isJumping)
+            return Jump;
+        
+        return null;
     }
 }

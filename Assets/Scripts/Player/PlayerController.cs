@@ -34,7 +34,7 @@ public class PlayerController : NetworkBehaviour
         
         
         //_movementState = new MovementState(this, animator);
-        _jumpState = new JumpState(this, animator);
+        // _jumpState = new JumpState(this, animator);
         _dashState = new DashState(this, animator);
         
        // At(_movementState, _jumpState, new FunctionPredicated(() => playerJump.IsJumping));
