@@ -3,6 +3,7 @@ using UnityEngine;
 public class IdleState : State
 {
     readonly PlayerStateData _playerStateData;
+    private const float _threshold = 0.01f;
     
     public IdleState(HierarchicalStateMachine stateMachine, State parent, PlayerStateData data) : base(stateMachine, parent)
     {
@@ -16,6 +17,6 @@ public class IdleState : State
     
     protected override State GetTransition() 
     {
-        return Mathf.Abs(_playerStateData.moveInput.x) > 0.1f ? ((GroundedState)parent).Movement : null;
+        return Mathf.Abs(_playerStateData.moveInput.x) > _threshold ? ((GroundedState)parent).Movement : null;
     }
 }

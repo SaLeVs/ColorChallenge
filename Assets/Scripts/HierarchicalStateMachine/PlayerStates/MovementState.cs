@@ -3,6 +3,7 @@ using UnityEngine;
 public class MovementState : State
 {
     readonly PlayerStateData _playerStateData;
+    private const float _threshold = 0.01f;
     
     public MovementState(HierarchicalStateMachine stateMachine, State parent, PlayerStateData data) : base(stateMachine, parent)
     {
@@ -18,6 +19,6 @@ public class MovementState : State
     {
         if (!_playerStateData.isGrounded) return ((PlayerRoot)parent).Airborne;
         
-        return Mathf.Abs(_playerStateData.moveInput.x) <= 0.1f ? ((GroundedState)parent).Idle : null;
+        return Mathf.Abs(_playerStateData.moveInput.x) <= _threshold ? ((GroundedState)parent).Idle : null;
     }
 }
