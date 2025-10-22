@@ -9,6 +9,12 @@ public class HierarchicalStateMachine
 
     private bool started;
 
+    public HierarchicalStateMachine(State rootState)
+    {
+        this.rootState = rootState;
+        transitionSequencer = new TransitionSequencer(this);
+    }
+    
     public void Start()
     {
         if (started) return;
@@ -24,16 +30,23 @@ public class HierarchicalStateMachine
         InternalTick(deltaTime);
     }
     
+    public void FixedTick(float fixedDeltaTime)
+    {
+        if (!started) return;
+        
+        InternalFixedTick(fixedDeltaTime);
+    }
+    
     internal void InternalTick(float deltaTime)
     {
         rootState.Update(deltaTime);
     }
     
-    public HierarchicalStateMachine(State rootState)
+    internal void InternalFixedTick(float fixedDeltaTime)
     {
-        this.rootState = rootState;
-        transitionSequencer = new TransitionSequencer(this);
+        rootState.FixedUpdate(fixedDeltaTime);
     }
+    
     
     public void ChangeState(State from, State to)
     {

@@ -96,6 +96,18 @@ public class PlayerStateDriver : NetworkBehaviour
         }
     }
     
+    private void FixedUpdate()
+    {
+        _stateMachine.FixedTick(Time.fixedDeltaTime);
+        
+        var path = StatePath(_stateMachine.rootState.Leaf());
+        if (path != _lastPath)
+        {
+            Debug.Log($"State changed to: {path}");
+            _lastPath = path;
+        }
+    }
+    
     static string StatePath(State state)
     {
         return string.Join(" > ", state.PathToRoot().AsEnumerable().Reverse().Select(s => s.ToString()));
