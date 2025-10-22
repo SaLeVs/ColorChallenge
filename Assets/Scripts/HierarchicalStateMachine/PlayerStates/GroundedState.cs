@@ -27,9 +27,13 @@ public class GroundedState : State
     {
         if (!_playerStateData.isGrounded)
             return ((PlayerRoot)parent).Airborne;
-        
+
         if (_playerStateData.isJumping)
-            return Jump;
+        {
+            _playerStateData.isJumping = false;
+            return Jump; 
+        }
+           
         
         return null;
     }

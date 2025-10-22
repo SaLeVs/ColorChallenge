@@ -11,9 +11,9 @@ public class JumpState : State
     protected override void OnEnter()
     {
         if (!_playerStateData.playerJump.IsOwner) return;
-
+        
         _playerStateData.playerJump.SendJumpRequestServerRpc();
-        _playerStateData.isJumping = true;
+        
     }
     
     protected override State GetTransition()

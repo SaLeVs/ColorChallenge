@@ -66,7 +66,6 @@ public class HierarchicalStateMachine
         while (stack.Count > 0)
         {
             stack.Pop().Enter();
-            Debug.Log("Entered State: " + to.GetType().Name);
         }
     }
     

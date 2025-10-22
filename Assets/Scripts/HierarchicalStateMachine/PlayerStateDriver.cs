@@ -81,7 +81,6 @@ public class PlayerStateDriver : NetworkBehaviour
     private void PlayerControls_OnJumpEvent(bool isJumping)
     {
         playerStateData.isJumping = isJumping;
-        
     }
     
     private void Update()
