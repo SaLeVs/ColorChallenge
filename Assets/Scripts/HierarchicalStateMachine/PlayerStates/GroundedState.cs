@@ -10,6 +10,8 @@ public class GroundedState : State
     public GroundedState(HierarchicalStateMachine stateMachine, State parent, PlayerStateData data) : base(stateMachine, parent)
     {
         _playerStateData = data;
+        Idle = new IdleState(stateMachine, this, data);
+        Movement = new MovementState(stateMachine, this, data);
     }
     
     protected override void OnEnter()

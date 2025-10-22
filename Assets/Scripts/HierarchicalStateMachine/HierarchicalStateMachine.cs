@@ -1,5 +1,6 @@
 
 using System.Collections.Generic;
+using UnityEngine;
 
 public class HierarchicalStateMachine
 {
@@ -8,6 +9,12 @@ public class HierarchicalStateMachine
 
     private bool started;
 
+    public HierarchicalStateMachine(State rootState)
+    {
+        this.rootState = rootState;
+        transitionSequencer = new TransitionSequencer(this);
+    }
+    
     public void Start()
     {
         if (started) return;
@@ -18,21 +25,26 @@ public class HierarchicalStateMachine
     
     public void Tick(float deltaTime)
     {
-        if (!started) return;
+        if (!started)
+        {
+            Start();
+        }
         
         InternalTick(deltaTime);
     }
-    
-    internal void InternalTick(float deltaTime)
+    public void FixedTick(float fixedDeltaTime)
     {
-        rootState.Update(deltaTime);
+        if (!started)
+        {
+            Start();
+        }
+        
+        InternalFixedTick(fixedDeltaTime);
     }
     
-    public HierarchicalStateMachine(State rootState)
-    {
-        this.rootState = rootState;
-        transitionSequencer = new TransitionSequencer(this);
-    }
+    internal void InternalTick(float deltaTime) => rootState.Update(deltaTime);
+    internal void InternalFixedTick(float fixedDeltaTime) => rootState.FixedUpdate(fixedDeltaTime);
+    
     
     public void ChangeState(State from, State to)
     {
@@ -40,7 +52,7 @@ public class HierarchicalStateMachine
         
         State lastCommonAncestor = TransitionSequencer.ComputeLastCommonAncestor(from, to);
 
-        for (State state = from; state != null; state = state.parent)
+        for (State state = from; state != lastCommonAncestor; state = state.parent)
         {
             state.Exit();
         }
@@ -54,8 +66,8 @@ public class HierarchicalStateMachine
         while (stack.Count > 0)
         {
             stack.Pop().Enter();
+            Debug.Log("Entered State: " + to.GetType().Name);
         }
     }
-    
     
 }

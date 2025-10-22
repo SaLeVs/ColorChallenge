@@ -63,11 +63,16 @@ public class PlayerMovement : NetworkBehaviour
     {
         orientation.rotation = clientRotation;
     }
+
+    private void FixedUpdate()
+    {
+        if (!IsServer) return;
+
+        Movement();
+    }
     
     public void Movement()
     {
-        if (!IsServer) return;
-        
         _moveDirection = orientation.forward * _serverMovementInput.y + orientation.right * _serverMovementInput.x;
         _currentMovementSpeed = _serverIsSprinting ? sprintSpeed : walkSpeed;
         speedController.SetMaxSpeedServer(_currentMovementSpeed);

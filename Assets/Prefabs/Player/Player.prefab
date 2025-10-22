@@ -13,10 +13,9 @@ GameObject:
   - component: {fileID: 2585707542145046389}
   - component: {fileID: 896778772566904544}
   - component: {fileID: 5000765923488125753}
+  - component: {fileID: 2992573539656691911}
   - component: {fileID: 4278380876193921051}
   - component: {fileID: 24899854424979943}
-  - component: {fileID: 9207540321727549505}
-  - component: {fileID: 641930318777906037}
   - component: {fileID: 8271954838195923065}
   - component: {fileID: 179112678543541392}
   - component: {fileID: 1905855126354342878}
@@ -59,7 +58,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 589395650
+  GlobalObjectIdHash: 99622378
   InScenePlacedSourceGlobalObjectIdHash: 589395650
   DeferredDespawnTick: 0
   Ownership: 1
@@ -162,6 +161,39 @@ Rigidbody:
   m_Interpolate: 1
   m_Constraints: 112
   m_CollisionDetection: 1
+--- !u!114 &2992573539656691911
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1544591811524114930}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ef7d72a08f612954693ebe55810d9c16, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerStateDriver
+  ShowTopMostFoldoutHeaderGroup: 1
+  playerStateData:
+    moveInput: {x: 0, y: 0}
+    walkSpeed: 0
+    runSpeed: 0
+    dashSpeed: 0
+    jumpForce: 0
+    isRunning: 0
+    isWalking: 0
+    isGrounded: 0
+    isDashing: 0
+    isJumping: 0
+  groundCheck: {fileID: 4278380876193921051}
+  orientation: {fileID: 6581002943434912402}
+  rb: {fileID: 5000765923488125753}
+  animator: {fileID: 6632841647919455764}
+  inputReader: {fileID: 11400000, guid: 9c5f180e0f0ea33459be3ea5021ce389, type: 2}
+  playerMovement: {fileID: 8271954838195923065}
+  playerDash: {fileID: 179112678543541392}
+  playerJump: {fileID: 1905855126354342878}
+  playerSpeedController: {fileID: 24899854424979943}
 --- !u!114 &4278380876193921051
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -195,38 +227,6 @@ MonoBehaviour:
   ShowTopMostFoldoutHeaderGroup: 1
   maxSpeed: 7
   rb: {fileID: 5000765923488125753}
---- !u!114 &9207540321727549505
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1544591811524114930}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 944111570e6015e4d8b62ce31a18c8eb, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::StateMachine
-  ShowTopMostFoldoutHeaderGroup: 1
---- !u!114 &641930318777906037
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1544591811524114930}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 48e0e1fcd9d440e469c378b1ecaf6a11, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerController
-  ShowTopMostFoldoutHeaderGroup: 1
-  inputReader: {fileID: 11400000, guid: 9c5f180e0f0ea33459be3ea5021ce389, type: 2}
-  animator: {fileID: 6632841647919455764}
-  playerMovement: {fileID: 8271954838195923065}
-  playerJump: {fileID: 1905855126354342878}
-  playerDash: {fileID: 179112678543541392}
-  stateMachine: {fileID: 9207540321727549505}
 --- !u!114 &8271954838195923065
 MonoBehaviour:
   m_ObjectHideFlags: 0
