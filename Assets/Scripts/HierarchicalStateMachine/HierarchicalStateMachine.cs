@@ -25,27 +25,25 @@ public class HierarchicalStateMachine
     
     public void Tick(float deltaTime)
     {
-        if (!started) return;
+        if (!started)
+        {
+            Start();
+        }
         
         InternalTick(deltaTime);
     }
-    
     public void FixedTick(float fixedDeltaTime)
     {
-        if (!started) return;
+        if (!started)
+        {
+            Start();
+        }
         
         InternalFixedTick(fixedDeltaTime);
     }
     
-    internal void InternalTick(float deltaTime)
-    {
-        rootState.Update(deltaTime);
-    }
-    
-    internal void InternalFixedTick(float fixedDeltaTime)
-    {
-        rootState.FixedUpdate(fixedDeltaTime);
-    }
+    internal void InternalTick(float deltaTime) => rootState.Update(deltaTime);
+    internal void InternalFixedTick(float fixedDeltaTime) => rootState.FixedUpdate(fixedDeltaTime);
     
     
     public void ChangeState(State from, State to)
@@ -54,7 +52,7 @@ public class HierarchicalStateMachine
         
         State lastCommonAncestor = TransitionSequencer.ComputeLastCommonAncestor(from, to);
 
-        for (State state = from; state != null; state = state.parent)
+        for (State state = from; state != lastCommonAncestor; state = state.parent)
         {
             state.Exit();
         }
@@ -71,6 +69,5 @@ public class HierarchicalStateMachine
             Debug.Log("Entered State: " + to.GetType().Name);
         }
     }
-    
     
 }
