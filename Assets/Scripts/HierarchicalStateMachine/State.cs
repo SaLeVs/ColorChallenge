@@ -42,9 +42,10 @@ public abstract class State
         if (activeChild != null)
         {
             activeChild.OnExit();
-            activeChild = null;
-            OnExit();
         }
+        
+        activeChild = null;
+        OnExit();
     }
     
     internal void Update(float deltaTime)
