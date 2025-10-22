@@ -10,8 +10,8 @@ public class PlayerRoot : State
     public PlayerRoot(HierarchicalStateMachine stateMachine, PlayerStateData data) : base(stateMachine, null)
     {
         _playerStateData = data;
-        Grounded = new GroundedState(stateMachine, this, _playerStateData);
-        Airborne = new AirborneState(stateMachine, this, _playerStateData);
+        Grounded = new GroundedState(stateMachine, this, data);
+        Airborne = new AirborneState(stateMachine, this, data);
     }
     
     protected override State GetInitialState() => Grounded;
