@@ -58,7 +58,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 99622378
+  GlobalObjectIdHash: 589395650
   InScenePlacedSourceGlobalObjectIdHash: 589395650
   DeferredDespawnTick: 0
   Ownership: 1
@@ -176,15 +176,13 @@ MonoBehaviour:
   ShowTopMostFoldoutHeaderGroup: 1
   playerStateData:
     moveInput: {x: 0, y: 0}
-    walkSpeed: 0
-    runSpeed: 0
-    dashSpeed: 0
-    jumpForce: 0
-    isRunning: 0
-    isWalking: 0
     isGrounded: 0
     isDashing: 0
     isJumping: 0
+    isSprinting: 0
+    playerMovement: {fileID: 0}
+    playerJump: {fileID: 0}
+    playerDash: {fileID: 0}
   groundCheck: {fileID: 4278380876193921051}
   orientation: {fileID: 6581002943434912402}
   rb: {fileID: 5000765923488125753}
@@ -225,7 +223,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpeedController
   ShowTopMostFoldoutHeaderGroup: 1
-  maxSpeed: 7
+  maxSpeed: 8
   rb: {fileID: 5000765923488125753}
 --- !u!114 &8271954838195923065
 MonoBehaviour:
@@ -245,8 +243,8 @@ MonoBehaviour:
   orientation: {fileID: 6581002943434912402}
   groundCheck: {fileID: 4278380876193921051}
   speedController: {fileID: 24899854424979943}
-  walkSpeed: 7
-  sprintSpeed: 10
+  walkSpeed: 8
+  sprintSpeed: 11
   rotationSpeed: 7
   groundLinearDrag: 5
   airMovementSpeedMultiplier: 0.4
@@ -284,7 +282,7 @@ MonoBehaviour:
   ShowTopMostFoldoutHeaderGroup: 1
   rb: {fileID: 5000765923488125753}
   groundCheck: {fileID: 4278380876193921051}
-  jumpForce: 5
+  jumpForce: 8
 --- !u!1 &1651834494849962232
 GameObject:
   m_ObjectHideFlags: 0
@@ -752,7 +750,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 31321ba15b8f8eb4c954353edc038b1d, type: 2}
+  - {fileID: 2100000, guid: e1cfe352155b7d64d83dd1969a88ced8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
