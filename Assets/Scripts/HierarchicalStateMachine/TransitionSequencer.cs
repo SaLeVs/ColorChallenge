@@ -1,8 +1,16 @@
+using System;
 using System.Collections.Generic;
 
 public class TransitionSequencer
 {
     public readonly HierarchicalStateMachine stateMachine;
+    private ISequencer _sequencer;
+    private Action _nextAction;
+    
+    (State from, State to)? pendingState;
+    
+    private State _lastFrom;
+    private State _lastTo;
     
     public TransitionSequencer(HierarchicalStateMachine stateMachine)
     {
@@ -11,12 +19,29 @@ public class TransitionSequencer
 
     public void RequestTransition(State from, State to)
     {
-        stateMachine.ChangeState(from, to);
+        if (to == null || from == null) return;
+        
+        if(_sequencer != null)
+        {
+            pendingState = (from, to);
+            return;
+        }
+        
+        BeginTransition(from, to);
+        
     }
     
     private void BeginTransition(State from, State to)
     {
-        
+        _sequencer = new NoopPhase();
+        _sequencer.Start();
+
+        _nextAction = () =>
+        {
+            stateMachine.ChangeState(from, to);
+            _sequencer = new NoopPhase();
+            _sequencer.Start();
+        };
     }
     
     private void EndTransition(State from, State to)

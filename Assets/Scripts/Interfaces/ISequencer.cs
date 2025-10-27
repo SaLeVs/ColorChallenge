@@ -1,8 +1,8 @@
 
 public interface ISequencer
 {
-    public bool IsDone { get; }
-    public void Start();
-    public bool Update();
+    bool IsDone { get; }
+    void Start();
+    bool Update();
 
 }
