@@ -11,7 +11,7 @@ public class AirborneState : State
     
     protected override void OnEnter()
     {
-        Debug.Log("Entered Airborne State");
+        
     }
     
     protected override State GetTransition() => _playerStateData.isGrounded ? ((PlayerRoot)parent).Grounded : null;

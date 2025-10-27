@@ -30,7 +30,7 @@ public class HierarchicalStateMachine
             Start();
         }
         
-        InternalTick(deltaTime);
+        transitionSequencer.Tick(deltaTime);
     }
     public void FixedTick(float fixedDeltaTime)
     {
@@ -39,7 +39,7 @@ public class HierarchicalStateMachine
             Start();
         }
         
-        InternalFixedTick(fixedDeltaTime);
+        transitionSequencer.FixedTick(fixedDeltaTime);
     }
     
     internal void InternalTick(float deltaTime) => rootState.Update(deltaTime);

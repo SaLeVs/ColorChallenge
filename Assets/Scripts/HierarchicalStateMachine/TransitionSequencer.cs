@@ -44,9 +44,61 @@ public class TransitionSequencer
         };
     }
     
-    private void EndTransition(State from, State to)
+    private void EndTransition()
     {
-        
+        _sequencer = null;
+
+        if (pendingState.HasValue)
+        {
+            (State from, State to) pending = pendingState.Value;
+            pendingState = null;
+            
+            BeginTransition(pending.from, pending.to);
+        }
+    }
+
+    public void Tick(float deltaTime)
+    {
+        if (_sequencer != null)
+        {
+            if (_sequencer.Update())
+            {
+                if(_nextAction != null)
+                {
+                    var next = _nextAction;
+                    _nextAction = null;
+                    next();
+                }
+                else
+                {
+                    EndTransition();
+                }
+            }
+            return; // while transitioning, don't run normal updates
+        }
+        stateMachine.InternalTick(deltaTime);
+    }
+    
+    public void FixedTick(float fixedDeltaTime)
+    {
+        if (_sequencer != null)
+        {
+            if (_sequencer.FixedUpdate())
+            {
+                if(_nextAction != null)
+                {
+                    var next = _nextAction;
+                    _nextAction = null;
+                    next();
+                }
+                else
+                {
+                    EndTransition();
+                }
+            }
+            return; // while transitioning, don't run normal updates
+        }
+        stateMachine.InternalFixedTick(fixedDeltaTime);
     }
     
     public static State ComputeLastCommonAncestor(State from, State to)
