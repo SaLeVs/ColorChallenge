@@ -13,7 +13,17 @@ public class TransitionSequencer
     {
         stateMachine.ChangeState(from, to);
     }
-
+    
+    private void BeginTransition(State from, State to)
+    {
+        
+    }
+    
+    private void EndTransition(State from, State to)
+    {
+        
+    }
+    
     public static State ComputeLastCommonAncestor(State from, State to)
     {
         var allParents = new HashSet<State>();
