@@ -7,6 +7,7 @@ public class GroundedState : State
     public readonly IdleState Idle;
     public readonly MovementState Movement;
     public readonly JumpState Jump;
+    public readonly DashState Dash;
     
     public GroundedState(HierarchicalStateMachine stateMachine, State parent, PlayerStateData data) : base(stateMachine, parent)
     {
@@ -14,6 +15,8 @@ public class GroundedState : State
         Idle = new IdleState(stateMachine, this, data);
         Movement = new MovementState(stateMachine, this, data);
         Jump = new JumpState(stateMachine, this, data);
+        Dash = new DashState(stateMachine, this, data);
+        AddActivity(new DelayActivationActivity { delaySeconds = 0.1f  });
     }
     
     protected override void OnEnter()
@@ -32,6 +35,11 @@ public class GroundedState : State
         {
             _playerStateData.isJumping = false;
             return Jump; 
+        }
+
+        if (_playerStateData.isDashing)
+        {
+            return Dash;
         }
            
         

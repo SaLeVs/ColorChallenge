@@ -31,6 +31,7 @@ public class PlayerDash : NetworkBehaviour
     [Rpc(SendTo.Server, RequireOwnership = false)]
     public void SendDashRequestServerRpc(bool isDashing, Vector2 movementInput)
     {
+        Debug.Log($"Dash Request Received on Server: {isDashing}");
         if (!isDashing) return;
         if (_isCooldownActive) return;
         

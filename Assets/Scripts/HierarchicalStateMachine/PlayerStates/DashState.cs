@@ -1,0 +1,23 @@
+using UnityEngine;
+
+public class DashState : State
+{
+    private readonly PlayerStateData _playerStateData;
+    
+    public DashState(HierarchicalStateMachine stateMachine, State parent, PlayerStateData data) : base(stateMachine, parent)
+    {
+        _playerStateData = data;
+    }
+    protected override void OnEnter()
+    {
+        if (!_playerStateData.playerDash.IsOwner) return;
+        
+        _playerStateData.playerDash.SendDashRequestServerRpc(_playerStateData.isDashing, _playerStateData.moveInput);
+        
+    }
+    
+    protected override State GetTransition()
+    {
+        return _playerStateData.isDashing == false ? ((GroundedState)parent).Movement : null;
+    }
+}

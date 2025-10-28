@@ -6,11 +6,20 @@ public abstract class State
     public readonly HierarchicalStateMachine stateMachine;
     public readonly State parent;
     public State activeChild;
+    public List<IActivity> activities = new List<IActivity>();
+    public IReadOnlyList<IActivity> Activities => activities;
     
     protected State(HierarchicalStateMachine stateMachine, State parent = null)
     {
         this.stateMachine = stateMachine;
         this.parent = parent;
+    }
+    
+    public void AddActivity(IActivity activity)
+    {
+        if (activity == null) return;
+        
+        activities.Add(activity);
     }
 
     protected virtual State GetInitialState() => null;
