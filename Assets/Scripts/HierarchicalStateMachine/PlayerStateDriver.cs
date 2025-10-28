@@ -84,6 +84,8 @@ public class PlayerStateDriver : NetworkBehaviour
     
     private void Update()
     {
+        if (!IsOwner) return;
+        
         _stateMachine.Tick(Time.deltaTime);
         
         var path = StatePath(_stateMachine.rootState.Leaf());
@@ -96,6 +98,8 @@ public class PlayerStateDriver : NetworkBehaviour
     
     private void FixedUpdate()
     {
+        if (!IsOwner) return;
+        
         _stateMachine.FixedTick(Time.fixedDeltaTime);
         
         var path = StatePath(_stateMachine.rootState.Leaf());
