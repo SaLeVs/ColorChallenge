@@ -22,6 +22,6 @@ public class PlayerRoot : State
         if (_playerStateData.isDashing)
             return Dash;
         
-        return _playerStateData.isGrounded ? null : Airborne;
+        return _playerStateData.isGrounded.Value ? null : Airborne;
     }
 }

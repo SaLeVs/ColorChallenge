@@ -31,6 +31,10 @@ public class PlayerStateDriver : NetworkBehaviour
         {
             groundCheck.IsGrounded.OnValueChanged += GroundCheck_OnValueChanged;
         }
+        playerStateData.isGrounded.OnValueChanged += (prev, current) =>
+        {
+            playerStateData.isGrounded.Value = current;
+        };
         
         if (!IsOwner) return;
         
@@ -52,7 +56,7 @@ public class PlayerStateDriver : NetworkBehaviour
     
     private void GroundCheck_OnValueChanged(bool previousValue, bool newValue)
     {
-        playerStateData.isGrounded = newValue;
+        playerStateData.isGrounded.Value = newValue;
     }
     
     private void PlayerControls_OnDashEvent(bool isDashing)
@@ -121,11 +125,12 @@ public class PlayerStateDriver : NetworkBehaviour
 public class PlayerStateData
 {
     public Vector2 moveInput;
-    public bool isGrounded;
     public bool isDashing;
     public bool isJumping;
     public bool  isSprinting;
     public PlayerMovement playerMovement;
     public PlayerJump playerJump;
     public PlayerDash playerDash;
+    
+    public NetworkVariable<bool> isGrounded = new NetworkVariable<bool>();
 }
