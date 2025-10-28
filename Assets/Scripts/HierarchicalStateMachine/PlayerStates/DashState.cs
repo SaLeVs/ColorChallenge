@@ -10,14 +10,29 @@ public class DashState : State
     }
     protected override void OnEnter()
     {
+        Debug.Log("On enter dash state");
+        
         if (!_playerStateData.playerDash.IsOwner) return;
         
         _playerStateData.playerDash.SendDashRequestServerRpc(_playerStateData.isDashing, _playerStateData.moveInput);
         
+        Debug.Log("Dashing player");
     }
     
     protected override State GetTransition()
     {
-        return _playerStateData.isDashing == false ? ((GroundedState)parent).Movement : null;
+        if (!_playerStateData.isDashing)
+        {
+            if (_playerStateData.isGrounded)
+            {
+                return ((PlayerRoot)parent).Grounded;
+            }
+            else
+            {
+                return ((PlayerRoot)parent).Airborne;
+            }
+        }
+
+        return null;
     }
 }

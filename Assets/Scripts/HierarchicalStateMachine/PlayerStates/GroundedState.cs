@@ -7,7 +7,10 @@ public class GroundedState : State
     public readonly IdleState Idle;
     public readonly MovementState Movement;
     public readonly JumpState Jump;
-    public readonly DashState Dash;
+    
+    private readonly float _enterMovementThreshold = 0.1f;
+    private readonly float _exitMovementThreshold = 0.05f; 
+    private float _moveInputMagnitude;
     
     public GroundedState(HierarchicalStateMachine stateMachine, State parent, PlayerStateData data) : base(stateMachine, parent)
     {
@@ -15,33 +18,32 @@ public class GroundedState : State
         Idle = new IdleState(stateMachine, this, data);
         Movement = new MovementState(stateMachine, this, data);
         Jump = new JumpState(stateMachine, this, data);
-        Dash = new DashState(stateMachine, this, data);
+        
         AddActivity(new DelayActivationActivity { delaySeconds = 0.1f  });
     }
     
-    protected override void OnEnter()
-    {
-        Debug.Log("Entered Grounded State");
-    }
+    protected override void OnEnter() { }
 
     protected override State GetInitialState() => Idle;
 
     protected override State GetTransition()
     {
-        if (!_playerStateData.isGrounded)
-            return ((PlayerRoot)parent).Airborne;
-
         if (_playerStateData.isJumping)
         {
             _playerStateData.isJumping = false;
             return Jump; 
         }
-
-        if (_playerStateData.isDashing)
-        {
-            return Dash;
-        }
-           
+        
+        if (!_playerStateData.isGrounded)
+            return ((PlayerRoot)parent).Airborne;
+        
+        _moveInputMagnitude = _playerStateData.moveInput.magnitude;
+        
+        if (_moveInputMagnitude < _exitMovementThreshold)
+            return Idle;
+        
+        if (_moveInputMagnitude > _enterMovementThreshold)
+            return Movement;
         
         return null;
     }

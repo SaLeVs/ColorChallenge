@@ -58,7 +58,7 @@ public class PlayerStateDriver : NetworkBehaviour
     private void PlayerControls_OnDashEvent(bool isDashing)
     {
         playerStateData.isDashing = isDashing;
-        
+        Debug.Log($"Dash Event: { playerStateData.isDashing}");
     }
 
     private void PlayerControls_OnMoveEvent(Vector2 movementInput)

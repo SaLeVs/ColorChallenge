@@ -4,16 +4,24 @@ public class PlayerRoot : State
 {
     public readonly GroundedState Grounded;
     public readonly AirborneState Airborne;
+    public readonly DashState Dash;
     
     private readonly PlayerStateData _playerStateData;
     
     public PlayerRoot(HierarchicalStateMachine stateMachine, PlayerStateData data) : base(stateMachine, null)
     {
         _playerStateData = data;
+        Dash = new DashState(stateMachine, this, data);
         Grounded = new GroundedState(stateMachine, this, data);
         Airborne = new AirborneState(stateMachine, this, data);
     }
     
     protected override State GetInitialState() => Grounded;
-    protected override State GetTransition() => _playerStateData.isGrounded ? null : Airborne;
+    protected override State GetTransition()
+    {
+        if (_playerStateData.isDashing)
+            return Dash;
+        
+        return _playerStateData.isGrounded ? null : Airborne;
+    }
 }

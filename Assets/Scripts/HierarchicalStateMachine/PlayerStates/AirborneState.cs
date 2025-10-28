@@ -7,12 +7,22 @@ public class AirborneState : State
     public AirborneState(HierarchicalStateMachine stateMachine, State parent, PlayerStateData data) : base(stateMachine, parent)
     {
         _playerStateData = data;
+        
+        AddActivity(new DelayActivationActivity { delaySeconds = 0.1f  });
     }
-    
+
     protected override void OnEnter()
     {
-        
+        Debug.Log("Entered Airborne State");
     }
     
-    protected override State GetTransition() => _playerStateData.isGrounded ? ((PlayerRoot)parent).Grounded : null;
+
+    protected override State GetTransition()
+    {
+        if (!_playerStateData.isGrounded)
+            return ((PlayerRoot)parent).Airborne;
+        else
+            return ((PlayerRoot)parent).Grounded;
+        
+    }
 }
