@@ -11,10 +11,7 @@ public class AirborneState : State
         AddActivity(new DelayActivationActivity { delaySeconds = 0.1f  });
     }
 
-    protected override void OnEnter()
-    {
-        Debug.Log("Entered Airborne State");
-    }
+    protected override void OnEnter() { }
     
 
     protected override State GetTransition()
