@@ -5,7 +5,7 @@ using UnityEngine;
 
 public class DelayActivationActivity : Activity
 {
-    [SerializeField] private float delaySeconds = 1f;
+    public float delaySeconds = 1f;
     
     public override async Task ActivateAsync(CancellationToken token)
     {

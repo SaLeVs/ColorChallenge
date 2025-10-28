@@ -1,9 +1,14 @@
 using System;
 using System.Collections.Generic;
+using System.Threading;
 
 public class TransitionSequencer
 {
     public readonly HierarchicalStateMachine stateMachine;
+    
+    CancellationTokenSource _cancellationTokenSource;
+    public readonly bool useSequential = true;
+    
     private ISequencer _sequencer;
     private Action _nextAction;
     
@@ -11,6 +16,7 @@ public class TransitionSequencer
     
     private State _lastFrom;
     private State _lastTo;
+    
     
     public TransitionSequencer(HierarchicalStateMachine stateMachine)
     {
@@ -30,16 +36,86 @@ public class TransitionSequencer
         BeginTransition(from, to);
         
     }
+
+    static List<PhaseStep> GatherPhaseSteps(List<State> chain, bool deactivate)
+    {
+        var steps = new List<PhaseStep>();
+        
+        for(int i = 0; i < chain.Count; i++)
+        {
+            var activities = chain[i].Activities;
+            
+            for(int j = 0; j < activities.Count; j++)
+            {
+                var activity = activities[j];
+                if (deactivate)
+                {
+                    if (activity.Type == ActivityType.Active)
+                    {
+                        steps.Add(token => activity.DeactivateAsync(token));
+                    }
+                }
+                else
+                {
+                    if (activity.Type == ActivityType.Inactive)
+                    {
+                        steps.Add(token => activity.ActivateAsync(token));
+                    }
+                }
+            }
+        }
+
+        return steps;
+    }
+    
+    static List<State> StatesToExit(State from, State lca)
+    {
+        var states = new List<State>();
+        
+        for (var state = from; state != null && state != lca; state = state.parent)
+        {
+            states.Add(state);
+        }
+        
+        return states;
+    }
+    
+    static List<State> StatesToEnter(State to, State lca)
+    {
+        var stack = new Stack<State>();
+        
+        for (var state = to;  state != lca; state = state.parent)
+        {
+            stack.Push(state);
+        }
+        
+        return new List<State>(stack);
+    }
     
     private void BeginTransition(State from, State to)
     {
-        _sequencer = new NoopPhase();
+        if(_cancellationTokenSource == null)
+        {
+            _cancellationTokenSource = new CancellationTokenSource();
+        }
+        
+        var lca = ComputeLastCommonAncestor(from, to);
+        var exitChain = StatesToExit(from, lca);
+        var enterChain = StatesToEnter(to, lca);
+        
+        var exitSteps = GatherPhaseSteps(exitChain, deactivate: true);
+        
+        _sequencer = useSequential ? new SequentialPhase(exitSteps, _cancellationTokenSource.Token) : new ParallelPhase(exitSteps, _cancellationTokenSource.Token);
         _sequencer.Start();
 
         _nextAction = () =>
         {
             stateMachine.ChangeState(from, to);
-            _sequencer = new NoopPhase();
+            
+            var enterSteps = GatherPhaseSteps(enterChain, false);
+            
+            _sequencer = useSequential ? new SequentialPhase(enterSteps, _cancellationTokenSource.Token) : new ParallelPhase(enterSteps, _cancellationTokenSource.Token);
+            
             _sequencer.Start();
         };
     }
