@@ -7,8 +7,9 @@ public class PlayerRoot : State
     public readonly DashState Dash;
     
     private readonly PlayerStateData _playerStateData;
+    private readonly PlayerContext _playerContext;
     
-    public PlayerRoot(HierarchicalStateMachine stateMachine, PlayerStateData data) : base(stateMachine, null)
+    public PlayerRoot(HierarchicalStateMachine stateMachine, PlayerStateData data, PlayerContext context) : base(stateMachine, null)
     {
         _playerStateData = data;
         Dash = new DashState(stateMachine, this, data);
