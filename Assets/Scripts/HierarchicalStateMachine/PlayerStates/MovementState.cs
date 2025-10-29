@@ -14,9 +14,5 @@ public class MovementState : State
     {
         _playerStateData.playerMovement.EnableMovement();
     }
-
-    protected override void OnExit()
-    {
-        _playerStateData.playerMovement.DisableMovement();
-    }
+    
 }

@@ -19,6 +19,7 @@ GameObject:
   - component: {fileID: 8271954838195923065}
   - component: {fileID: 179112678543541392}
   - component: {fileID: 1905855126354342878}
+  - component: {fileID: 4956201898187977692}
   m_Layer: 7
   m_Name: Player
   m_TagString: Untagged
@@ -182,6 +183,7 @@ MonoBehaviour:
     playerMovement: {fileID: 0}
     playerJump: {fileID: 0}
     playerDash: {fileID: 0}
+    groundCheck: {fileID: 0}
   groundCheck: {fileID: 4278380876193921051}
   orientation: {fileID: 6581002943434912402}
   rb: {fileID: 5000765923488125753}
@@ -282,6 +284,22 @@ MonoBehaviour:
   rb: {fileID: 5000765923488125753}
   groundCheck: {fileID: 4278380876193921051}
   jumpForce: 8
+--- !u!114 &4956201898187977692
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1544591811524114930}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ea927e29dab857e48a1d1dc1dd7976ed, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ClientMovePrediction
+  ShowTopMostFoldoutHeaderGroup: 1
+  playerMovement: {fileID: 8271954838195923065}
+  tickRate: 60
+  rb: {fileID: 5000765923488125753}
 --- !u!1 &1651834494849962232
 GameObject:
   m_ObjectHideFlags: 0

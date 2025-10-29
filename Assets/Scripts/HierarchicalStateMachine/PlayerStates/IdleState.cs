@@ -9,9 +9,8 @@ public class IdleState : State
         _playerStateData = data;
     }
 
-    protected override void OnUpdate(float deltaTime)
+    protected override void OnEnter()
     {
         _playerStateData.playerMovement.EnableMovement();
     }
-    
 }

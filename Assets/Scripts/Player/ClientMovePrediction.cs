@@ -21,6 +21,11 @@ public class ClientMovePrediction : NetworkBehaviour
         _tickTime = 1f / tickRate;
     }
 
+    private void Update()
+    {
+        _time += Time.deltaTime;
+    }
+
     private void FixedUpdate()
     {
         if(!IsClient || !IsOwner) return;
