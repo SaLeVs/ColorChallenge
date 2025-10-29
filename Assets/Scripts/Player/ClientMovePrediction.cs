@@ -35,7 +35,7 @@ public class ClientMovePrediction : NetworkBehaviour
             _currentTick++;
             _time -= _tickTime;
             
-            playerMovement.Movement();
+            playerMovement.Movement(_time);
             
             _clientMovementData[_currentTick % BUFFER_SIZE] = new MovementData
             {

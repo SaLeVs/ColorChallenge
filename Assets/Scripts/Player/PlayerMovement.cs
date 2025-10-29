@@ -8,6 +8,7 @@ public class PlayerMovement : NetworkBehaviour
     [SerializeField] private float rotationSpeed;
     [SerializeField] private float groundLinearDrag;
     [SerializeField] private float airMovementSpeedMultiplier;
+    [SerializeField] private float smoothMovementTime;
     
     public Vector3 MovementDirection => _moveDirection;
     private Vector3 _moveDirection;
@@ -21,9 +22,15 @@ public class PlayerMovement : NetworkBehaviour
     public void SetPlayerContext(PlayerContext context) => _playerContext = context;
     
     
-    public void Movement()
+    public void Movement(float deltaTime)
     {
-        if (!_canMove || _playerStateData == null || _playerContext == null) return;
+        if (!_canMove)
+        {
+            StopMovement(deltaTime);
+            return;
+        }
+        
+        if (_playerStateData == null || _playerContext == null) return;
         
         _moveDirection = _playerContext.orientation.forward * _playerStateData.moveInput.y + _playerContext.orientation.right * _playerStateData.moveInput.x;
             
@@ -33,7 +40,7 @@ public class PlayerMovement : NetworkBehaviour
         if (_moveDirection.sqrMagnitude > 0.01f)
         {
             Quaternion targetRot = Quaternion.LookRotation(_moveDirection.normalized);
-            _playerContext.gfx.rotation = Quaternion.Slerp(_playerContext.gfx.rotation, targetRot, rotationSpeed);
+            _playerContext.gfx.rotation = Quaternion.Slerp(_playerContext.gfx.rotation, targetRot,deltaTime * rotationSpeed);
         }
         
         if (_playerStateData.groundCheck.IsGrounded.Value)
@@ -48,7 +55,20 @@ public class PlayerMovement : NetworkBehaviour
         } 
     }
 
+    private void StopMovement(float deltaTime)
+    {
+        Vector3 velocity = _playerContext.rb.linearVelocity;
+        Vector3 targetVelocity = new Vector3(0f, velocity.y, 0f);
+        
+        _playerContext.rb.linearVelocity = Vector3.Lerp(velocity, targetVelocity, deltaTime / smoothMovementTime);
+        _playerContext.rb.angularVelocity = Vector3.Lerp(_playerContext.rb.angularVelocity, Vector3.zero, deltaTime / smoothMovementTime);
+    }
+    
     public void EnableMovement() => _canMove = true;
-    public void DisableMovement() => _canMove = false;
+
+    public void DisableMovement()
+    {
+        _canMove = false;
+    }
     
 }

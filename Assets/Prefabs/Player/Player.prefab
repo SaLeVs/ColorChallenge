@@ -243,8 +243,9 @@ MonoBehaviour:
   walkSpeed: 8
   sprintSpeed: 11
   rotationSpeed: 7
-  groundLinearDrag: 5
+  groundLinearDrag: 1
   airMovementSpeedMultiplier: 0.4
+  smoothMovementTime: 0.15
 --- !u!114 &179112678543541392
 MonoBehaviour:
   m_ObjectHideFlags: 0
