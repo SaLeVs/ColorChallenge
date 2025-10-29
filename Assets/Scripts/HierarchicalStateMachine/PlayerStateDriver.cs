@@ -53,18 +53,11 @@ public class PlayerStateDriver : NetworkBehaviour
     private void PlayerControls_OnMoveEvent(Vector2 movementInput)
     {
         playerStateData.moveInput = movementInput;
-
-        if (playerStateData.moveInput != _lastMoveInput)
-        {
-            playerMovement.SendInputToServerRpc(playerStateData.moveInput);
-            _lastMoveInput = playerStateData.moveInput;
-        }
     }
     
     private void PlayerControls_OnSprintEvent(bool isSprinting)
     {
         playerStateData.isSprinting = isSprinting;
-        playerMovement.SendIsSprintingToServerRpc(playerStateData.isSprinting);
     }
     
     private void PlayerControls_OnJumpEvent(bool isJumping)
@@ -118,5 +111,4 @@ public class PlayerStateData
     public PlayerJump playerJump;
     public PlayerDash playerDash;
     public GroundCheck groundCheck;
-
 }

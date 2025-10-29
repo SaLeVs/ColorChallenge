@@ -3,6 +3,7 @@ using UnityEngine;
 
 public class PlayerMovement : NetworkBehaviour
 {
+    [SerializeField] private InputReader inputReader;
     [SerializeField] private Rigidbody rb;
     [SerializeField] private Transform gfx;
     [SerializeField] private Transform orientation;
@@ -18,7 +19,7 @@ public class PlayerMovement : NetworkBehaviour
     public Vector3 MovementDirection => _moveDirection;
     
     private Vector3 _moveDirection;
-    private Vector2 _serverMovementInput;
+    
     private float _currentMovementSpeed;
     
     private bool _serverIsGrounded;
@@ -40,18 +41,6 @@ public class PlayerMovement : NetworkBehaviour
         rb.linearDamping = _serverIsGrounded ? groundLinearDrag : 0f;
     }
     
-    [Rpc(SendTo.Server, RequireOwnership = false)]
-    public void SendInputToServerRpc(Vector2 movementInput)
-    {
-        _serverMovementInput = movementInput;
-    }
-    
-    [Rpc(SendTo.Server, RequireOwnership = false)]
-    public void SendIsSprintingToServerRpc(bool isSprinting)
-    {
-        _serverIsSprinting = isSprinting;
-    }
-    
     private void Update()
     {
         if (!IsOwner) return;
@@ -70,7 +59,8 @@ public class PlayerMovement : NetworkBehaviour
     {
         if (!canMove) return;
         
-        _moveDirection = orientation.forward * _serverMovementInput.y + orientation.right * _serverMovementInput.x;
+        _moveDirection = orientation.forward * _movementInput.y + orientation.right * _movementInput.x;
+        
         _currentMovementSpeed = _serverIsSprinting ? sprintSpeed : walkSpeed;
         speedController.SetMaxSpeedServer(_currentMovementSpeed);
         
