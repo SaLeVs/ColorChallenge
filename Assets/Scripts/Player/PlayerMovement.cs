@@ -9,6 +9,7 @@ public class PlayerMovement : NetworkBehaviour
     [SerializeField] private float groundLinearDrag;
     [SerializeField] private float airMovementSpeedMultiplier;
     
+    public Vector3 MovementDirection => _moveDirection;
     private Vector3 _moveDirection;
     private float _currentMovementSpeed;
     
@@ -25,7 +26,6 @@ public class PlayerMovement : NetworkBehaviour
         if (!_canMove || _playerStateData == null || _playerContext == null) return;
         
         _moveDirection = _playerContext.orientation.forward * _playerStateData.moveInput.y + _playerContext.orientation.right * _playerStateData.moveInput.x;
-        _playerStateData.moveDirection = _moveDirection;
             
         _currentMovementSpeed = _playerStateData.isSprinting ? sprintSpeed : walkSpeed;
         _playerContext.speedController.SetMaxSpeedServer(_currentMovementSpeed);

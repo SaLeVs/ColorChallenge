@@ -135,7 +135,6 @@ public class PlayerStateDriver : NetworkBehaviour
 public class PlayerStateData
 {
     public Vector2 moveInput;
-    public Vector3 moveDirection;
     
     public bool isDashing;
     public bool isJumping;
