@@ -6,7 +6,6 @@ public class PlayerMovement : NetworkBehaviour
     [SerializeField] private float walkSpeed;
     [SerializeField] private float sprintSpeed;
     [SerializeField] private float rotationSpeed;
-    [SerializeField] private float groundLinearDrag;
     [SerializeField] private float airMovementSpeedMultiplier;
     [SerializeField] private float smoothMovementTime;
     
@@ -22,12 +21,18 @@ public class PlayerMovement : NetworkBehaviour
     public void SetPlayerContext(PlayerContext context) => _playerContext = context;
     
     
+    
     public void Movement(float deltaTime)
     {
         if (!_canMove)
         {
             StopMovement(deltaTime);
             return;
+        }
+
+        if (_playerContext.groundCheck.IsGrounded.Value)
+        {
+            ChangeGroundDrag();
         }
         
         if (_playerStateData == null || _playerContext == null) return;
@@ -62,6 +67,11 @@ public class PlayerMovement : NetworkBehaviour
         
         _playerContext.rb.linearVelocity = Vector3.Lerp(velocity, targetVelocity, deltaTime / smoothMovementTime);
         _playerContext.rb.angularVelocity = Vector3.Lerp(_playerContext.rb.angularVelocity, Vector3.zero, deltaTime / smoothMovementTime);
+    }
+
+    private void ChangeGroundDrag()
+    {
+        
     }
     
     public void EnableMovement() => _canMove = true;
