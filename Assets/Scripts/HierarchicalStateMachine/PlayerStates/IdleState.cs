@@ -11,6 +11,7 @@ public class IdleState : State
 
     protected override void OnEnter()
     {
-        _playerStateData.playerMovement.EnableMovement();
+        _playerStateData.playerMovement.DisableMovement();
     }
+    
 }

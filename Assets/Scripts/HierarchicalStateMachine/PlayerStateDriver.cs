@@ -6,9 +6,8 @@ using UnityEngine;
 public class PlayerStateDriver : NetworkBehaviour
 {
     public PlayerStateData playerStateData = new PlayerStateData();
-    public PlayerContext playerContext;
+    private PlayerContext playerContext;
     
-    [SerializeField] private GroundCheck groundCheck;
     [SerializeField] private Transform orientation;
     [SerializeField] private Rigidbody rb;
     [SerializeField] private Animator animator;
@@ -19,6 +18,7 @@ public class PlayerStateDriver : NetworkBehaviour
     [SerializeField] private PlayerDash playerDash;
     [SerializeField] private PlayerJump playerJump;
     [SerializeField] private SpeedController playerSpeedController;
+    [SerializeField] private GroundCheck groundCheck;
     
     private HierarchicalStateMachine _stateMachine;
     private State _rootState;
@@ -40,7 +40,7 @@ public class PlayerStateDriver : NetworkBehaviour
             gfx = gfx
         };
         
-        _rootState = new PlayerRoot(null, playerStateData, playerContext);
+        _rootState = new PlayerRoot(null, playerStateData);
         
         var stateMachineBuilder = new StateMachineBuilder(_rootState);
         
@@ -85,6 +85,7 @@ public class PlayerStateDriver : NetworkBehaviour
     {
         if (!IsOwner) return;
         
+        playerContext.orientation = orientation;
         _stateMachine.Tick(Time.deltaTime);
         
         var path = StatePath(_stateMachine.rootState.Leaf());
@@ -94,9 +95,8 @@ public class PlayerStateDriver : NetworkBehaviour
             _lastPath = path;
         }
         
-        if (!IsOwner) return;
         
-        playerContext.orientation = orientation;
+        
     }
     
     private void FixedUpdate()

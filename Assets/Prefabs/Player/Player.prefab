@@ -43,8 +43,8 @@ Transform:
   - {fileID: 5921608377242026768}
   - {fileID: 4902134635819068106}
   - {fileID: 6481873890671623662}
-  - {fileID: 8223099980335837073}
   - {fileID: 6581002943434912402}
+  - {fileID: 8223099980335837073}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &6173768451066608851
@@ -96,7 +96,7 @@ MonoBehaviour:
   RotationMaxInterpolationTime: 0.1
   ScaleLerpSmoothing: 1
   ScaleMaxInterpolationTime: 0.1
-  AuthorityMode: 0
+  AuthorityMode: 1
   TickSyncChildren: 0
   UseUnreliableDeltas: 0
   SyncPositionX: 1
@@ -184,15 +184,16 @@ MonoBehaviour:
     playerJump: {fileID: 0}
     playerDash: {fileID: 0}
     groundCheck: {fileID: 0}
-  groundCheck: {fileID: 4278380876193921051}
   orientation: {fileID: 6581002943434912402}
   rb: {fileID: 5000765923488125753}
   animator: {fileID: 6632841647919455764}
   inputReader: {fileID: 11400000, guid: 9c5f180e0f0ea33459be3ea5021ce389, type: 2}
+  gfx: {fileID: 5921608377242026768}
   playerMovement: {fileID: 8271954838195923065}
   playerDash: {fileID: 179112678543541392}
   playerJump: {fileID: 1905855126354342878}
   playerSpeedController: {fileID: 24899854424979943}
+  groundCheck: {fileID: 4278380876193921051}
 --- !u!114 &4278380876193921051
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -239,11 +240,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
   ShowTopMostFoldoutHeaderGroup: 1
-  rb: {fileID: 5000765923488125753}
-  gfx: {fileID: 5921608377242026768}
-  orientation: {fileID: 6581002943434912402}
-  groundCheck: {fileID: 4278380876193921051}
-  speedController: {fileID: 24899854424979943}
   walkSpeed: 8
   sprintSpeed: 11
   rotationSpeed: 7
@@ -667,7 +663,7 @@ MonoBehaviour:
   RotationMaxInterpolationTime: 0.1
   ScaleLerpSmoothing: 1
   ScaleMaxInterpolationTime: 0.1
-  AuthorityMode: 0
+  AuthorityMode: 1
   TickSyncChildren: 0
   UseUnreliableDeltas: 0
   SyncPositionX: 1
