@@ -10,8 +10,13 @@ public class MovementState : State
         _playerStateData = data;
     }
     
-    protected override void OnUpdate(float deltaTime)
+    protected override void OnEnter()
     {
-        _playerStateData.playerMovement.Movement();
+        _playerStateData.playerMovement.EnableMovement();
+    }
+
+    protected override void OnExit()
+    {
+        _playerStateData.playerMovement.DisableMovement();
     }
 }

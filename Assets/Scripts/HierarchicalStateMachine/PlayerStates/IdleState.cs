@@ -11,7 +11,7 @@ public class IdleState : State
 
     protected override void OnUpdate(float deltaTime)
     {
-        _playerStateData.playerMovement.Movement();
+        _playerStateData.playerMovement.EnableMovement();
     }
     
 }

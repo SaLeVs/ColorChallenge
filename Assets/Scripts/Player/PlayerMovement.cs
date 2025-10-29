@@ -15,14 +15,16 @@ public class PlayerMovement : NetworkBehaviour
     [SerializeField] private float groundLinearDrag;
     [SerializeField] private float airMovementSpeedMultiplier;
     
+    public Vector3 MovementDirection => _moveDirection;
+    
     private Vector3 _moveDirection;
     private Vector2 _serverMovementInput;
-    
     private float _currentMovementSpeed;
     
     private bool _serverIsGrounded;
     private bool _serverIsSprinting;
     
+    private bool canMove;
 
     public override void OnNetworkSpawn()
     {
@@ -63,21 +65,15 @@ public class PlayerMovement : NetworkBehaviour
     {
         orientation.rotation = clientRotation;
     }
-
-    private void FixedUpdate()
-    {
-        if (!IsServer) return;
-
-        Movement();
-    }
     
     public void Movement()
     {
+        if (!canMove) return;
+        
         _moveDirection = orientation.forward * _serverMovementInput.y + orientation.right * _serverMovementInput.x;
         _currentMovementSpeed = _serverIsSprinting ? sprintSpeed : walkSpeed;
         speedController.SetMaxSpeedServer(_currentMovementSpeed);
         
-
         if (_moveDirection.sqrMagnitude > 0.01f)
         {
             Quaternion targetRot = Quaternion.LookRotation(_moveDirection.normalized);
@@ -95,7 +91,16 @@ public class PlayerMovement : NetworkBehaviour
             rb.AddForce(_moveDirection * (_currentMovementSpeed * 10f * airMovementSpeedMultiplier), ForceMode.Force); 
         } 
     }
+
+    public void EnableMovement()
+    {
+        canMove = true;
+    }
     
+    public void DisableMovement()
+    {
+        canMove = false;
+    }
     
     public override void OnNetworkDespawn()
     {
