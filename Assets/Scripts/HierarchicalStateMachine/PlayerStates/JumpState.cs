@@ -18,6 +18,6 @@ public class JumpState : State
     
     protected override State GetTransition()
     {
-        return !_playerStateData.isGrounded.Value ? ((PlayerRoot)parent).Airborne : null;
+        return !_playerStateData.groundCheck.IsGrounded.Value ? ((PlayerRoot)parent).Airborne : null;
     }
 }

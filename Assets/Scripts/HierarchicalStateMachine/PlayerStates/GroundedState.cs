@@ -34,7 +34,7 @@ public class GroundedState : State
             return Jump; 
         }
         
-        if (!_playerStateData.isGrounded.Value)
+        if (!_playerStateData.groundCheck.IsGrounded.Value)
             return ((PlayerRoot)parent).Airborne;
         
         _moveInputMagnitude = _playerStateData.moveInput.magnitude;

@@ -16,7 +16,7 @@ public class AirborneState : State
 
     protected override State GetTransition()
     {
-        if (!_playerStateData.isGrounded.Value)
+        if (!_playerStateData.groundCheck.IsGrounded.Value)
             return ((PlayerRoot)parent).Airborne;
         else
             return ((PlayerRoot)parent).Grounded;

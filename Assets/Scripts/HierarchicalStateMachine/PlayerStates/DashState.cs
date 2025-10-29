@@ -19,7 +19,7 @@ public class DashState : State
     {
         if (!_playerStateData.isDashing)
         {
-            if (_playerStateData.isGrounded.Value)
+            if (_playerStateData.groundCheck.IsGrounded.Value)
             {
                 return ((PlayerRoot)parent).Grounded;
             }
