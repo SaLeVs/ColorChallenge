@@ -8,14 +8,18 @@ public class PlayerMovement : NetworkBehaviour
     [SerializeField] private float rotationSpeed;
     [SerializeField] private float airMovementSpeedMultiplier;
     [SerializeField] private float smoothMovementTime;
+    [SerializeField] private float groundDrag;
+    
     
     public Vector3 MovementDirection => _moveDirection;
     private Vector3 _moveDirection;
     private float _currentMovementSpeed;
     
     private bool _canMove;
+    private bool _lastGroundedState;
     private PlayerStateData _playerStateData;
     private PlayerContext _playerContext;
+    
 
     public void SetStateData(PlayerStateData playerData) => _playerStateData = playerData;
     public void SetPlayerContext(PlayerContext context) => _playerContext = context;
@@ -29,11 +33,8 @@ public class PlayerMovement : NetworkBehaviour
             StopMovement(deltaTime);
             return;
         }
-
-        if (_playerContext.groundCheck.IsGrounded.Value)
-        {
-            ChangeGroundDrag();
-        }
+        
+        ChangeGroundDrag(_playerContext.groundCheck.IsGrounded.Value);
         
         if (_playerStateData == null || _playerContext == null) return;
         
@@ -69,9 +70,13 @@ public class PlayerMovement : NetworkBehaviour
         _playerContext.rb.angularVelocity = Vector3.Lerp(_playerContext.rb.angularVelocity, Vector3.zero, deltaTime / smoothMovementTime);
     }
 
-    private void ChangeGroundDrag()
+    private void ChangeGroundDrag(bool isOnGround)
     {
+        if (isOnGround == _lastGroundedState)
+            return;
         
+        _lastGroundedState = isOnGround;
+        _playerContext.rb.linearDamping = isOnGround ? groundDrag : 0f;
     }
     
     public void EnableMovement() => _canMove = true;
