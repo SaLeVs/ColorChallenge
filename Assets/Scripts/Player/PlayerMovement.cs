@@ -12,6 +12,7 @@ public class PlayerMovement : NetworkBehaviour
     
     
     public Vector3 MovementDirection => _moveDirection;
+    public float CurrentMovementSpeed => _currentMovementSpeed;
     private Vector3 _moveDirection;
     private Vector3 _velocity;
     private Vector3 _targetVelocity;
@@ -63,14 +64,10 @@ public class PlayerMovement : NetworkBehaviour
             _playerContext.rb.AddForce(_moveDirection * (_currentMovementSpeed * 10f * airMovementSpeedMultiplier), ForceMode.Force); 
         }
 
-        //MovementServerRpc();
-    }
-
-    [Rpc(SendTo.Server)]
-    private void MovementServerRpc()
-    {
         
     }
+
+    
 
     private void StopMovement(float deltaTime)
     {

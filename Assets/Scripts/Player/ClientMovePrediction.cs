@@ -4,8 +4,11 @@ using UnityEngine;
 public class ClientMovePrediction : NetworkBehaviour
 {
     [SerializeField] private PlayerMovement playerMovement;
-    [SerializeField] private int tickRate = 60;
     [SerializeField] private Rigidbody rb;
+
+    [SerializeField] private float maxPositionError = 0.5f;
+    [SerializeField] private int tickRate = 60;
+    
     
     private const int BUFFER_SIZE = 1024;
     private MovementData[] _clientMovementData = new MovementData[BUFFER_SIZE];
@@ -13,7 +16,6 @@ public class ClientMovePrediction : NetworkBehaviour
     private int _currentTick;
     private float _tickTime;
     private float _time;
-
     
     private void Awake()
     {
@@ -42,8 +44,37 @@ public class ClientMovePrediction : NetworkBehaviour
                 movementDirection = playerMovement.MovementDirection,
                 position = transform.position
             };
+
+            if (_currentTick < 2) return;
+            
+            MovementServerRpc(_clientMovementData[_currentTick % BUFFER_SIZE], _clientMovementData[(_currentTick - 1) % BUFFER_SIZE]);
         }
     }
+    
+    [Rpc(SendTo.Server)]
+    private void MovementServerRpc(MovementData currentMovementData, MovementData lastMovementData)
+    {
+        Vector3 startPosition = transform.position;
+        Vector3 movementVector = lastMovementData.movementDirection * playerMovement.CurrentMovementSpeed;
+
+        Physics.simulationMode = SimulationMode.Script;
+        
+        transform.position = lastMovementData.position;
+        rb.linearVelocity = movementVector;
+
+        Physics.Simulate(Time.fixedDeltaTime);
+        
+        Vector3 correctPosition = transform.position;
+        transform.position = startPosition;
+
+        Physics.simulationMode = SimulationMode.FixedUpdate;
+
+        if (Vector3.Distance(correctPosition, currentMovementData.position) > maxPositionError)
+        {
+            Debug.Log($"[ClientMovePrediction] position error: {Vector3.Distance(correctPosition, currentMovementData.position)}");
+        }
+    }
+    
 }
 
 [System.Serializable]
