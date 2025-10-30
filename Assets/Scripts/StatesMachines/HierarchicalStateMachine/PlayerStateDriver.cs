@@ -6,7 +6,7 @@ using UnityEngine;
 public class PlayerStateDriver : NetworkBehaviour
 {
     public PlayerStateData playerStateData = new PlayerStateData();
-    private PlayerContext playerContext;
+    private PlayerContext _playerContext = new PlayerContext();
     
     [SerializeField] private Transform orientation;
     [SerializeField] private Rigidbody rb;
@@ -31,19 +31,9 @@ public class PlayerStateDriver : NetworkBehaviour
     {
         if (!IsOwner) return;
         
-        playerContext = new PlayerContext
-        {
-            orientation = orientation,
-            rb = rb,
-            groundCheck = groundCheck,
-            velocityController = playerVelocityController,
-            gfx = gfx
-        };
-        
         _rootState = new PlayerRoot(null, playerStateData);
         
         var stateMachineBuilder = new StateMachineBuilder(_rootState);
-        
         
         _stateMachine = stateMachineBuilder.Build();
         
@@ -51,15 +41,26 @@ public class PlayerStateDriver : NetworkBehaviour
         inputReader.OnSprintEvent += PlayerControls_OnSprintEvent;
         inputReader.OnJumpEvent += PlayerControls_OnJumpEvent;
         inputReader.OnDashEvent += PlayerControls_OnDashEvent;
+
+        InitializePlayerData();
         
+        playerMovement.SetStateData(playerStateData);
+        playerMovement.SetPlayerContext(_playerContext);
+        playerVelocityController.SetPlayerContext(_playerContext);
+    }
+
+    private void InitializePlayerData()
+    {
         playerStateData.playerMovement = playerMovement;
         playerStateData.playerDash = playerDash;
         playerStateData.playerJump = playerJump;
         playerStateData.groundCheck = groundCheck;
-        
-        playerMovement.SetStateData(playerStateData);
-        playerMovement.SetPlayerContext(playerContext);
-        playerVelocityController.SetPlayerContext(playerContext);
+        playerStateData.velocityController = playerVelocityController;
+
+        _playerContext.rb = rb;
+        _playerContext.orientation = orientation;
+        _playerContext.groundCheck = groundCheck;
+        _playerContext.gfx = gfx;
     }
     
     private void PlayerControls_OnDashEvent(bool isDashing)
@@ -86,7 +87,7 @@ public class PlayerStateDriver : NetworkBehaviour
     {
         if (!IsOwner) return;
         
-        playerContext.orientation = orientation;
+        _playerContext.orientation = orientation;
         _stateMachine.Tick(Time.deltaTime);
         
         var path = StatePath(_stateMachine.rootState.Leaf());
@@ -142,6 +143,7 @@ public class PlayerStateData
     public PlayerJump playerJump;
     public PlayerDash playerDash;
     public GroundCheck groundCheck;
+    public VelocityController velocityController;
 }
 
 public class PlayerContext
@@ -149,6 +151,5 @@ public class PlayerContext
     public Transform orientation;
     public Rigidbody rb;
     public GroundCheck groundCheck;
-    public VelocityController velocityController;
     public Transform gfx;
 }

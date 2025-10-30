@@ -3,54 +3,46 @@ using UnityEngine;
 
 public class VelocityController : NetworkBehaviour
 {
-    [SerializeField] private float maxSpeed;
-    public NetworkVariable<float> MaxVelocity = new NetworkVariable<float>();
-    
-    private PlayerContext _playerContext;
+    [SerializeField] private float maxSpeed = 7f;
     
     private Vector3 _flatVelocity;
     private Vector3 _limitedVelocity;
-    private Vector3 _currentVelocity;
+    private PlayerContext _playerContext;
 
-
-    public override void OnNetworkSpawn()
+    public void SetPlayerContext(PlayerContext context)
     {
-        if (!IsOwner) return;
-        
-        MaxVelocity.Value = maxSpeed;
-    }
-
-    public void SetPlayerContext(PlayerContext context) => _playerContext = context;
-    
-    private void FixedUpdate()
-    {
-        if (IsServer || (IsOwner && !IsServer))
-        {
-            ApplySpeedClamp(MaxVelocity.Value);
-        }
-
+        _playerContext = context;
     }
     
-    private void ApplySpeedClamp(float maxSpeed)
+    void Update()
     {
-        if (!IsSpawned || _playerContext == null || !_playerContext.rb) return;
+        if (!IsServer) return;
         
-        _currentVelocity = _playerContext.rb.linearVelocity;
-        _flatVelocity = new Vector3(_currentVelocity.x, 0f, _currentVelocity.z);
-
-        if (_flatVelocity.sqrMagnitude > maxSpeed * maxSpeed)
+        SpeedControl();
+    }
+    
+    private void SpeedControl()
+    {
+        _flatVelocity = new Vector3(_playerContext.rb.linearVelocity.x, 0f, _playerContext.rb.linearVelocity.z);
+        
+        if(_flatVelocity.magnitude > maxSpeed)
         {
             _limitedVelocity = _flatVelocity.normalized * maxSpeed;
-            _playerContext.rb.linearVelocity = new Vector3(_limitedVelocity.x, _currentVelocity.y, _limitedVelocity.z);
+            _playerContext.rb.linearVelocity = new Vector3(_limitedVelocity.x, _playerContext.rb.linearVelocity.y, _limitedVelocity.z);
         }
     }
     
     public void SetMaxSpeedServer(float newMaxSpeed)
     {
         if (!IsServer) return;
-        
-        MaxVelocity.Value = newMaxSpeed;
+        maxSpeed = newMaxSpeed;
     }
     
-    public float GetMaxSpeed() => MaxVelocity.Value;
+    public void SetMaxSpeedLocal(float newMaxSpeed)
+    {
+        if (!IsOwner) return;
+        maxSpeed = newMaxSpeed;
+    }
+    
+    public float GetMaxSpeed() => maxSpeed;
 }
