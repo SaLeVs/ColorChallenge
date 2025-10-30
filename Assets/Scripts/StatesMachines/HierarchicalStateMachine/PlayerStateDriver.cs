@@ -17,7 +17,7 @@ public class PlayerStateDriver : NetworkBehaviour
     [SerializeField] private PlayerMovement playerMovement;
     [SerializeField] private PlayerDash playerDash;
     [SerializeField] private PlayerJump playerJump;
-    [SerializeField] private SpeedController playerSpeedController;
+    [SerializeField] private VelocityController playerVelocityController;
     [SerializeField] private GroundCheck groundCheck;
     
     private HierarchicalStateMachine _stateMachine;
@@ -36,7 +36,7 @@ public class PlayerStateDriver : NetworkBehaviour
             orientation = orientation,
             rb = rb,
             groundCheck = groundCheck,
-            speedController = playerSpeedController,
+            VelocityController = playerVelocityController,
             gfx = gfx
         };
         
@@ -148,6 +148,6 @@ public class PlayerContext
     public Transform orientation;
     public Rigidbody rb;
     public GroundCheck groundCheck;
-    public SpeedController speedController;
+    public VelocityController VelocityController;
     public Transform gfx;
 }

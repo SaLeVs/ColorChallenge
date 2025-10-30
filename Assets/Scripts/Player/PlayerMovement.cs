@@ -45,7 +45,7 @@ public class PlayerMovement : NetworkBehaviour
         _moveDirection = _playerContext.orientation.forward * _playerStateData.moveInput.y + _playerContext.orientation.right * _playerStateData.moveInput.x;
             
         _currentMovementSpeed = _playerStateData.isSprinting ? sprintSpeed : walkSpeed;
-        _playerContext.speedController.SetMaxSpeedServer(_currentMovementSpeed);
+        _playerContext.VelocityController.SetMaxSpeedServer(_currentMovementSpeed);
         
         if (_moveDirection.sqrMagnitude > 0.01f)
         {

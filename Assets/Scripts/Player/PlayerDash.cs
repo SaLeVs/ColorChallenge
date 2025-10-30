@@ -6,7 +6,7 @@ using UnityEngine.Windows;
 public class PlayerDash : NetworkBehaviour
 {
     [SerializeField] private Rigidbody rb;
-    [SerializeField] private SpeedController speedController;
+    [SerializeField] private VelocityController velocityController;
     [SerializeField] private Transform orientation;
     
     [SerializeField] private float dashForce;
@@ -24,7 +24,7 @@ public class PlayerDash : NetworkBehaviour
     {
         _dashCooldownTimer = new WaitForSeconds(dashCooldown);
         _waitForFixedDeltaTime = new WaitForFixedUpdate();;
-        _originalMaxSpeed = speedController.GetMaxSpeed();
+        _originalMaxSpeed = velocityController.GetMaxSpeed();
     }
     
     
@@ -44,7 +44,7 @@ public class PlayerDash : NetworkBehaviour
         dashDirection.Normalize();
         
         _isCooldownActive = true;
-        speedController.SetMaxSpeedServer(dashForce);
+        velocityController.SetMaxSpeedServer(dashForce);
 
         if (_dashCoroutine == null)
         {
@@ -64,7 +64,7 @@ public class PlayerDash : NetworkBehaviour
         }
         
         
-        speedController.SetMaxSpeedServer(_originalMaxSpeed);
+        velocityController.SetMaxSpeedServer(_originalMaxSpeed);
         
         yield return _dashCooldownTimer;
         _isCooldownActive = false;

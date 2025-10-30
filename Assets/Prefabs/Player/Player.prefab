@@ -212,6 +212,8 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 64
   height: 1.1
+  IsGrounded:
+    m_InternalValue: 0
 --- !u!114 &24899854424979943
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -240,8 +242,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
   ShowTopMostFoldoutHeaderGroup: 1
-  walkSpeed: 8
-  sprintSpeed: 11
+  walkSpeed: 7
+  sprintSpeed: 10
   rotationSpeed: 7
   airMovementSpeedMultiplier: 0.4
   smoothMovementTime: 0.15
