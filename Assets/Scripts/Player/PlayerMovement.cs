@@ -3,100 +3,82 @@ using UnityEngine;
 
 public class PlayerMovement : NetworkBehaviour
 {
-    [SerializeField] private InputReader inputReader;
-    [SerializeField] private Rigidbody rb;
-    [SerializeField] private Transform gfx;
-    [SerializeField] private Transform orientation;
-    [SerializeField] private GroundCheck groundCheck;
-    [SerializeField] private SpeedController speedController;
-    
     [SerializeField] private float walkSpeed;
     [SerializeField] private float sprintSpeed;
     [SerializeField] private float rotationSpeed;
-    [SerializeField] private float groundLinearDrag;
     [SerializeField] private float airMovementSpeedMultiplier;
+    [SerializeField] private float smoothMovementTime;
     
     public Vector3 MovementDirection => _moveDirection;
-    
     private Vector3 _moveDirection;
-    
     private float _currentMovementSpeed;
     
-    private bool _serverIsGrounded;
-    private bool _serverIsSprinting;
-    
-    private bool canMove;
+    private bool _canMove;
+    private PlayerStateData _playerStateData;
+    private PlayerContext _playerContext;
 
-    public override void OnNetworkSpawn()
+    public void SetStateData(PlayerStateData playerData) => _playerStateData = playerData;
+    public void SetPlayerContext(PlayerContext context) => _playerContext = context;
+    
+    
+    
+    public void Movement(float deltaTime)
     {
-        if (IsServer)
+        if (!_canMove)
         {
-            groundCheck.IsGrounded.OnValueChanged += GroundCheck_OnValueChanged;
+            StopMovement(deltaTime);
+            return;
         }
-    }
-    
-    private void GroundCheck_OnValueChanged(bool previousValue, bool newValue)
-    {
-        _serverIsGrounded = newValue;
-        rb.linearDamping = _serverIsGrounded ? groundLinearDrag : 0f;
-    }
-    
-    private void Update()
-    {
-        if (!IsOwner) return;
-        
-        SendOrientationToServerRpc(orientation.rotation);
-    }
-    
 
-    [Rpc(SendTo.Server, RequireOwnership = false)]
-    private void SendOrientationToServerRpc(Quaternion clientRotation)
-    {
-        orientation.rotation = clientRotation;
-    }
-    
-    public void Movement()
-    {
-        if (!canMove) return;
+        if (_playerContext.groundCheck.IsGrounded.Value)
+        {
+            ChangeGroundDrag();
+        }
         
-        _moveDirection = orientation.forward * _movementInput.y + orientation.right * _movementInput.x;
+        if (_playerStateData == null || _playerContext == null) return;
         
-        _currentMovementSpeed = _serverIsSprinting ? sprintSpeed : walkSpeed;
-        speedController.SetMaxSpeedServer(_currentMovementSpeed);
+        _moveDirection = _playerContext.orientation.forward * _playerStateData.moveInput.y + _playerContext.orientation.right * _playerStateData.moveInput.x;
+            
+        _currentMovementSpeed = _playerStateData.isSprinting ? sprintSpeed : walkSpeed;
+        _playerContext.speedController.SetMaxSpeedServer(_currentMovementSpeed);
         
         if (_moveDirection.sqrMagnitude > 0.01f)
         {
             Quaternion targetRot = Quaternion.LookRotation(_moveDirection.normalized);
-            gfx.rotation = Quaternion.Slerp(gfx.rotation, targetRot, Time.deltaTime * rotationSpeed);
+            _playerContext.gfx.rotation = Quaternion.Slerp(_playerContext.gfx.rotation, targetRot,deltaTime * rotationSpeed);
         }
         
-        if (_serverIsGrounded)
+        if (_playerStateData.groundCheck.IsGrounded.Value)
         {
             //rb.linearVelocity += _moveDirection * (_currentMovementSpeed * 10f * Time.fixedDeltaTime);
-            rb.AddForce(_moveDirection * (_currentMovementSpeed * 10f), ForceMode.Force); 
+            _playerContext.rb.AddForce(_moveDirection * (_currentMovementSpeed * 10f), ForceMode.Force); 
         }
         else
         {
             //rb.linearVelocity += _moveDirection * (_currentMovementSpeed * 10f * airMovementSpeedMultiplier * Time.fixedDeltaTime);
-            rb.AddForce(_moveDirection * (_currentMovementSpeed * 10f * airMovementSpeedMultiplier), ForceMode.Force); 
+            _playerContext.rb.AddForce(_moveDirection * (_currentMovementSpeed * 10f * airMovementSpeedMultiplier), ForceMode.Force); 
         } 
     }
 
-    public void EnableMovement()
+    private void StopMovement(float deltaTime)
     {
-        canMove = true;
+        Vector3 velocity = _playerContext.rb.linearVelocity;
+        Vector3 targetVelocity = new Vector3(0f, velocity.y, 0f);
+        
+        _playerContext.rb.linearVelocity = Vector3.Lerp(velocity, targetVelocity, deltaTime / smoothMovementTime);
+        _playerContext.rb.angularVelocity = Vector3.Lerp(_playerContext.rb.angularVelocity, Vector3.zero, deltaTime / smoothMovementTime);
+    }
+
+    private void ChangeGroundDrag()
+    {
+        
     }
     
+    public void EnableMovement() => _canMove = true;
+
     public void DisableMovement()
     {
-        canMove = false;
+        _canMove = false;
     }
     
-    public override void OnNetworkDespawn()
-    {
-        if (IsServer)
-        {
-            groundCheck.IsGrounded.OnValueChanged -= GroundCheck_OnValueChanged;
-        }
-    }
 }

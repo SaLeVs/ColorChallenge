@@ -6,17 +6,19 @@ using UnityEngine;
 public class PlayerStateDriver : NetworkBehaviour
 {
     public PlayerStateData playerStateData = new PlayerStateData();
+    private PlayerContext playerContext;
     
-    [SerializeField] private GroundCheck groundCheck;
     [SerializeField] private Transform orientation;
     [SerializeField] private Rigidbody rb;
     [SerializeField] private Animator animator;
-    
     [SerializeField] private InputReader inputReader;
+    [SerializeField] private Transform gfx;
+    
     [SerializeField] private PlayerMovement playerMovement;
     [SerializeField] private PlayerDash playerDash;
     [SerializeField] private PlayerJump playerJump;
     [SerializeField] private SpeedController playerSpeedController;
+    [SerializeField] private GroundCheck groundCheck;
     
     private HierarchicalStateMachine _stateMachine;
     private State _rootState;
@@ -29,9 +31,20 @@ public class PlayerStateDriver : NetworkBehaviour
     {
         if (!IsOwner) return;
         
+        playerContext = new PlayerContext
+        {
+            orientation = orientation,
+            rb = rb,
+            groundCheck = groundCheck,
+            speedController = playerSpeedController,
+            gfx = gfx
+        };
+        
         _rootState = new PlayerRoot(null, playerStateData);
         
         var stateMachineBuilder = new StateMachineBuilder(_rootState);
+        
+        
         _stateMachine = stateMachineBuilder.Build();
         
         inputReader.OnMoveEvent += PlayerControls_OnMoveEvent;
@@ -43,11 +56,14 @@ public class PlayerStateDriver : NetworkBehaviour
         playerStateData.playerDash = playerDash;
         playerStateData.playerJump = playerJump;
         playerStateData.groundCheck = groundCheck;
+        
+        playerMovement.SetStateData(playerStateData);
+        playerMovement.SetPlayerContext(playerContext);
     }
     
     private void PlayerControls_OnDashEvent(bool isDashing)
     {
-        playerStateData.isDashing = isDashing; ;
+        playerStateData.isDashing = isDashing; 
     }
 
     private void PlayerControls_OnMoveEvent(Vector2 movementInput)
@@ -69,6 +85,7 @@ public class PlayerStateDriver : NetworkBehaviour
     {
         if (!IsOwner) return;
         
+        playerContext.orientation = orientation;
         _stateMachine.Tick(Time.deltaTime);
         
         var path = StatePath(_stateMachine.rootState.Leaf());
@@ -77,6 +94,9 @@ public class PlayerStateDriver : NetworkBehaviour
             Debug.Log($"State changed to: {path}");
             _lastPath = path;
         }
+        
+        
+        
     }
     
     private void FixedUpdate()
@@ -97,6 +117,17 @@ public class PlayerStateDriver : NetworkBehaviour
     {
         return string.Join(" > ", state.PathToRoot().AsEnumerable().Reverse().Select(s => s.ToString()));
     }
+
+    public override void OnNetworkDespawn()
+    {
+        if (!IsOwner) return;
+        
+        inputReader.OnMoveEvent += PlayerControls_OnMoveEvent;
+        inputReader.OnSprintEvent += PlayerControls_OnSprintEvent;
+        inputReader.OnJumpEvent += PlayerControls_OnJumpEvent;
+        inputReader.OnDashEvent += PlayerControls_OnDashEvent;
+    }
+
     
 }
 
@@ -104,11 +135,22 @@ public class PlayerStateDriver : NetworkBehaviour
 public class PlayerStateData
 {
     public Vector2 moveInput;
+    
     public bool isDashing;
     public bool isJumping;
     public bool  isSprinting;
+    
     public PlayerMovement playerMovement;
     public PlayerJump playerJump;
     public PlayerDash playerDash;
     public GroundCheck groundCheck;
+}
+
+public class PlayerContext
+{
+    public Transform orientation;
+    public Rigidbody rb;
+    public GroundCheck groundCheck;
+    public SpeedController speedController;
+    public Transform gfx;
 }

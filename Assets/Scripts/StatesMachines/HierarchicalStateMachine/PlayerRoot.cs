@@ -11,6 +11,7 @@ public class PlayerRoot : State
     public PlayerRoot(HierarchicalStateMachine stateMachine, PlayerStateData data) : base(stateMachine, null)
     {
         _playerStateData = data;
+        
         Dash = new DashState(stateMachine, this, data);
         Grounded = new GroundedState(stateMachine, this, data);
         Airborne = new AirborneState(stateMachine, this, data);

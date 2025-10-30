@@ -46,11 +46,12 @@ public abstract class State
         }
     }
 
+    
     internal void Exit()
     {
         if (activeChild != null)
         {
-            activeChild.OnExit();
+            activeChild.Exit();
         }
         
         activeChild = null;
