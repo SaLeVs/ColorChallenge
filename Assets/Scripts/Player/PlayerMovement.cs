@@ -43,7 +43,6 @@ public class PlayerMovement : NetworkBehaviour
         
         ChangeGroundDrag(_playerContext.groundCheck.IsGrounded.Value);
         
-        
         _moveDirection = _playerContext.orientation.forward * _playerStateData.moveInput.y + _playerContext.orientation.right * _playerStateData.moveInput.x;
             
         _currentMovementSpeed = _playerStateData.isSprinting ? sprintSpeed : walkSpeed;

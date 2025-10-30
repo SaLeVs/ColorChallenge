@@ -119,7 +119,7 @@ public class PlayerStateDriver : NetworkBehaviour
         }
     }
     
-    private void FixedUpdate()
+     private void FixedUpdate()
     {
         if (!IsOwner) return;
         
@@ -131,7 +131,7 @@ public class PlayerStateDriver : NetworkBehaviour
             //Debug.Log($"State changed to: {path}");
             _lastPath = path;
         }
-    }
+    } 
     
     static string StatePath(State state)
     {

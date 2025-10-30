@@ -24,6 +24,7 @@ public class PlayerDebugCanvas : NetworkBehaviour
         maxSpeedText.text = "";
         currentSpeedText.text = "";
         fixedDeltaTimeText.text = "";
+        groundDragText.text = "";
     }
 
     private void Update()
