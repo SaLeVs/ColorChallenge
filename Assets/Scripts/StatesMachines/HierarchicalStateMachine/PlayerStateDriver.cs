@@ -19,6 +19,7 @@ public class PlayerStateDriver : NetworkBehaviour
     [SerializeField] private PlayerJump playerJump;
     [SerializeField] private VelocityController playerVelocityController;
     [SerializeField] private GroundCheck groundCheck;
+    [SerializeField] private ClientMovePrediction clientMovePrediction;
     
     private HierarchicalStateMachine _stateMachine;
     private State _rootState;
@@ -36,18 +37,15 @@ public class PlayerStateDriver : NetworkBehaviour
         
         playerVelocityController.SetPlayerContext(_playerContext);
         
-        
         if (!IsOwner) return;
-        
-        _rootState = new PlayerRoot(null, playerStateData);
-        var stateMachineBuilder = new StateMachineBuilder(_rootState);
-        _stateMachine = stateMachineBuilder.Build();
-        
-        SetupInputs();
+
+        InitializePlayerStateMachine();
+        InitializeInputs();
         InitializePlayerData();
         
         playerMovement.SetStateData(playerStateData);
         playerMovement.SetPlayerContext(_playerContext);
+        clientMovePrediction.SetPlayerData(playerStateData);
     }
 
     private void InitializePlayerData()
@@ -67,14 +65,20 @@ public class PlayerStateDriver : NetworkBehaviour
         _playerContext.gfx = gfx;
     }
 
-    private void SetupInputs()
+    private void InitializeInputs()
     {
         inputReader.OnMoveEvent += PlayerControls_OnMoveEvent;
         inputReader.OnSprintEvent += PlayerControls_OnSprintEvent;
         inputReader.OnJumpEvent += PlayerControls_OnJumpEvent;
         inputReader.OnDashEvent += PlayerControls_OnDashEvent;
     }
-    
+
+    private void InitializePlayerStateMachine()
+    {
+        _rootState = new PlayerRoot(null, playerStateData);
+        var stateMachineBuilder = new StateMachineBuilder(_rootState);
+        _stateMachine = stateMachineBuilder.Build();
+    }
     
     private void PlayerControls_OnDashEvent(bool isDashing)
     {
@@ -110,7 +114,7 @@ public class PlayerStateDriver : NetworkBehaviour
         var path = StatePath(_stateMachine.rootState.Leaf());
         if (path != _lastPath)
         {
-            Debug.Log($"State changed to: {path}");
+            //Debug.Log($"State changed to: {path}");
             _lastPath = path;
         }
     }
@@ -124,7 +128,7 @@ public class PlayerStateDriver : NetworkBehaviour
         var path = StatePath(_stateMachine.rootState.Leaf());
         if (path != _lastPath)
         {
-            Debug.Log($"State changed to: {path}");
+            //Debug.Log($"State changed to: {path}");
             _lastPath = path;
         }
     }

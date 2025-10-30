@@ -45,7 +45,7 @@ public class PlayerDash : NetworkBehaviour
         _dashDirection.Normalize();
         
         _isCooldownActive = true;
-        velocityController.SetMaxSpeedServer(dashForce);
+        velocityController.SetMaxSpeed(dashForce);
 
         if (_dashCoroutine == null)
         {
@@ -65,7 +65,7 @@ public class PlayerDash : NetworkBehaviour
         }
         
         
-        velocityController.SetMaxSpeedServer(_originalMaxSpeed);
+        velocityController.SetMaxSpeed(_originalMaxSpeed);
         
         yield return _dashCooldownTimer;
         _isCooldownActive = false;

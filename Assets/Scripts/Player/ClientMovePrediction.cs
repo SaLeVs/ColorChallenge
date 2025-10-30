@@ -8,14 +8,16 @@ public class ClientMovePrediction : NetworkBehaviour
 
     [SerializeField] private float maxPositionError = 0.5f;
     [SerializeField] private int tickRate = 60;
-    
-    
+
+    private PlayerStateData _playerStateData;
     private const int BUFFER_SIZE = 1024;
     private MovementData[] _clientMovementData = new MovementData[BUFFER_SIZE];
     
     private int _currentTick;
     private float _tickTime;
     private float _time;
+    
+    public void SetPlayerData(PlayerStateData playerStateData) => _playerStateData = playerStateData;
     
     private void Awake()
     {
@@ -57,7 +59,7 @@ public class ClientMovePrediction : NetworkBehaviour
         if (!playerMovement.CanMove) return;
         
         Vector3 startPosition = transform.position;
-        Vector3 movementVector = lastMovementData.movementDirection * playerMovement.CurrentMovementSpeed;
+        Vector3 movementVector = lastMovementData.movementDirection * _playerStateData.velocityController.GetCurrentSpeed();
 
         Physics.simulationMode = SimulationMode.Script;
         

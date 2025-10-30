@@ -12,7 +12,6 @@ public class PlayerMovement : NetworkBehaviour
     
     
     public Vector3 MovementDirection => _moveDirection;
-    public float CurrentMovementSpeed => _currentMovementSpeed;
     public bool CanMove => _canMove;
     private Vector3 _moveDirection;
     private Vector3 _velocity;
@@ -48,7 +47,7 @@ public class PlayerMovement : NetworkBehaviour
         _moveDirection = _playerContext.orientation.forward * _playerStateData.moveInput.y + _playerContext.orientation.right * _playerStateData.moveInput.x;
             
         _currentMovementSpeed = _playerStateData.isSprinting ? sprintSpeed : walkSpeed;
-        _playerStateData.velocityController.SetMaxSpeedServer(_currentMovementSpeed);
+        _playerStateData.velocityController.SetMaxSpeed(_currentMovementSpeed);
         
         if (_moveDirection.sqrMagnitude > 0.01f)
         {
@@ -58,12 +57,10 @@ public class PlayerMovement : NetworkBehaviour
         
         if (_playerStateData.groundCheck.IsGrounded.Value)
         {
-            //rb.linearVelocity += _moveDirection * (_currentMovementSpeed * 10f * Time.fixedDeltaTime);
             _playerContext.rb.AddForce(_moveDirection * (_currentMovementSpeed * 10f), ForceMode.Force); 
         }
         else
         {
-            //rb.linearVelocity += _moveDirection * (_currentMovementSpeed * 10f * airMovementSpeedMultiplier * Time.fixedDeltaTime);
             _playerContext.rb.AddForce(_moveDirection * (_currentMovementSpeed * 10f * airMovementSpeedMultiplier), ForceMode.Force); 
         }
     }

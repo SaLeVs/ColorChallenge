@@ -59,7 +59,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 99622378
+  GlobalObjectIdHash: 589395650
   InScenePlacedSourceGlobalObjectIdHash: 589395650
   DeferredDespawnTick: 0
   Ownership: 1
@@ -195,6 +195,7 @@ MonoBehaviour:
   playerJump: {fileID: 1905855126354342878}
   playerVelocityController: {fileID: 24899854424979943}
   groundCheck: {fileID: 4278380876193921051}
+  clientMovePrediction: {fileID: 4956201898187977692}
 --- !u!114 &4278380876193921051
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -3,23 +3,24 @@ using UnityEngine;
 
 public class VelocityController : NetworkBehaviour
 {
-    [SerializeField] private float maxSpeed = 7f;
+    [SerializeField] private float maxSpeed;
     
     private Vector3 _flatVelocity;
     private Vector3 _limitedVelocity;
     private PlayerContext _playerContext;
 
-    public void SetPlayerContext(PlayerContext context)
-    {
-        _playerContext = context;
-    }
+    public void SetPlayerContext(PlayerContext context) => _playerContext = context;
     
-    void Update()
+    private void Update()
     {
-        if (!IsServer) return;
-        
         SpeedControl();
     }
+    
+    public void SetMaxSpeed(float newMaxSpeed)
+    {
+        maxSpeed = newMaxSpeed;
+    }
+    
     
     private void SpeedControl()
     {
@@ -32,17 +33,8 @@ public class VelocityController : NetworkBehaviour
         }
     }
     
-    public void SetMaxSpeedServer(float newMaxSpeed)
-    {
-        if (!IsServer) return;
-        maxSpeed = newMaxSpeed;
-    }
     
-    public void SetMaxSpeedLocal(float newMaxSpeed)
-    {
-        if (!IsOwner) return;
-        maxSpeed = newMaxSpeed;
-    }
     
     public float GetMaxSpeed() => maxSpeed;
+    public float GetCurrentSpeed() => _flatVelocity.magnitude;
 }
