@@ -133,7 +133,7 @@ MonoBehaviour:
   ShowTopMostFoldoutHeaderGroup: 1
   NetworkRigidbodyBaseExpanded: 0
   UseRigidBodyForMotion: 0
-  AutoUpdateKinematicState: 1
+  AutoUpdateKinematicState: 0
   AutoSetKinematicOnDespawn: 1
 --- !u!54 &5000765923488125753
 Rigidbody:
@@ -192,7 +192,7 @@ MonoBehaviour:
   playerMovement: {fileID: 8271954838195923065}
   playerDash: {fileID: 179112678543541392}
   playerJump: {fileID: 1905855126354342878}
-  playerSpeedController: {fileID: 24899854424979943}
+  playerVelocityController: {fileID: 24899854424979943}
   groundCheck: {fileID: 4278380876193921051}
 --- !u!114 &4278380876193921051
 MonoBehaviour:
@@ -227,8 +227,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpeedController
   ShowTopMostFoldoutHeaderGroup: 1
-  maxSpeed: 8
-  rb: {fileID: 5000765923488125753}
+  maxSpeed: 7
+  MaxVelocity:
+    m_InternalValue: 0
 --- !u!114 &8271954838195923065
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -262,7 +263,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerDash
   ShowTopMostFoldoutHeaderGroup: 1
   rb: {fileID: 5000765923488125753}
-  speedController: {fileID: 24899854424979943}
+  velocityController: {fileID: 24899854424979943}
   orientation: {fileID: 6581002943434912402}
   dashForce: 15
   dashCooldown: 1.5

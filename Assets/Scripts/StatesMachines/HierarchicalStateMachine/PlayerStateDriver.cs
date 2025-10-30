@@ -36,7 +36,7 @@ public class PlayerStateDriver : NetworkBehaviour
             orientation = orientation,
             rb = rb,
             groundCheck = groundCheck,
-            VelocityController = playerVelocityController,
+            velocityController = playerVelocityController,
             gfx = gfx
         };
         
@@ -59,6 +59,7 @@ public class PlayerStateDriver : NetworkBehaviour
         
         playerMovement.SetStateData(playerStateData);
         playerMovement.SetPlayerContext(playerContext);
+        playerVelocityController.SetPlayerContext(playerContext);
     }
     
     private void PlayerControls_OnDashEvent(bool isDashing)
@@ -148,6 +149,6 @@ public class PlayerContext
     public Transform orientation;
     public Rigidbody rb;
     public GroundCheck groundCheck;
-    public VelocityController VelocityController;
+    public VelocityController velocityController;
     public Transform gfx;
 }

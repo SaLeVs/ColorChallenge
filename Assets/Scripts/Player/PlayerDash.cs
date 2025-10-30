@@ -19,6 +19,7 @@ public class PlayerDash : NetworkBehaviour
     private WaitForFixedUpdate _waitForFixedDeltaTime;
     private float _originalMaxSpeed;
     
+    private Vector3 _dashDirection;
     
     public override void OnNetworkSpawn()
     {
@@ -34,21 +35,21 @@ public class PlayerDash : NetworkBehaviour
         if (!isDashing) return;
         if (_isCooldownActive) return;
         
-        Vector3 dashDirection = orientation.forward * movementInput.y + orientation.right * movementInput.x;
+        _dashDirection = orientation.forward * movementInput.y + orientation.right * movementInput.x;
 
-        if (dashDirection.sqrMagnitude < 0.1f)
+        if (_dashDirection.sqrMagnitude < 0.1f)
         {
-            dashDirection = orientation.forward;
+            _dashDirection = orientation.forward;
         }
            
-        dashDirection.Normalize();
+        _dashDirection.Normalize();
         
         _isCooldownActive = true;
         velocityController.SetMaxSpeedServer(dashForce);
 
         if (_dashCoroutine == null)
         {
-            _dashCoroutine = StartCoroutine(DashCoroutine(dashDirection));
+            _dashCoroutine = StartCoroutine(DashCoroutine(_dashDirection));
         }
     }
 
