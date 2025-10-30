@@ -11,7 +11,8 @@ public class VelocityController : NetworkBehaviour
 
     public void SetPlayerContext(PlayerContext context) => _playerContext = context;
     
-    private void Update()
+    
+    private void FixedUpdate()
     {
         SpeedControl();
     }
@@ -32,8 +33,6 @@ public class VelocityController : NetworkBehaviour
             _playerContext.rb.linearVelocity = new Vector3(_limitedVelocity.x, _playerContext.rb.linearVelocity.y, _limitedVelocity.z);
         }
     }
-    
-    
     
     public float GetMaxSpeed() => maxSpeed;
     public float GetCurrentSpeed() => _flatVelocity.magnitude;

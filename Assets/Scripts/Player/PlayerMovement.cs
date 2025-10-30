@@ -39,7 +39,7 @@ public class PlayerMovement : NetworkBehaviour
             return;
         }
         
-        if (_playerStateData == null || _playerContext == null) return;
+        if (_playerStateData == null || _playerContext == null || !IsOwner) return;
         
         ChangeGroundDrag(_playerContext.groundCheck.IsGrounded.Value);
         
@@ -80,6 +80,9 @@ public class PlayerMovement : NetworkBehaviour
             return;
         
         _lastGroundedState = isOnGround;
+
+        if (!IsOwner) return;
+        
         _playerContext.rb.linearDamping = isOnGround ? groundDrag : 0f;
     }
     
