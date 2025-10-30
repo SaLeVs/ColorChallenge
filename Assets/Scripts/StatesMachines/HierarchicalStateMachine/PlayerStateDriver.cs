@@ -94,9 +94,6 @@ public class PlayerStateDriver : NetworkBehaviour
             Debug.Log($"State changed to: {path}");
             _lastPath = path;
         }
-        
-        
-        
     }
     
     private void FixedUpdate()

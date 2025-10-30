@@ -13,6 +13,10 @@ public class PlayerMovement : NetworkBehaviour
     
     public Vector3 MovementDirection => _moveDirection;
     private Vector3 _moveDirection;
+    private Vector3 _velocity;
+    private Vector3 _targetVelocity;
+    
+    private Quaternion _targetRotation;
     private float _currentMovementSpeed;
     
     private bool _canMove;
@@ -45,8 +49,8 @@ public class PlayerMovement : NetworkBehaviour
         
         if (_moveDirection.sqrMagnitude > 0.01f)
         {
-            Quaternion targetRot = Quaternion.LookRotation(_moveDirection.normalized);
-            _playerContext.gfx.rotation = Quaternion.Slerp(_playerContext.gfx.rotation, targetRot,deltaTime * rotationSpeed);
+            _targetRotation = Quaternion.LookRotation(_moveDirection.normalized);
+            _playerContext.gfx.rotation = Quaternion.Slerp(_playerContext.gfx.rotation, _targetRotation,deltaTime * rotationSpeed);
         }
         
         if (_playerStateData.groundCheck.IsGrounded.Value)
@@ -63,10 +67,10 @@ public class PlayerMovement : NetworkBehaviour
 
     private void StopMovement(float deltaTime)
     {
-        Vector3 velocity = _playerContext.rb.linearVelocity;
-        Vector3 targetVelocity = new Vector3(0f, velocity.y, 0f);
+        _velocity = _playerContext.rb.linearVelocity;
+        _targetVelocity = new Vector3(0f, _velocity.y, 0f);
         
-        _playerContext.rb.linearVelocity = Vector3.Lerp(velocity, targetVelocity, deltaTime / smoothMovementTime);
+        _playerContext.rb.linearVelocity = Vector3.Lerp(_velocity, _targetVelocity, deltaTime / smoothMovementTime);
         _playerContext.rb.angularVelocity = Vector3.Lerp(_playerContext.rb.angularVelocity, Vector3.zero, deltaTime / smoothMovementTime);
     }
 
@@ -80,10 +84,6 @@ public class PlayerMovement : NetworkBehaviour
     }
     
     public void EnableMovement() => _canMove = true;
-
-    public void DisableMovement()
-    {
-        _canMove = false;
-    }
+    public void DisableMovement() => _canMove = false;
     
 }
