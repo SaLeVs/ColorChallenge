@@ -31,7 +31,7 @@ public class ClientMovePrediction : NetworkBehaviour
 
     private void FixedUpdate()
     {
-        if(!IsClient || !IsOwner) return;
+        if(!IsOwner) return;
 
         while (_time > _tickTime)
         {
@@ -49,16 +49,22 @@ public class ClientMovePrediction : NetworkBehaviour
 
             if (_currentTick < 2) return;
             
-            MovementServerRpc(_clientMovementData[_currentTick % BUFFER_SIZE], _clientMovementData[(_currentTick - 1) % BUFFER_SIZE]);
+            if (IsHost)
+            {
+                ValidateMovement(_clientMovementData[_currentTick % BUFFER_SIZE], _clientMovementData[(_currentTick - 1) % BUFFER_SIZE]);
+            }
+            else
+            {
+                MovementServerRpc(_clientMovementData[_currentTick % BUFFER_SIZE], _clientMovementData[(_currentTick - 1) % BUFFER_SIZE]);
+            }
         }
     }
-    
-    [Rpc(SendTo.Server)]
-    private void MovementServerRpc(MovementData currentMovementData, MovementData lastMovementData)
-    {
-        if (!playerMovement.CanMove || IsHost) return;
 
-        
+    private void ValidateMovement(MovementData currentMovementData, MovementData lastMovementData)
+    {
+        if (!playerMovement.CanMove) return;
+
+        Debug.Log("Validate movement");
         Vector3 startPosition = transform.position;
         Vector3 movementVector = lastMovementData.movementDirection * _playerStateData.velocityController.GetCurrentSpeed();
 
@@ -79,6 +85,13 @@ public class ClientMovePrediction : NetworkBehaviour
             Debug.Log($"[ClientMovePrediction] position error: {Vector3.Distance(correctPosition, currentMovementData.position)}");
         }
     }
+    
+    [Rpc(SendTo.Server)]
+    private void MovementServerRpc(MovementData currentMovementData, MovementData lastMovementData)
+    {
+        ValidateMovement(currentMovementData, lastMovementData);
+    }
+
     
 }
 
