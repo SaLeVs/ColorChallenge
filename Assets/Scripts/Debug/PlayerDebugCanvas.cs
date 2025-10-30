@@ -14,8 +14,18 @@ public class PlayerDebugCanvas : NetworkBehaviour
     [SerializeField] private TextMeshProUGUI maxSpeedText;
     [SerializeField] private TextMeshProUGUI currentSpeedText;
     [SerializeField] private TextMeshProUGUI fixedDeltaTimeText;
-    
-    
+    [SerializeField] private TextMeshProUGUI groundDragText;
+
+
+    public override void OnNetworkSpawn()
+    {
+        rigidbodyVelocityText.text = "";
+        isGroundedText.text = "";
+        maxSpeedText.text = "";
+        currentSpeedText.text = "";
+        fixedDeltaTimeText.text = "";
+    }
+
     private void Update()
     {
         if (!IsOwner) return;
@@ -25,5 +35,7 @@ public class PlayerDebugCanvas : NetworkBehaviour
         maxSpeedText.text = $"Max Speed: {velocityController.GetMaxSpeed():F2}";
         currentSpeedText.text = $"Current Speed: {velocityController.GetCurrentSpeed():F2}";
         fixedDeltaTimeText.text = $"Fixed Delta Time: {Time.fixedDeltaTime:F2}";
+        groundDragText.text = $"Ground Drag: {rb.linearDamping:F2}";
+        
     }
 }
