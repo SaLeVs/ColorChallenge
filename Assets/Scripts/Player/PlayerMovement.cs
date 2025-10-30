@@ -13,6 +13,7 @@ public class PlayerMovement : NetworkBehaviour
     
     public Vector3 MovementDirection => _moveDirection;
     public float CurrentMovementSpeed => _currentMovementSpeed;
+    public bool CanMove => _canMove;
     private Vector3 _moveDirection;
     private Vector3 _velocity;
     private Vector3 _targetVelocity;
@@ -22,6 +23,7 @@ public class PlayerMovement : NetworkBehaviour
     
     private bool _canMove;
     private bool _lastGroundedState;
+    
     private PlayerStateData _playerStateData;
     private PlayerContext _playerContext;
     
@@ -38,9 +40,10 @@ public class PlayerMovement : NetworkBehaviour
             return;
         }
         
+        if (_playerStateData == null || _playerContext == null) return;
+        
         ChangeGroundDrag(_playerContext.groundCheck.IsGrounded.Value);
         
-        if (_playerStateData == null || _playerContext == null) return;
         
         _moveDirection = _playerContext.orientation.forward * _playerStateData.moveInput.y + _playerContext.orientation.right * _playerStateData.moveInput.x;
             
@@ -63,12 +66,8 @@ public class PlayerMovement : NetworkBehaviour
             //rb.linearVelocity += _moveDirection * (_currentMovementSpeed * 10f * airMovementSpeedMultiplier * Time.fixedDeltaTime);
             _playerContext.rb.AddForce(_moveDirection * (_currentMovementSpeed * 10f * airMovementSpeedMultiplier), ForceMode.Force); 
         }
-
-        
     }
-
     
-
     private void StopMovement(float deltaTime)
     {
         _velocity = _playerContext.rb.linearVelocity;

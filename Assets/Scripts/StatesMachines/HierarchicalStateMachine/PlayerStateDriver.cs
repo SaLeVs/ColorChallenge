@@ -27,26 +27,27 @@ public class PlayerStateDriver : NetworkBehaviour
     private Vector2 _lastMoveInput;
     private bool _lastSprintState;
     
+    
     public override void OnNetworkSpawn()
     {
+        if (!IsSpawned) return;
+
+        InitializePlayerContext();
+        
+        playerVelocityController.SetPlayerContext(_playerContext);
+        
+        
         if (!IsOwner) return;
         
         _rootState = new PlayerRoot(null, playerStateData);
-        
         var stateMachineBuilder = new StateMachineBuilder(_rootState);
-        
         _stateMachine = stateMachineBuilder.Build();
         
-        inputReader.OnMoveEvent += PlayerControls_OnMoveEvent;
-        inputReader.OnSprintEvent += PlayerControls_OnSprintEvent;
-        inputReader.OnJumpEvent += PlayerControls_OnJumpEvent;
-        inputReader.OnDashEvent += PlayerControls_OnDashEvent;
-
+        SetupInputs();
         InitializePlayerData();
         
         playerMovement.SetStateData(playerStateData);
         playerMovement.SetPlayerContext(_playerContext);
-        playerVelocityController.SetPlayerContext(_playerContext);
     }
 
     private void InitializePlayerData()
@@ -56,12 +57,24 @@ public class PlayerStateDriver : NetworkBehaviour
         playerStateData.playerJump = playerJump;
         playerStateData.groundCheck = groundCheck;
         playerStateData.velocityController = playerVelocityController;
+    }
 
+    private void InitializePlayerContext()
+    {
         _playerContext.rb = rb;
         _playerContext.orientation = orientation;
         _playerContext.groundCheck = groundCheck;
         _playerContext.gfx = gfx;
     }
+
+    private void SetupInputs()
+    {
+        inputReader.OnMoveEvent += PlayerControls_OnMoveEvent;
+        inputReader.OnSprintEvent += PlayerControls_OnSprintEvent;
+        inputReader.OnJumpEvent += PlayerControls_OnJumpEvent;
+        inputReader.OnDashEvent += PlayerControls_OnDashEvent;
+    }
+    
     
     private void PlayerControls_OnDashEvent(bool isDashing)
     {
@@ -85,9 +98,13 @@ public class PlayerStateDriver : NetworkBehaviour
     
     private void Update()
     {
-        if (!IsOwner) return;
+        if (!IsSpawned) return;
         
         _playerContext.orientation = orientation;
+        
+        
+        if (!IsOwner) return;
+        
         _stateMachine.Tick(Time.deltaTime);
         
         var path = StatePath(_stateMachine.rootState.Leaf());

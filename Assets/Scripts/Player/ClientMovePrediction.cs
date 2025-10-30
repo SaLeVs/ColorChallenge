@@ -54,6 +54,8 @@ public class ClientMovePrediction : NetworkBehaviour
     [Rpc(SendTo.Server)]
     private void MovementServerRpc(MovementData currentMovementData, MovementData lastMovementData)
     {
+        if (!playerMovement.CanMove) return;
+        
         Vector3 startPosition = transform.position;
         Vector3 movementVector = lastMovementData.movementDirection * playerMovement.CurrentMovementSpeed;
 
