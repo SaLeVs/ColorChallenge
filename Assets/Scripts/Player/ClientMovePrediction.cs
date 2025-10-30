@@ -1,4 +1,3 @@
-using System;
 using Unity.Netcode;
 using UnityEngine;
 
@@ -35,18 +34,19 @@ public class ClientMovePrediction : NetworkBehaviour
             _currentTick++;
             _time -= _tickTime;
             
-            playerMovement.Movement(_time);
+            playerMovement.Movement(_tickTime);
             
             _clientMovementData[_currentTick % BUFFER_SIZE] = new MovementData
             {
                 tick = _currentTick,
                 movementDirection = playerMovement.MovementDirection,
-                position = transform.position,
+                position = transform.position
             };
         }
     }
 }
 
+[System.Serializable]
 public class MovementData : INetworkSerializable
 {
     public int tick;

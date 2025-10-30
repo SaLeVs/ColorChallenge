@@ -29,7 +29,6 @@ public class PlayerMovement : NetworkBehaviour
     public void SetPlayerContext(PlayerContext context) => _playerContext = context;
     
     
-    
     public void Movement(float deltaTime)
     {
         if (!_canMove)
@@ -62,7 +61,15 @@ public class PlayerMovement : NetworkBehaviour
         {
             //rb.linearVelocity += _moveDirection * (_currentMovementSpeed * 10f * airMovementSpeedMultiplier * Time.fixedDeltaTime);
             _playerContext.rb.AddForce(_moveDirection * (_currentMovementSpeed * 10f * airMovementSpeedMultiplier), ForceMode.Force); 
-        } 
+        }
+
+        //MovementServerRpc();
+    }
+
+    [Rpc(SendTo.Server)]
+    private void MovementServerRpc()
+    {
+        
     }
 
     private void StopMovement(float deltaTime)
