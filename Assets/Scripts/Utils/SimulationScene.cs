@@ -8,9 +8,8 @@ public class SimulationScene : NetworkBehaviour
     
     private Scene _simulationScene;
     private PhysicsScene _physicsScene;
-    private GameObject _ghostObject;
 
-    public override void OnNetworkSpawn()
+    private void Start()
     {
         CreatePhysicsScene();
     }
@@ -22,8 +21,8 @@ public class SimulationScene : NetworkBehaviour
 
         foreach (Transform obstacleParent in obstacleParents)
         {
-            _ghostObject = Instantiate(obstacleParent.gameObject, obstacleParent.transform.position, obstacleParent.rotation);
-            SceneManager.MoveGameObjectToScene(_ghostObject, _simulationScene);
+            var ghostObject = Instantiate(obstacleParent.gameObject, obstacleParent.position, obstacleParent.rotation);
+            SceneManager.MoveGameObjectToScene(ghostObject, _simulationScene);
         }
     }
 }
