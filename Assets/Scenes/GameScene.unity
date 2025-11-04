@@ -1485,7 +1485,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SimulationScene
   ShowTopMostFoldoutHeaderGroup: 1
-  obstacleParents: {fileID: 765304500}
+  obstacleParents: {fileID: 95598857}
 --- !u!1 &2079478609
 GameObject:
   m_ObjectHideFlags: 0
