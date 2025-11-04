@@ -24,7 +24,6 @@ public class ClientMovePrediction : NetworkBehaviour
     private void Awake()
     {
         _tickTime = 1f / tickRate;
-        
     }
     
 
