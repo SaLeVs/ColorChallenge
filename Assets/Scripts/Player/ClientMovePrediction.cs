@@ -18,10 +18,6 @@ public class ClientMovePrediction : NetworkBehaviour
     private float _tickTime;
     private float _time;
     
-    private Scene _simulationScene;
-    private PhysicsScene _physicsScene;
-    private GameObject _simRbGO;
-    private Rigidbody _simulationRigidbody;
     
     public void SetPlayerData(PlayerStateData playerStateData) => _playerStateData = playerStateData;
     
@@ -29,22 +25,6 @@ public class ClientMovePrediction : NetworkBehaviour
     {
         _tickTime = 1f / tickRate;
         
-        CreatePredictionScene();
-        
-    }
-    
-    private void CreatePredictionScene()
-    {
-        var parameters = new CreateSceneParameters(LocalPhysicsMode.Physics3D);
-        _simulationScene = SceneManager.CreateScene("PredictionPhysicsScene", parameters);
-        _physicsScene = _simulationScene.GetPhysicsScene();
-
-        _simRbGO = new GameObject("PredictionSim_RB");
-        _simulationRigidbody = _simRbGO.AddComponent<Rigidbody>();
-        _simulationRigidbody.useGravity = false;
-        _simulationRigidbody.isKinematic = false;
-
-        SceneManager.MoveGameObjectToScene(_simRbGO, _simulationScene);
     }
     
 
@@ -89,28 +69,22 @@ public class ClientMovePrediction : NetworkBehaviour
         if (!playerMovement.CanMove) return;
         
         Vector3 startPosition = transform.position;
-        Vector3 movementVector = lastMovementData.movementDirection * _playerStateData.velocityController.GetCurrentSpeed();
-
-        Vector3 correctPosition;
+        Vector3 moveVector = lastMovementData.movementDirection.normalized * _playerStateData.velocityController.GetCurrentSpeed();
         
-        if (_physicsScene.IsValid())
-        {
-            correctPosition = SimulateInIsolation(lastMovementData.position, movementVector, Time.fixedDeltaTime);
-        }
-        else
-        {
-            Physics.simulationMode = SimulationMode.Script;
-            transform.position = lastMovementData.position;
-            rb.linearVelocity = movementVector;
-            Physics.Simulate(Time.fixedDeltaTime);
-            correctPosition = transform.position;
-            transform.position = startPosition;
-            Physics.simulationMode = SimulationMode.FixedUpdate;
-        }
-
+        Physics.simulationMode = SimulationMode.Script;
+        
+        transform.position = lastMovementData.position;
+        rb.linearVelocity = moveVector;
+        
+        Physics.Simulate(Time.fixedDeltaTime);
+        
+        Vector3 correctPosition = transform.position;
+        transform.position = startPosition;
+        Physics.simulationMode = SimulationMode.FixedUpdate;
+        
         if (Vector3.Distance(correctPosition, currentMovementData.position) > maxPositionError)
         {
-            Debug.Log($"[ClientMovePrediction] position error: {Vector3.Distance(correctPosition, currentMovementData.position)}");
+            Debug.LogWarning($"[ClientMovePrediction] Position error: {Vector3.Distance(correctPosition, currentMovementData.position)}");
         }
     }
     
@@ -118,34 +92,6 @@ public class ClientMovePrediction : NetworkBehaviour
     private void MovementServerRpc(MovementData currentMovementData, MovementData lastMovementData)
     {
         ValidateMovement(currentMovementData, lastMovementData);
-    }
-
-    
-
-    private void UnloadPredictionScene()
-    {
-        if (_simulationScene.IsValid())
-        {
-            if (_simRbGO != null) GameObject.Destroy(_simRbGO);
-            SceneManager.UnloadSceneAsync(_simulationScene);
-        }
-    }
-
-    private Vector3 SimulateInIsolation(Vector3 startPosition, Vector3 linearVelocity, float deltaTime)
-    {
-        if (!_physicsScene.IsValid() || _simulationRigidbody == null) return startPosition;
-
-        _simulationRigidbody.transform.position = startPosition;
-        _simulationRigidbody.linearVelocity = linearVelocity;
-
-        _physicsScene.Simulate(deltaTime);
-
-        return _simulationRigidbody.transform.position;
-    }
-    
-    public override void OnNetworkDespawn()
-    {
-        UnloadPredictionScene();
     }
     
 }
