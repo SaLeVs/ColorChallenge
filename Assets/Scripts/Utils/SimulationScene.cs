@@ -40,4 +40,6 @@ public class SimulationScene : NetworkBehaviour
             SceneManager.MoveGameObjectToScene(ghostObject, _simulationScene);
         }
     }
+
+    
 }

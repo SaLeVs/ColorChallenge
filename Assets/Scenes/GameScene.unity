@@ -1664,6 +1664,10 @@ PrefabInstance:
       propertyPath: NetworkConfig.PlayerPrefab
       value: 
       objectReference: {fileID: 1544591811524114930, guid: addee310286752e4ab25d6077d9834ed, type: 3}
+    - target: {fileID: 4333048627341123135, guid: ffd7815514aedd24680b77c0af840fab, type: 3}
+      propertyPath: NetworkConfig.EnableSceneManagement
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6932022534298839381, guid: ffd7815514aedd24680b77c0af840fab, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
