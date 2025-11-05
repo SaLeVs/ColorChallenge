@@ -1,9 +1,11 @@
 using Unity.Netcode;
+using Unity.Netcode.Components;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
 public class ClientMovePrediction : NetworkBehaviour
 {
+    [SerializeField] private GameObject playerPrefab;
     [SerializeField] private PlayerMovement playerMovement;
     [SerializeField] private Rigidbody rb;
 
@@ -65,26 +67,49 @@ public class ClientMovePrediction : NetworkBehaviour
 
     private void ValidateMovement(MovementData currentMovementData, MovementData lastMovementData)
     {
-        if (!playerMovement.CanMove) return;
-        
-        Vector3 startPosition = transform.position;
-        Vector3 moveVector = lastMovementData.movementDirection.normalized * _playerStateData.velocityController.GetCurrentSpeed();
-        
-        Physics.simulationMode = SimulationMode.Script;
-        
-        transform.position = lastMovementData.position;
-        rb.linearVelocity = moveVector;
-        
-        Physics.Simulate(Time.fixedDeltaTime);
-        
-        Vector3 correctPosition = transform.position;
-        transform.position = startPosition;
-        Physics.simulationMode = SimulationMode.FixedUpdate;
-        
-        if (Vector3.Distance(correctPosition, currentMovementData.position) > maxPositionError)
+        if (_playerStateData == null) return;
+        if (SimulationScene.Instance == null)
         {
-            Debug.LogWarning($"[ClientMovePrediction] Position error: {Vector3.Distance(correctPosition, currentMovementData.position)}");
+            Debug.LogWarning("Simulation scene is null.");
+            return;
         }
+
+        var simulationScene = SimulationScene.Instance.SimulationUnityScene;
+        if (!simulationScene.IsValid())
+        {
+            Debug.LogWarning("Simulation scene invalid.");
+            return;
+        }
+
+        var simulationPhysics = simulationScene.GetPhysicsScene();
+    
+        var ghostObject = Instantiate(playerPrefab, lastMovementData.position, Quaternion.identity);
+    
+        SceneManager.MoveGameObjectToScene(ghostObject, simulationScene);
+    
+        var ghostRigidbody = ghostObject.GetComponent<Rigidbody>();
+
+        ghostObject.transform.position = lastMovementData.position;
+        ghostRigidbody.linearVelocity = Vector3.zero;
+        ghostRigidbody.angularVelocity = Vector3.zero;
+
+        float speed = _playerStateData.velocityController.GetCurrentSpeed();
+        Vector3 moveDir = lastMovementData.movementDirection.normalized;
+        Vector3 predictedDisplacement = moveDir * (speed * _tickTime);
+
+        ghostRigidbody.MovePosition(ghostRigidbody.position + predictedDisplacement);
+
+        simulationPhysics.Simulate(_tickTime);
+
+        Vector3 simulatedPosition = ghostObject.transform.position;
+        float error = Vector3.Distance(simulatedPosition, currentMovementData.position);
+
+        if (error > maxPositionError)
+        {
+            Debug.Log($"[ValidateMovement]ErrorPosition: {error:F3} > {maxPositionError:F3} (tick {currentMovementData.tick})");
+        }
+
+        Destroy(ghostObject);
     }
     
     [Rpc(SendTo.Server)]
