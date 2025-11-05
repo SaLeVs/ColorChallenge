@@ -6,6 +6,7 @@ using UnityEngine.SceneManagement;
 public class ClientMovePrediction : NetworkBehaviour
 {
     [SerializeField] private GameObject playerPrefab;
+    [SerializeField] private GameObject playerGhostPrefab;
     [SerializeField] private PlayerMovement playerMovement;
     [SerializeField] private Rigidbody rb;
 
@@ -54,18 +55,13 @@ public class ClientMovePrediction : NetworkBehaviour
 
             if (_currentTick < 2) return;
             
-            if (IsHost)
-            {
-                ValidateMovement(_clientMovementData[_currentTick % BUFFER_SIZE], _clientMovementData[(_currentTick - 1) % BUFFER_SIZE]);
-            }
-            else
-            {
-                MovementServerRpc(_clientMovementData[_currentTick % BUFFER_SIZE], _clientMovementData[(_currentTick - 1) % BUFFER_SIZE]);
-            }
+            MovementServerRpc(_clientMovementData[_currentTick % BUFFER_SIZE], _clientMovementData[(_currentTick - 1) % BUFFER_SIZE]);
         }
     }
-
-    private void ValidateMovement(MovementData currentMovementData, MovementData lastMovementData)
+    
+    
+    [Rpc(SendTo.Server)]
+    private void MovementServerRpc(MovementData currentMovementData, MovementData lastMovementData)
     {
         if (_playerStateData == null) return;
         
@@ -99,6 +95,8 @@ public class ClientMovePrediction : NetworkBehaviour
         ghostRb.MovePosition(ghostRb.position + predictedDisplacement);
         physicsScene.Simulate(_tickTime);
         
+        var ghost2 = Instantiate(playerGhostPrefab, lastMovementData.position, Quaternion.identity);
+        
         Vector3 simulatedPosition = ghost.transform.position;
         float error = Vector3.Distance(simulatedPosition, currentMovementData.position);
 
@@ -108,13 +106,6 @@ public class ClientMovePrediction : NetworkBehaviour
         }
 
         Destroy(ghost);
-    }
-    
-    
-    [Rpc(SendTo.Server)]
-    private void MovementServerRpc(MovementData currentMovementData, MovementData lastMovementData)
-    {
-        ValidateMovement(currentMovementData, lastMovementData);
     }
     
     
