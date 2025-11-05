@@ -79,8 +79,6 @@ public class ClientMovePrediction : NetworkBehaviour
         var physicsScene = SimulationScene.Instance.PhysicsScene;
         var ghost = Instantiate(playerPrefab, lastMovementData.position, Quaternion.identity);
         
-        //StripNetcodeComponents(ghost);
-        
         SceneManager.MoveGameObjectToScene(ghost, simScene);
         
         var ghostRb = ghost.GetComponent<Rigidbody>();
