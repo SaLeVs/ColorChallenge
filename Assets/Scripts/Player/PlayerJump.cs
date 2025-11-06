@@ -10,12 +10,9 @@ public class PlayerJump : NetworkBehaviour
     private bool canJump;
     
     
-    [Rpc(SendTo.Server, RequireOwnership = false)]
-    public void SendJumpRequestServerRpc()
+    public void Jump()
     {
-        Debug.Log("[PlayerJump] Jump requested");
         if (!groundCheck.IsGrounded.Value) return;
-        Debug.Log("[PlayerJump] Jump sucessuful");
         
         rb.angularVelocity = new Vector3(rb.angularVelocity.x, 0, rb.angularVelocity.z);
         rb.AddForce(transform.up * jumpForce, ForceMode.Impulse);

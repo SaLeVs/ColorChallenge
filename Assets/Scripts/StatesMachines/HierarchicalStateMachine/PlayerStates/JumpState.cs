@@ -12,9 +12,7 @@ public class JumpState : State
     {
         if (!_playerStateData.playerJump.IsOwner) return;
         
-        _playerStateData.playerJump.SendJumpRequestServerRpc();
-        Debug.Log("[JumpState] Jump requested");
-        
+        _playerStateData.playerJump.Jump();
     }
     
     protected override State GetTransition()
