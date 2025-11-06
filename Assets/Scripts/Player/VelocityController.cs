@@ -44,7 +44,7 @@ public class VelocityController : NetworkBehaviour
 
     }
     
-    [ServerRpc]
+    [Rpc(SendTo.Server)]
     private void SetMaxSpeedServerRpc(float newMaxSpeed)
     {
         _networkMaxSpeed.Value = newMaxSpeed;

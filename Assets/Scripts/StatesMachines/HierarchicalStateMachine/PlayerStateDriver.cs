@@ -34,18 +34,18 @@ public class PlayerStateDriver : NetworkBehaviour
         if (!IsSpawned) return;
 
         InitializePlayerContext();
-        
         playerVelocityController.SetPlayerContext(_playerContext);
+        
+        InitializePlayerData();
+        playerMovement.SetStateData(playerStateData);
+        playerMovement.SetPlayerContext(_playerContext);
+        playerDash.SetPlayerContext(_playerContext);
+        playerDash.SetStateData(playerStateData);
         
         if (!IsOwner) return;
 
         InitializePlayerStateMachine();
         InitializeInputs();
-        InitializePlayerData();
-        
-        playerMovement.SetStateData(playerStateData);
-        playerMovement.SetPlayerContext(_playerContext);
-        // clientMovePrediction.SetPlayerData(playerStateData);
     }
 
     private void InitializePlayerData()
@@ -147,8 +147,6 @@ public class PlayerStateDriver : NetworkBehaviour
         inputReader.OnJumpEvent += PlayerControls_OnJumpEvent;
         inputReader.OnDashEvent += PlayerControls_OnDashEvent;
     }
-
-    
 }
 
 [Serializable]

@@ -21,7 +21,9 @@ public class PlayerRoot : State
     protected override State GetTransition()
     {
         if (_playerStateData.isDashing)
+        {
             return Dash;
+        }
         
         return _playerStateData.groundCheck.IsGrounded.Value ? null : Airborne;
     }

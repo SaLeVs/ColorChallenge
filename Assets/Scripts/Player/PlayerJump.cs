@@ -7,13 +7,15 @@ public class PlayerJump : NetworkBehaviour
     [SerializeField] private GroundCheck groundCheck;
     [SerializeField] private float jumpForce;
     
-    public bool IsJumping => !groundCheck.IsGrounded.Value;
+    private bool canJump;
     
     
     [Rpc(SendTo.Server, RequireOwnership = false)]
     public void SendJumpRequestServerRpc()
     {
+        Debug.Log("[PlayerJump] Jump requested");
         if (!groundCheck.IsGrounded.Value) return;
+        Debug.Log("[PlayerJump] Jump sucessuful");
         
         rb.angularVelocity = new Vector3(rb.angularVelocity.x, 0, rb.angularVelocity.z);
         rb.AddForce(transform.up * jumpForce, ForceMode.Impulse);

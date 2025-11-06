@@ -12,7 +12,8 @@ public class DashState : State
     {
         if (!_playerStateData.playerDash.IsOwner) return;
         
-        _playerStateData.playerDash.SendDashRequestServerRpc(_playerStateData.isDashing, _playerStateData.moveInput);
+        _playerStateData.playerDash.SendDashRequestServerRpc(_playerStateData.isDashing);
+        Debug.Log($"[DashState] Dash requested{_playerStateData.isDashing}");
     }
     
     protected override State GetTransition()
