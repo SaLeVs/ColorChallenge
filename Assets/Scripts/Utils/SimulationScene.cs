@@ -30,7 +30,6 @@ public class SimulationScene : NetworkBehaviour
 
     private void CreatePhysicsScene()
     {
-        Debug.Log("Creating simulation scene");
         _simulationScene = SceneManager.CreateScene("Simulation", new CreateSceneParameters(LocalPhysicsMode.Physics3D));
         _physicsScene = _simulationScene.GetPhysicsScene();
 

@@ -31,6 +31,14 @@ public class PlayerMovement : NetworkBehaviour
     public void SetPlayerContext(PlayerContext context) => _playerContext = context;
     
     
+    
+    private void FixedUpdate()
+    {
+        if(!IsOwner) return;
+        
+        Movement(Time.deltaTime);
+    }
+        
     public void Movement(float deltaTime)
     {
         if (!_canMove)

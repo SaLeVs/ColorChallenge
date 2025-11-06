@@ -19,7 +19,7 @@ public class PlayerStateDriver : NetworkBehaviour
     [SerializeField] private PlayerJump playerJump;
     [SerializeField] private VelocityController playerVelocityController;
     [SerializeField] private GroundCheck groundCheck;
-    [SerializeField] private ClientMovePrediction clientMovePrediction;
+    //[SerializeField] private ClientMovePrediction clientMovePrediction;
     
     private HierarchicalStateMachine _stateMachine;
     private State _rootState;
@@ -45,7 +45,7 @@ public class PlayerStateDriver : NetworkBehaviour
         
         playerMovement.SetStateData(playerStateData);
         playerMovement.SetPlayerContext(_playerContext);
-        clientMovePrediction.SetPlayerData(playerStateData);
+        // clientMovePrediction.SetPlayerData(playerStateData);
     }
 
     private void InitializePlayerData()
