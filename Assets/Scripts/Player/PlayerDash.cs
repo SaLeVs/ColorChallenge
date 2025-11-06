@@ -17,7 +17,6 @@ public class PlayerDash : NetworkBehaviour
 
     private PlayerStateData _playerStateData;
     private PlayerContext _playerContext;
-    
 
     public void SetStateData(PlayerStateData playerData) => _playerStateData = playerData;
     public void SetPlayerContext(PlayerContext context) => _playerContext = context;
@@ -28,47 +27,39 @@ public class PlayerDash : NetworkBehaviour
         _waitForFixedDeltaTime = new WaitForFixedUpdate();
     }
     
-    
-
-    [Rpc(SendTo.Server)]
-    public void SendDashRequestServerRpc(bool isDashing)
+    public void Dash(bool isDashing, Vector2 movementInput)
     {
         if (!isDashing) return;
         if (_isCooldownActive) return;
 
         _originalMaxSpeed = _playerStateData.velocityController.GetMaxSpeed();
-        _dashDirection = _playerContext.orientation.forward * _playerStateData.moveInput.y + _playerContext.orientation.right * _playerStateData.moveInput.x;
-
-        if (_dashDirection.sqrMagnitude < 0.1f)
-        {
-            _dashDirection = _playerContext.orientation.forward;
-        }
-
+        
+        _dashDirection = _playerContext.orientation.forward * movementInput.y + _playerContext.orientation.right * movementInput.x;
+        
+        
+        if (_dashDirection.sqrMagnitude < 0.1f) _dashDirection = _playerContext.orientation.forward;
+        
         _dashDirection.Normalize();
         
-
         _isCooldownActive = true;
         _playerStateData.velocityController.SetMaxSpeed(dashForce);
 
         if (_dashCoroutine == null)
-        {
-            _dashCoroutine = StartCoroutine(DashCoroutine(_dashDirection));
-        }
+            _dashCoroutine = StartCoroutine(ServerDashCoroutine(_dashDirection));
     }
-
-    private IEnumerator DashCoroutine(Vector3 dashDirection)
+    
+    private IEnumerator ServerDashCoroutine(Vector3 dashDirection)
     {
         float timer = 0f;
-        
+
         while (timer < dashDuration)
         {
             timer += Time.fixedDeltaTime;
-
             _playerContext.rb.AddForce(dashDirection * dashForce, ForceMode.VelocityChange);
-            Debug.Log($"[PlayerDash] Dashing in direction: {dashDirection}, Force: {dashForce}");
             yield return _waitForFixedDeltaTime;
         }
         
+        _playerStateData.velocityController.SetMaxSpeed(_originalMaxSpeed);
 
         yield return _dashCooldownTimer;
         _isCooldownActive = false;
