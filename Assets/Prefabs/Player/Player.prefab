@@ -1219,6 +1219,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 832
   debugTransform: {fileID: 2752602520014094749}
+  orientation: {fileID: 8962117596692492650}
 --- !u!1 &5455512445483151730
 GameObject:
   m_ObjectHideFlags: 0

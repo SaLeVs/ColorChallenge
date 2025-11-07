@@ -9,9 +9,12 @@ public class PlayerAimCamera : NetworkBehaviour
     [SerializeField] private InputReader inputReader;
     [SerializeField] private LayerMask aimColliderMask = new LayerMask();
     [SerializeField] private Transform debugTransform;
+    [SerializeField] private Transform orientation;
 
     private Vector2 _screenCenterPoint;
     private Ray _aimRay;
+    private Vector3 _worldAimTarget;
+    private Vector3 _worldAimOrigin = Vector3.zero;
     
     public override void OnNetworkSpawn()
     {
@@ -27,6 +30,7 @@ public class PlayerAimCamera : NetworkBehaviour
         if (isAiming)
         {
             cinemachineCamera.gameObject.SetActive(true);
+            SetAimDirection();
         }
         else
         {
@@ -37,13 +41,29 @@ public class PlayerAimCamera : NetworkBehaviour
     private void Update()
     {
         if (!IsOwner) return;
-        
+
+        CalculateAimRay();
+    }
+    
+    private void CalculateAimRay()
+    {
         _aimRay = Camera.main.ScreenPointToRay(_screenCenterPoint);
         
         if (Physics.Raycast(_aimRay, out RaycastHit hit, 1000, aimColliderMask))
         {
             debugTransform.position = hit.point;
+            _worldAimTarget = hit.point;
+            _worldAimOrigin = _aimRay.origin;
         }
+    }
+    
+    private void SetAimDirection()
+    {
+        Vector3 worldAimTarget = _worldAimOrigin;
+        worldAimTarget.y = transform.position.y;
+        Vector3 aimDirection = (_worldAimTarget - worldAimTarget).normalized;
+        
+        orientation.forward = Vector3.Lerp(transform.forward, aimDirection, Time.deltaTime * 20f);
     }
     
     public override void OnNetworkDespawn()
