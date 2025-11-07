@@ -734,7 +734,6 @@ GameObject:
   - component: {fileID: 114412993634418525}
   - component: {fileID: 4304490330567387887}
   - component: {fileID: 6632841647919455764}
-  - component: {fileID: 5232852041976768427}
   m_Layer: 7
   m_Name: GFX
   m_TagString: Untagged
@@ -905,19 +904,6 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!114 &5232852041976768427
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4034100279649422880}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: da828d3fc8509c04f936351d6fd0114f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::BaseCollisionController
-  sendTriggerWithClosestPosition: 0
 --- !u!1 &4306003232669036319
 GameObject:
   m_ObjectHideFlags: 0
