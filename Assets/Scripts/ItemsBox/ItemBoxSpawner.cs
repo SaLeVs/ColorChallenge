@@ -10,15 +10,24 @@ public class ItemBoxSpawner : NetworkBehaviour
     [BetterHeader("Settings")] 
     [SerializeField] private int maxBox = 3;
     [SerializeField] private LayerMask layerMask;
+    [SerializeField] private LayerMask groundMask;
 
     [Space(10)]
     
     [SerializeField] private Vector2 xSpawnRange;
     [SerializeField] private Vector2 ySpawnRange;
     [SerializeField] private Vector2 zSpawnRange;
-
+    
+    [SerializeField] private float raycastStartHeight = 0f;
+    [SerializeField] private float raycastMaxDistance = 10f;
+    
     private Vector3 _itemBoxHalfExtents;
     private Collider[] _itemBoxBuffer = new Collider[1];
+    private const int MAX_SPAWN_ATTEMPTS = 30;
+    
+    private Vector3 _lastCandidate = Vector3.zero;
+    private Vector3 _rayStart;
+    private Vector3 _spawnPosition;
     
     public override void OnNetworkSpawn()
     {
@@ -59,26 +68,30 @@ public class ItemBoxSpawner : NetworkBehaviour
     
     private Vector3 GetRandomSpawnPosition()
     {
-        float x;
-        float y;
-        float z;
-
-        while (true)
+        for (int attempt = 0; attempt < MAX_SPAWN_ATTEMPTS; attempt++)
         {
-            x = Random.Range(xSpawnRange.x, xSpawnRange.y);
-            y = Random.Range(ySpawnRange.x, ySpawnRange.y);
-            z = Random.Range(zSpawnRange.x, zSpawnRange.y);
-            
-            Vector3 spawnPosition = new Vector3(x, y, z);
+            float x = Random.Range(xSpawnRange.x, xSpawnRange.y);
+            float z = Random.Range(zSpawnRange.x, zSpawnRange.y);
 
-            int collidersNumber = Physics.OverlapBoxNonAlloc(spawnPosition, _itemBoxHalfExtents, _itemBoxBuffer,Quaternion.identity,layerMask);
+            _rayStart = new Vector3(x, raycastStartHeight, z);
             
-            if (collidersNumber == 0)
+            if (Physics.Raycast(_rayStart, Vector3.down, out RaycastHit hit, raycastMaxDistance, groundMask))
             {
-                return spawnPosition;
+                float y = hit.point.y + _itemBoxHalfExtents.y;
+                _spawnPosition = new Vector3(x, y, z);
+                _lastCandidate = _spawnPosition;
+
+                int collidersNumber = Physics.OverlapBoxNonAlloc(_spawnPosition, _itemBoxHalfExtents, _itemBoxBuffer, Quaternion.identity, layerMask);
+                
+                if (collidersNumber == 0)
+                {
+                    return _spawnPosition;
+                }
             }
             
         }
+        
+        return _lastCandidate;
     }
     
     private void GameManager_OnGameStart()

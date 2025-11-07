@@ -34,7 +34,6 @@ public class ItemBox : NetworkBehaviour
 
     private void BaseCollisionController_OnTriggerEvent(Collider colliderObject)
     {
-
         if (_hasBoxCollected) return;
         
         _hasBoxCollected = true;

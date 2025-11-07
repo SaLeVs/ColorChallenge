@@ -5,6 +5,9 @@ using UnityEngine;
 
 public class FollowTransform : NetworkBehaviour
 {
+    [BetterHeader("References")]
+    [SerializeField] private Transform target;
+    
     [BetterHeader("Settings")]
     [SerializeField] private bool followPosition;
     [SerializeField] private bool followRotation;
@@ -14,13 +17,13 @@ public class FollowTransform : NetworkBehaviour
     [SerializeField] private bool useInterpolation;
     [SerializeField] private float interpolationSpeed;
     
-    private Transform _target;
+    
     
     
     private void LateUpdate()
     {
         
-        if (_target == null) return;
+        if (target == null) return;
         if (!IsClient) return;
         
         if (useInterpolation)
@@ -36,34 +39,34 @@ public class FollowTransform : NetworkBehaviour
     private void MoveWithInterpolation()
     {
         if (followPosition)
-            transform.position = Vector3.Lerp(transform.position, _target.position, interpolationSpeed * Time.deltaTime);
+            transform.position = Vector3.Lerp(transform.position, target.position, interpolationSpeed * Time.deltaTime);
 
         if (followRotation)
-            transform.rotation = Quaternion.Lerp(transform.rotation, _target.rotation, interpolationSpeed * Time.deltaTime);
+            transform.rotation = Quaternion.Lerp(transform.rotation, target.rotation, interpolationSpeed * Time.deltaTime);
 
         if (followScale)
-            transform.localScale = Vector3.Lerp(transform.localScale, _target.localScale, interpolationSpeed * Time.deltaTime);
+            transform.localScale = Vector3.Lerp(transform.localScale, target.localScale, interpolationSpeed * Time.deltaTime);
     }
 
     private void Move()
     {
         if (followPosition)
-            transform.position = _target.position;
+            transform.position = target.position;
 
         if (followRotation)
-            transform.rotation = _target.rotation;
+            transform.rotation = target.rotation;
 
         if (followScale)
-            transform.localScale = _target.localScale;
+            transform.localScale = target.localScale;
     }
 
     public void SetTarget(Transform target)
     {
-        _target = target;
+        this.target = target;
     }
 
     private void OnDisable()
     {
-        _target = null; 
+        target = null; 
     }
 }

@@ -1025,13 +1025,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemBoxSpawner
   ShowTopMostFoldoutHeaderGroup: 1
   itemBoxPrefab: {fileID: 5700681089549201702, guid: c70d01d6f6e183b4f99d663b71e61b80, type: 3}
-  maxBox: 500
+  maxBox: 100
   layerMask:
     serializedVersion: 2
-    m_Bits: 128
+    m_Bits: 896
+  groundMask:
+    serializedVersion: 2
+    m_Bits: 64
   xSpawnRange: {x: -120, y: 120}
   ySpawnRange: {x: 0, y: 6}
   zSpawnRange: {x: -120, y: 120}
+  raycastStartHeight: 0
+  raycastMaxDistance: 50
 --- !u!1 &1056998819 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 7725550455073907413, guid: fc5a676d2c90b3d4f8a22e369c35950d, type: 3}
@@ -1388,7 +1393,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3794954169302928909, guid: fc5a676d2c90b3d4f8a22e369c35950d, type: 3}
       propertyPath: m_Layer
-      value: 6
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3794954169302928909, guid: fc5a676d2c90b3d4f8a22e369c35950d, type: 3}
       propertyPath: m_IsActive
@@ -1436,11 +1441,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6755084027253256115, guid: fc5a676d2c90b3d4f8a22e369c35950d, type: 3}
       propertyPath: m_Layer
-      value: 6
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 7725550455073907413, guid: fc5a676d2c90b3d4f8a22e369c35950d, type: 3}
       propertyPath: m_Layer
-      value: 6
+      value: 9
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
