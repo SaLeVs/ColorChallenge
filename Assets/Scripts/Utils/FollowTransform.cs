@@ -18,7 +18,10 @@ public class FollowTransform : NetworkBehaviour
     [SerializeField] private float interpolationSpeed;
     
     
-    
+    public void SetTarget(Transform target)
+    {
+        this.target = target;
+    }
     
     private void LateUpdate()
     {
@@ -60,10 +63,7 @@ public class FollowTransform : NetworkBehaviour
             transform.localScale = target.localScale;
     }
 
-    public void SetTarget(Transform target)
-    {
-        this.target = target;
-    }
+    
 
     private void OnDisable()
     {
