@@ -7,7 +7,11 @@ public class PlayerAimCamera : NetworkBehaviour
     [SerializeField] private CinemachineVirtualCameraBase cinemachineCamera;
     [SerializeField] private int ownerCameraPriority;
     [SerializeField] private InputReader inputReader;
-    
+    [SerializeField] private LayerMask aimColliderMask = new LayerMask();
+    [SerializeField] private Transform debugTransform;
+
+    private Vector2 _screenCenterPoint;
+    private Ray _aimRay;
     
     public override void OnNetworkSpawn()
     {
@@ -15,6 +19,7 @@ public class PlayerAimCamera : NetworkBehaviour
         
         cinemachineCamera.Priority = ownerCameraPriority;
         inputReader.OnAimEvent += InputReader_OnAimEvent;
+        _screenCenterPoint = new Vector2(Screen.width / 2f, Screen.height / 2f);
     }
 
     private void InputReader_OnAimEvent(bool isAiming)
@@ -29,6 +34,17 @@ public class PlayerAimCamera : NetworkBehaviour
         }
     }
 
+    private void Update()
+    {
+        if (!IsOwner) return;
+        
+        _aimRay = Camera.main.ScreenPointToRay(_screenCenterPoint);
+        
+        if (Physics.Raycast(_aimRay, out RaycastHit hit, 1000, aimColliderMask))
+        {
+            debugTransform.position = hit.point;
+        }
+    }
     
     public override void OnNetworkDespawn()
     {
