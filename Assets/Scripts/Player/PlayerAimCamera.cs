@@ -27,7 +27,6 @@ public class PlayerAimCamera : NetworkBehaviour
         {
             cinemachineCamera.gameObject.SetActive(false);
         }
-        
     }
 
     
