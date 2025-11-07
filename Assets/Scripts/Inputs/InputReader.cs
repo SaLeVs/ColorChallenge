@@ -13,6 +13,8 @@ public class InputReader : ScriptableObject, IPlayerActions
     public event Action<bool> OnSprintEvent;
     public event Action<Vector2> OnCamMovementEvent;
     
+    public event Action<bool> OnAimEvent;
+    
     private PlayerControls playerControls;
     
     private void OnEnable()
@@ -82,6 +84,18 @@ public class InputReader : ScriptableObject, IPlayerActions
     public void OnCamMovement(InputAction.CallbackContext context)
     {
         OnCamMovementEvent?.Invoke(context.ReadValue<Vector2>());
+    }
+
+    public void OnAim(InputAction.CallbackContext context)
+    {
+        if (context.started)
+        {
+            OnAimEvent?.Invoke(true);
+        }
+        else if (context.canceled)
+        {
+            OnAimEvent?.Invoke(false);
+        }
     }
 
     private void OnDisable()

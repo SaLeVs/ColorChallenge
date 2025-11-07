@@ -871,6 +871,7 @@ GameObject:
   - component: {fileID: 5146335835670086228}
   - component: {fileID: 8186554906671697471}
   - component: {fileID: 1253821706662798477}
+  - component: {fileID: 4079326482517071507}
   m_Layer: 7
   m_Name: CinemachineCamera
   m_TagString: Untagged
@@ -985,6 +986,22 @@ MonoBehaviour:
   topClamp: 90
   bottomClamp: -10
   lockCameraPosition: 0
+--- !u!114 &4079326482517071507
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5217964138106473134}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 26470ea2ba7b3e34f8965bd546c4f131, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerAimCamera
+  ShowTopMostFoldoutHeaderGroup: 1
+  cinemachineCamera: {fileID: 2346526384328157802}
+  ownerCameraPriority: 20
+  inputReader: {fileID: 11400000, guid: 9c5f180e0f0ea33459be3ea5021ce389, type: 2}
 --- !u!1 &5455512445483151730
 GameObject:
   m_ObjectHideFlags: 0
@@ -1798,7 +1815,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &4028985870386993131
 Transform:
   m_ObjectHideFlags: 0
