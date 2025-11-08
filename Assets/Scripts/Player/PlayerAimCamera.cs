@@ -53,7 +53,7 @@ public class PlayerAimCamera : NetworkBehaviour
         {
             debugTransform.position = hit.point;
             _worldAimTarget = hit.point;
-            _worldAimOrigin = _aimRay.origin;
+            _worldAimOrigin = hit.point;
         }
     }
     
@@ -61,7 +61,7 @@ public class PlayerAimCamera : NetworkBehaviour
     {
         Vector3 worldAimTarget = _worldAimOrigin;
         worldAimTarget.y = transform.position.y;
-        Vector3 aimDirection = (_worldAimTarget - worldAimTarget).normalized;
+        Vector3 aimDirection = (worldAimTarget - transform.position).normalized;
         
         orientation.forward = Vector3.Lerp(transform.forward, aimDirection, Time.deltaTime * 20f);
     }
