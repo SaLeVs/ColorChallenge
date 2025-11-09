@@ -30,7 +30,7 @@ public class PlayerAimCamera : NetworkBehaviour
         if (isAiming)
         {
             cinemachineCamera.gameObject.SetActive(true);
-            SetAimDirection();
+            
         }
         else
         {
@@ -43,6 +43,7 @@ public class PlayerAimCamera : NetworkBehaviour
         if (!IsOwner) return;
 
         CalculateAimRay();
+        SetAimDirection();
     }
     
     private void CalculateAimRay()

@@ -56,12 +56,6 @@ public class PlayerMovement : NetworkBehaviour
         _currentMovementSpeed = _playerStateData.isSprinting ? sprintSpeed : walkSpeed;
         _playerStateData.velocityController.SetMaxSpeed(_currentMovementSpeed);
         
-        if (_moveDirection.sqrMagnitude > 0.01f)
-        {
-            _targetRotation = Quaternion.LookRotation(_moveDirection.normalized);
-            _playerContext.gfx.rotation = Quaternion.Slerp(_playerContext.gfx.rotation, _targetRotation,deltaTime * rotationSpeed);
-        }
-        
         if (_playerStateData.groundCheck.IsGrounded.Value)
         {
             _playerContext.rb.AddForce(_moveDirection * (_currentMovementSpeed * 10f), ForceMode.Force); 
