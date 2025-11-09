@@ -14,7 +14,7 @@ public class PlayerAimCamera : NetworkBehaviour
     private Vector2 _screenCenterPoint;
     private Ray _aimRay;
     private Vector3 _worldAimTarget;
-    private Vector3 _worldAimOrigin = Vector3.zero;
+    private Vector3 _worldAimOrigin;
     
     public override void OnNetworkSpawn()
     {
@@ -47,6 +47,8 @@ public class PlayerAimCamera : NetworkBehaviour
     
     private void CalculateAimRay()
     {
+        _worldAimOrigin = Vector3.zero;
+        
         _aimRay = Camera.main.ScreenPointToRay(_screenCenterPoint);
         
         if (Physics.Raycast(_aimRay, out RaycastHit hit, 1000, aimColliderMask))
@@ -63,7 +65,12 @@ public class PlayerAimCamera : NetworkBehaviour
         worldAimTarget.y = transform.position.y;
         Vector3 aimDirection = (worldAimTarget - transform.position).normalized;
         
-        orientation.forward = Vector3.Lerp(transform.forward, aimDirection, Time.deltaTime * 20f);
+        Vector3 currentRotation = orientation.eulerAngles;
+        Vector3 newForward = Vector3.Lerp(transform.forward, aimDirection, Time.deltaTime * 20f);
+        float yRotation = Quaternion.LookRotation(newForward).eulerAngles.y;
+    
+        orientation.rotation = Quaternion.Euler(currentRotation.x, yRotation, currentRotation.z);
+        
     }
     
     public override void OnNetworkDespawn()
