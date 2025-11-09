@@ -15,6 +15,7 @@ public class PlayerAimCamera : NetworkBehaviour
     private Ray _aimRay;
     private Vector3 _worldAimTarget;
     private Vector3 _worldAimOrigin;
+    private bool _isAiming;
     
     public override void OnNetworkSpawn()
     {
@@ -27,6 +28,7 @@ public class PlayerAimCamera : NetworkBehaviour
 
     private void InputReader_OnAimEvent(bool isAiming)
     {
+        _isAiming = isAiming;
         if (isAiming)
         {
             cinemachineCamera.gameObject.SetActive(true);
@@ -43,7 +45,7 @@ public class PlayerAimCamera : NetworkBehaviour
         if (!IsOwner) return;
 
         CalculateAimRay();
-        SetAimDirection();
+        SetAimDirection(_isAiming);
     }
     
     private void CalculateAimRay()
@@ -60,8 +62,10 @@ public class PlayerAimCamera : NetworkBehaviour
         }
     }
     
-    private void SetAimDirection()
+    private void SetAimDirection(bool isAiming)
     {
+        if (!isAiming) return;
+        
         Vector3 worldAimTarget = _worldAimOrigin;
         worldAimTarget.y = transform.position.y;
         Vector3 aimDirection = (worldAimTarget - transform.position).normalized;

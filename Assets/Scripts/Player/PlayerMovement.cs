@@ -22,7 +22,6 @@ public class PlayerMovement : NetworkBehaviour
     
     private bool _canMove;
     private bool _lastGroundedState;
-    
     private PlayerStateData _playerStateData;
     private PlayerContext _playerContext;
     
@@ -55,6 +54,12 @@ public class PlayerMovement : NetworkBehaviour
             
         _currentMovementSpeed = _playerStateData.isSprinting ? sprintSpeed : walkSpeed;
         _playerStateData.velocityController.SetMaxSpeed(_currentMovementSpeed);
+        
+        if (_moveDirection.sqrMagnitude > 0.01f && !_playerStateData.isAiming)
+        {
+            _targetRotation = Quaternion.LookRotation(_moveDirection.normalized);
+            _playerContext.gfx.rotation = Quaternion.Slerp(_playerContext.gfx.rotation, _targetRotation,deltaTime * rotationSpeed);
+        }
         
         if (_playerStateData.groundCheck.IsGrounded.Value)
         {
