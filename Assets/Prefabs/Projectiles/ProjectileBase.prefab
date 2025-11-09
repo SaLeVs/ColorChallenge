@@ -13,7 +13,6 @@ GameObject:
   - component: {fileID: 3564217848725769584}
   - component: {fileID: 7541728139882884640}
   - component: {fileID: 5443526781738693183}
-  - component: {fileID: 1319183745029518504}
   m_Layer: 6
   m_Name: ProjectileBase
   m_TagString: Untagged
@@ -110,16 +109,3 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   destroyDelay: 2
---- !u!114 &1319183745029518504
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4333111502602754190}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 79d3f1042f476614bb4b9f1d825e969e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  collision: {fileID: 7541728139882884640}

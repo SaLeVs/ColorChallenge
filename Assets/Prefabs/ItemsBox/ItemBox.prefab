@@ -230,7 +230,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: da828d3fc8509c04f936351d6fd0114f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  sendTriggerWithClosestPosition: 0
 --- !u!114 &7035208492771501582
 MonoBehaviour:
   m_ObjectHideFlags: 0
