@@ -9,6 +9,14 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 546536975397492845, guid: 4b9ab1d1ccdb9554e800013c6ff712da, type: 3}
+      propertyPath: m_Size.z
+      value: 1.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 546536975397492845, guid: 4b9ab1d1ccdb9554e800013c6ff712da, type: 3}
+      propertyPath: m_Center.z
+      value: 0.9
+      objectReference: {fileID: 0}
+    - target: {fileID: 546536975397492845, guid: 4b9ab1d1ccdb9554e800013c6ff712da, type: 3}
       propertyPath: m_IsTrigger
       value: 1
       objectReference: {fileID: 0}
@@ -54,7 +62,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3564217848725769584, guid: 4b9ab1d1ccdb9554e800013c6ff712da, type: 3}
       propertyPath: m_CollisionDetection
-      value: 2
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4333111502602754190, guid: 4b9ab1d1ccdb9554e800013c6ff712da, type: 3}
       propertyPath: m_Name

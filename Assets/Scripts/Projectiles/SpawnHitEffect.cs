@@ -16,7 +16,7 @@ public class SpawnHitEffect : MonoBehaviour
     private void BaseCollisionController_OnTriggerEvent(Collider other)
     {
         ObjectPoolManager.SpawnObject(projectileData.hitEffectPrefab, hitEffectPoint.position, hitEffectPoint.rotation);
-        Debug.Log($"Spawned hit effect");
+        Debug.Log($"Spawned hit effect {hitEffectPoint.position}, {hitEffectPoint.rotation}");
     }
 
     private void OnDisable()

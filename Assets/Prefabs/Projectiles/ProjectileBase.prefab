@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 3564217848725769584}
   - component: {fileID: 7541728139882884640}
   - component: {fileID: 5443526781738693183}
+  - component: {fileID: 9184404030843462412}
   m_Layer: 6
   m_Name: ProjectileBase
   m_TagString: Untagged
@@ -95,7 +96,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: da828d3fc8509c04f936351d6fd0114f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  sendTriggerWithClosestPosition: 0
 --- !u!114 &5443526781738693183
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -109,3 +109,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   destroyDelay: 2
+--- !u!114 &9184404030843462412
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4333111502602754190}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 79d3f1042f476614bb4b9f1d825e969e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DestroyProjectile
+  collision: {fileID: 7541728139882884640}

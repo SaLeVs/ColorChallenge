@@ -20,7 +20,7 @@ public class GameManager : NetworkBehaviour
 
         int totalPlayers = NetworkManager.Singleton.ConnectedClientsList.Count;
         
-        if (totalPlayers >= 2)
+        if (totalPlayers >= 1)
         {
             StartGame();
         }
