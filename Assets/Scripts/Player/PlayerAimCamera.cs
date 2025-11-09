@@ -1,19 +1,20 @@
+using System;
 using Unity.Cinemachine;
 using Unity.Netcode;
 using UnityEngine;
 
 public class PlayerAimCamera : NetworkBehaviour
 {
+    public static event Action<ulong, Vector3> OnWorldAimOriginChanged;
+    
     [SerializeField] private CinemachineVirtualCameraBase cinemachineCamera;
     [SerializeField] private int ownerCameraPriority;
     [SerializeField] private InputReader inputReader;
-    [SerializeField] private LayerMask aimColliderMask = new LayerMask();
-    [SerializeField] private Transform debugTransform;
+    [SerializeField] private LayerMask aimColliderMask;
     [SerializeField] private Transform orientation;
 
     private Vector2 _screenCenterPoint;
     private Ray _aimRay;
-    private Vector3 _worldAimTarget;
     private Vector3 _worldAimOrigin;
     private bool _isAiming;
     
@@ -29,15 +30,7 @@ public class PlayerAimCamera : NetworkBehaviour
     private void InputReader_OnAimEvent(bool isAiming)
     {
         _isAiming = isAiming;
-        if (isAiming)
-        {
-            cinemachineCamera.gameObject.SetActive(true);
-            
-        }
-        else
-        {
-            cinemachineCamera.gameObject.SetActive(false);
-        }
+        cinemachineCamera.gameObject.SetActive(isAiming);
     }
 
     private void Update()
@@ -56,9 +49,8 @@ public class PlayerAimCamera : NetworkBehaviour
         
         if (Physics.Raycast(_aimRay, out RaycastHit hit, 1000, aimColliderMask))
         {
-            debugTransform.position = hit.point;
-            _worldAimTarget = hit.point;
             _worldAimOrigin = hit.point;
+            OnWorldAimOriginChanged?.Invoke(OwnerClientId, _worldAimOrigin);
         }
     }
     

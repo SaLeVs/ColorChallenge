@@ -17,6 +17,7 @@ public class PistolWeapon : BaseWeapons
 
     private int _currentBullets;
     private bool _serverIsShooting;
+    private Vector3 _aimDirection;
 
     
     private void InputReader_OnShootEvent(bool isShooting)
@@ -34,9 +35,17 @@ public class PistolWeapon : BaseWeapons
         if (!IsOwner) return;
         
         inputReader.OnShootEvent += InputReader_OnShootEvent;
-
+        PlayerAimCamera.OnWorldAimOriginChanged += PlayerAimCamera_OnWorldAimOriginChanged;
     }
+
     
+    private void PlayerAimCamera_OnWorldAimOriginChanged(ulong clientId, Vector3 worldOrigin)
+    {
+        if (clientId != OwnerClientId) return;
+        
+        _aimDirection = (worldOrigin - firePoint.position).normalized;
+    }
+
     [Rpc(SendTo.Server, RequireOwnership = false)]
     private void RequestShootToServerRpc(bool isShooting)
     {
@@ -67,7 +76,7 @@ public class PistolWeapon : BaseWeapons
     {
         SpawnDummyProjectileClientRpc();
         
-        GameObject projectileInstance = ObjectPoolManager.SpawnObject(weaponData.projectileData.serverProjectilePrefab, firePoint.position, firePoint.rotation);
+        GameObject projectileInstance = ObjectPoolManager.SpawnObject(weaponData.projectileData.serverProjectilePrefab, firePoint.position, Quaternion.LookRotation(_aimDirection, Vector3.up));
         
         if (projectileInstance.TryGetComponent(out ProjectileDamageOnContact projectileDamage))
         {
@@ -87,7 +96,7 @@ public class PistolWeapon : BaseWeapons
     {
         muzzleFlash.SetActive(true);
         _muzzleFlashRoutine ??= StartCoroutine(MuzzleFlashRoutine());
-        ObjectPoolManager.SpawnObject(weaponData.projectileData.clientProjectilePrefab, firePoint.position, firePoint.rotation);
+        ObjectPoolManager.SpawnObject(weaponData.projectileData.clientProjectilePrefab, firePoint.position, Quaternion.LookRotation(_aimDirection, Vector3.up));
     }
 
     private IEnumerator MuzzleFlashRoutine()
@@ -102,6 +111,7 @@ public class PistolWeapon : BaseWeapons
         if (!IsOwner) return;
         
         inputReader.OnShootEvent -= InputReader_OnShootEvent;
+        PlayerAimCamera.OnWorldAimOriginChanged -= PlayerAimCamera_OnWorldAimOriginChanged;
 
         if (_shootRoutine == null) return;
         
