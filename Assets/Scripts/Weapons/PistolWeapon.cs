@@ -22,7 +22,7 @@ public class PistolWeapon : BaseWeapons
     
     private void InputReader_OnShootEvent(bool isShooting)
     {
-        RequestShootToServerRpc(isShooting);
+        RequestShootToServerRpc(isShooting, _aimDirection);
     }
 
     public override void Initialize()
@@ -47,9 +47,11 @@ public class PistolWeapon : BaseWeapons
     }
 
     [Rpc(SendTo.Server, RequireOwnership = false)]
-    private void RequestShootToServerRpc(bool isShooting)
+    private void RequestShootToServerRpc(bool isShooting, Vector3 aimDirection)
     {
         _serverIsShooting = isShooting;
+        _aimDirection = aimDirection;
+
         
         if(isShooting && _shootRoutine == null && _currentBullets > 0)
         {
@@ -74,7 +76,7 @@ public class PistolWeapon : BaseWeapons
 
     public override void Shoot()
     {
-        SpawnDummyProjectileClientRpc();
+        SpawnDummyProjectileClientRpc(_aimDirection);
         
         GameObject projectileInstance = ObjectPoolManager.SpawnObject(weaponData.projectileData.serverProjectilePrefab, firePoint.position, Quaternion.LookRotation(_aimDirection, Vector3.up));
         
@@ -87,8 +89,9 @@ public class PistolWeapon : BaseWeapons
     }
 
     [Rpc(SendTo.ClientsAndHost)]
-    private void SpawnDummyProjectileClientRpc()
+    private void SpawnDummyProjectileClientRpc(Vector3 aimDirection)
     {
+        _aimDirection = aimDirection;
         SpawnDummyProjectile();
     }
     
