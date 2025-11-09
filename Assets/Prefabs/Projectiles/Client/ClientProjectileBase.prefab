@@ -5092,7 +5092,8 @@ PrefabInstance:
       propertyPath: sendTriggerWithClosestPosition
       value: 1
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 1319183745029518504, guid: 4b9ab1d1ccdb9554e800013c6ff712da, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 3461325620288065715, guid: 4b9ab1d1ccdb9554e800013c6ff712da, type: 3}
