@@ -57,34 +57,5 @@ public class PlayerInventory : NetworkBehaviour
         currentWeapon.SetActive(true);
         
     }
-
-    
-    // [Rpc(SendTo.Server)]
-    // public void RequestRemoveWeaponServerRpc()
-    // {
-    //     _currentWeapon.SetActive(false);
-    //     _currentWeapon = null;
-    //     
-    //     RemoveWeaponClientRpc();
-    //     
-    // }
-    //
-    // [Rpc(SendTo.ClientsAndHost)]
-    // private void RemoveWeaponClientRpc()
-    // {
-    //     RemoveWeapon();
-    //     
-    // }
-    //
-    // private void RemoveWeapon()
-    // {
-    //     if (_currentWeapon.TryGetComponent(out BaseWeapons baseWeapons))
-    //     {
-    //         baseWeapons.Uninitialize();
-    //     }
-    //     _currentWeapon.SetActive(false);
-    //     _currentWeapon = null;
-    //     
-    // }
     
 }
