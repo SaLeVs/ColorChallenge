@@ -13,6 +13,7 @@ public class Health : NetworkBehaviour, IDamageable
     public NetworkVariable<float> currentHealth = new NetworkVariable<float>();
     private bool _isDead;
     
+    
     public override void OnNetworkSpawn()
     {
         if (!IsServer) return;
@@ -23,7 +24,6 @@ public class Health : NetworkBehaviour, IDamageable
     public void TakeDamage(float damage)
     {
         ModifyHealth(-damage);
-        Debug.Log("Take damage");
     }
 
     public void RestoreHealth(float heal)
@@ -40,10 +40,9 @@ public class Health : NetworkBehaviour, IDamageable
         
         if (currentHealth.Value == 0)
         {
-            Debug.Log("Die");
+            
             OnDie?.Invoke(this);
             _isDead = true; 
         }
     }
-    
 }
