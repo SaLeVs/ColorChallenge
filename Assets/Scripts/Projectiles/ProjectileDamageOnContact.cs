@@ -22,7 +22,8 @@ public class ProjectileDamageOnContact : MonoBehaviour
     
     private void BaseCollisionController_OnCollisionEvent(Collision colliderObject)
     {
-        if (!colliderObject.attachedRigidbody) return;
+        if (!colliderObject.rigidbody) return;
+
 
         if (colliderObject.transform.root.TryGetComponent(out NetworkObject networkObject))
         {

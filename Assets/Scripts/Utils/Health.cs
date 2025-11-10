@@ -40,6 +40,7 @@ public class Health : NetworkBehaviour, IDamageable
         
         if (currentHealth.Value == 0)
         {
+            Debug.Log("Die");
             OnDie?.Invoke(this);
             _isDead = true; 
         }
