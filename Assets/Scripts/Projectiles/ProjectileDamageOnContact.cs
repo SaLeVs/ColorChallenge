@@ -12,7 +12,7 @@ public class ProjectileDamageOnContact : MonoBehaviour
     
     private void OnEnable()
     {
-        collisionController.OnTriggerEvent += BaseCollisionController_OnTriggerEvent;
+        collisionController.OnCollisionEvent += BaseCollisionController_OnCollisionEvent;
     }
 
     public void SetOwner(ulong ownerId)
@@ -20,7 +20,7 @@ public class ProjectileDamageOnContact : MonoBehaviour
         _ownerId = ownerId;
     }
     
-    private void BaseCollisionController_OnTriggerEvent(Collider colliderObject)
+    private void BaseCollisionController_OnCollisionEvent(Collision colliderObject)
     {
         if (!colliderObject.attachedRigidbody) return;
 
@@ -37,6 +37,6 @@ public class ProjectileDamageOnContact : MonoBehaviour
 
     private void OnDisable()
     {
-        collisionController.OnTriggerEvent -= BaseCollisionController_OnTriggerEvent;
+        collisionController.OnCollisionEvent -= BaseCollisionController_OnCollisionEvent;
     }
 }

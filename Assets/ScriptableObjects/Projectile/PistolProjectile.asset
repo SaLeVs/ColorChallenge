@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: PistolProjectile
   m_EditorClassIdentifier: 
   speed: 150
-  damage: 5
+  damage: 10
   knockback: 50
   hitEffectPrefab: {fileID: 2306045096093918643, guid: 89051346e2939d347b51af9df07b0886, type: 3}
   serverProjectilePrefab: {fileID: 3568795310273165169, guid: 8fa7b6e8d9e9f034e94a03299dc22fc1, type: 3}

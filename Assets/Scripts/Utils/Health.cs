@@ -23,6 +23,7 @@ public class Health : NetworkBehaviour, IDamageable
     public void TakeDamage(float damage)
     {
         ModifyHealth(-damage);
+        Debug.Log("Take damage");
     }
 
     public void RestoreHealth(float heal)
