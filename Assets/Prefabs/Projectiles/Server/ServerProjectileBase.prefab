@@ -62,7 +62,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3564217848725769584, guid: 4b9ab1d1ccdb9554e800013c6ff712da, type: 3}
       propertyPath: m_CollisionDetection
-      value: 1
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 4333111502602754190, guid: 4b9ab1d1ccdb9554e800013c6ff712da, type: 3}
       propertyPath: m_Name

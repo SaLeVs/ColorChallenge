@@ -5,6 +5,7 @@ public class SpawnHitEffect : MonoBehaviour
     [SerializeField] private BaseCollisionController collisionController;
     [SerializeField] private ProjectileDataSO projectileData;
     [SerializeField] private Transform hitEffectPoint;
+    [SerializeField] private GameObject debugCube;
 
     
     private void OnEnable()
@@ -15,8 +16,9 @@ public class SpawnHitEffect : MonoBehaviour
 
     private void BaseCollisionController_OnTriggerEvent(Collider other)
     {
-        ObjectPoolManager.SpawnObject(projectileData.hitEffectPrefab, hitEffectPoint.position, hitEffectPoint.rotation);
-        Debug.Log($"Spawned hit effect {hitEffectPoint.position}, {hitEffectPoint.rotation}");
+        ObjectPoolManager.SpawnObject(projectileData.hitEffectPrefab, transform.position, Quaternion.identity);
+        Instantiate(debugCube, transform.position, Quaternion.identity);
+        Debug.Log($"Spawned hit effect {transform.position}, {Quaternion.identity}");
     }
 
     private void OnDisable()
