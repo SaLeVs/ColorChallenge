@@ -24,13 +24,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1560760439239296565}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalRotation: {x: -0.7071068, y: 0, z: 0, w: 0.7071068}
+  m_LocalPosition: {x: 0, y: 0, z: 1.488}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 4946579576120089229}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: -90, y: 0, z: 0}
 --- !u!1 &4908607166319747907
 GameObject:
   m_ObjectHideFlags: 0
@@ -5154,7 +5154,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   collisionController: {fileID: 2019098569686180894}
   projectileData: {fileID: 11400000, guid: 67aae1a1f2495b1428afabe797ac6759, type: 2}
-  debugCube: {fileID: 257259102168094408, guid: acea8fc0d6ee29a44b132a05c165fe37, type: 3}
+  hitEffectSpawnPoint: {fileID: 1951386342166897052}
 --- !u!114 &951484380296579318
 MonoBehaviour:
   m_ObjectHideFlags: 0

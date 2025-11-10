@@ -11,7 +11,6 @@ public class DestroyProjectile : MonoBehaviour
     
     private void BaseCollisionController_DestroyOnContact(Collider other)
     {
-        Debug.Log($"Destroyed by collider {other.name}");
         ObjectPoolManager.ReturnObjectToPool(gameObject);
     }
     
