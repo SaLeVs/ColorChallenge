@@ -40,6 +40,19 @@ MonoBehaviour:
     - 46ad19227185c804f823c9ba0ca87026
     - 5e2450e1f720a7844a029a3553f6e0ab
     - d8fcebc0b448be446b8061f2558a1123
+    - dae095852503b9948a559258ed6f30b0
+    - ec49f1a0f4cffdf4b97b761edec8d9b5
+    - 2a937e3ac03f183448a46db4abf360d4
+    - 29b6dd29028393c458c796497f70ddeb
+    - 0525288396da5014a814a19f131f4721
+    - 0af5821d58737104da89df4f41ceb088
+    - 4392f381f6809d344946fc0e8b401348
+    - 7e7ba0f578b349f44b86ea4a07d12e90
+    - 3a656103cb120774984db73fcb6220b8
+    - b613bba2e0771c64a81939f0498ba6ee
+    - 63a36e11d2ab97c41b8183b3af9b8740
+    - 71c65d0b0d1e17e4a9d0cd91ec29a5b2
+    - 87738cfb808be9d4a9b10f3c41bf60c4
     values:
     - iconNameOrGuid: Settings Icon
       colorIndex: 1
@@ -145,5 +158,58 @@ MonoBehaviour:
       colorIndex: 4
       isIconRecursive: 0
       isColorRecursive: 0
+    - iconNameOrGuid: 
+      colorIndex: 10
+      isIconRecursive: 0
+      isColorRecursive: 0
+    - iconNameOrGuid: 
+      colorIndex: 3
+      isIconRecursive: 0
+      isColorRecursive: 0
+    - iconNameOrGuid: 
+      colorIndex: 1
+      isIconRecursive: 0
+      isColorRecursive: 0
+    - iconNameOrGuid: 
+      colorIndex: 6
+      isIconRecursive: 0
+      isColorRecursive: 0
+    - iconNameOrGuid: 
+      colorIndex: 6
+      isIconRecursive: 0
+      isColorRecursive: 0
+    - iconNameOrGuid: 
+      colorIndex: 9
+      isIconRecursive: 0
+      isColorRecursive: 0
+    - iconNameOrGuid: 
+      colorIndex: 8
+      isIconRecursive: 0
+      isColorRecursive: 0
+    - iconNameOrGuid: 
+      colorIndex: 3
+      isIconRecursive: 0
+      isColorRecursive: 0
+    - iconNameOrGuid: ScriptableObject Icon
+      colorIndex: 6
+      isIconRecursive: 0
+      isColorRecursive: 0
+    - iconNameOrGuid: 
+      colorIndex: 2
+      isIconRecursive: 0
+      isColorRecursive: 0
+    - iconNameOrGuid: 
+      colorIndex: 5
+      isIconRecursive: 0
+      isColorRecursive: 0
+    - iconNameOrGuid: 
+      colorIndex: 10
+      isIconRecursive: 0
+      isColorRecursive: 0
+    - iconNameOrGuid: 
+      colorIndex: 10
+      isIconRecursive: 0
+      isColorRecursive: 0
   bookmarks:
   - guid: 9c53962885c2c4f449125a979d6ad240
+  - guid: 9fee82f0cd9867446a9dd92acea54f1d

@@ -71,7 +71,10 @@ public class PlayerStateDriver : NetworkBehaviour
         inputReader.OnSprintEvent += PlayerControls_OnSprintEvent;
         inputReader.OnJumpEvent += PlayerControls_OnJumpEvent;
         inputReader.OnDashEvent += PlayerControls_OnDashEvent;
+        inputReader.OnAimEvent += PlayerControls_OnAimEvent;
     }
+
+    
 
     private void InitializePlayerStateMachine()
     {
@@ -98,6 +101,11 @@ public class PlayerStateDriver : NetworkBehaviour
     private void PlayerControls_OnJumpEvent(bool isJumping)
     {
         playerStateData.isJumping = isJumping;
+    }
+    
+    private void PlayerControls_OnAimEvent(bool isAiming)
+    {
+        playerStateData.isAiming = isAiming;
     }
     
     private void Update()
@@ -146,6 +154,7 @@ public class PlayerStateDriver : NetworkBehaviour
         inputReader.OnSprintEvent += PlayerControls_OnSprintEvent;
         inputReader.OnJumpEvent += PlayerControls_OnJumpEvent;
         inputReader.OnDashEvent += PlayerControls_OnDashEvent;
+        inputReader.OnAimEvent -= PlayerControls_OnAimEvent;
     }
 }
 
@@ -157,6 +166,7 @@ public class PlayerStateData
     public bool isDashing;
     public bool isJumping;
     public bool  isSprinting;
+    public bool isAiming;
     
     public PlayerMovement playerMovement;
     public PlayerJump playerJump;
