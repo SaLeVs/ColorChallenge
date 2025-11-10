@@ -9,18 +9,18 @@ public class SpawnHitEffect : MonoBehaviour
     
     private void OnEnable()
     {
-        collisionController.OnTriggerEvent += BaseCollisionController_OnTriggerEvent;
+        collisionController.OnCollisionEvent += BaseCollisionController_OnCollisionEvent;
         
     }
 
-    private void BaseCollisionController_OnTriggerEvent(Collider other)
+    private void BaseCollisionController_OnCollisionEvent(Collision other)
     {
         ObjectPoolManager.SpawnObject(projectileData.hitEffectPrefab, transform.position, hitEffectSpawnPoint.rotation);
     }
 
     private void OnDisable()
     {
-        collisionController.OnTriggerEvent -= BaseCollisionController_OnTriggerEvent;
+        collisionController.OnCollisionEvent -= BaseCollisionController_OnCollisionEvent;
         
     }
     

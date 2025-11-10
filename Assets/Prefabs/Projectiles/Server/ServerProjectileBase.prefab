@@ -18,7 +18,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 546536975397492845, guid: 4b9ab1d1ccdb9554e800013c6ff712da, type: 3}
       propertyPath: m_IsTrigger
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3461325620288065715, guid: 4b9ab1d1ccdb9554e800013c6ff712da, type: 3}
       propertyPath: m_LocalPosition.x
@@ -61,8 +61,12 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3564217848725769584, guid: 4b9ab1d1ccdb9554e800013c6ff712da, type: 3}
+      propertyPath: m_Mass
+      value: 0.01
+      objectReference: {fileID: 0}
+    - target: {fileID: 3564217848725769584, guid: 4b9ab1d1ccdb9554e800013c6ff712da, type: 3}
       propertyPath: m_CollisionDetection
-      value: 2
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4333111502602754190, guid: 4b9ab1d1ccdb9554e800013c6ff712da, type: 3}
       propertyPath: m_Name
@@ -102,6 +106,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   rb: {fileID: 4382566103894368911}
   projectileData: {fileID: 11400000, guid: 67aae1a1f2495b1428afabe797ac6759, type: 2}
+  debugCube: {fileID: 257259102168094408, guid: acea8fc0d6ee29a44b132a05c165fe37, type: 3}
 --- !u!114 &-8890876673727481431
 MonoBehaviour:
   m_ObjectHideFlags: 0

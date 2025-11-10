@@ -6,16 +6,16 @@ public class DestroyProjectile : MonoBehaviour
 
     private void OnEnable()
     {
-        collision.OnTriggerEvent += BaseCollisionController_DestroyOnContact;
+        collision.OnCollisionEvent += BaseCollisionController_DestroyOnContact;
     }
     
-    private void BaseCollisionController_DestroyOnContact(Collider other)
+    private void BaseCollisionController_DestroyOnContact(Collision other)
     {
         ObjectPoolManager.ReturnObjectToPool(gameObject);
     }
     
     private void OnDisable()
     {
-        collision.OnTriggerEvent -= BaseCollisionController_DestroyOnContact;
+        collision.OnCollisionEvent -= BaseCollisionController_DestroyOnContact;
     }
 }
