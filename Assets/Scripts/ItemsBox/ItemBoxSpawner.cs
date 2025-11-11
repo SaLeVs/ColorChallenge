@@ -1,6 +1,7 @@
 using System.Collections;
 using Sortify;
 using Unity.Netcode;
+using Unity.Netcode.Components;
 using UnityEngine;
 
 public class ItemBoxSpawner : NetworkBehaviour
@@ -26,6 +27,26 @@ public class ItemBoxSpawner : NetworkBehaviour
         GameManager.OnGameStart += GameManager_OnGameStart;
     }
 
+    private void GameManager_OnGameStart()
+    {
+        if (!IsServer) return;
+        
+        if (isBoxesSpawneds) return;
+        
+        StartCoroutine(SpawnItemBoxCoroutine());
+        
+        isBoxesSpawneds = true;
+    }
+
+    private IEnumerator SpawnItemBoxCoroutine()
+    {
+        foreach (Transform spawnPoint in spawnItemHolder)
+        {
+            SpawnItemBox(spawnPoint);
+            yield return null; 
+        }
+    }
+    
     private void SpawnItemBox(Transform spawnPoint)
     {
         GameObject itemBoxInstance = ObjectPoolManager.SpawnObject(itemBoxPrefab, spawnPoint.position, spawnPoint.rotation);
@@ -43,7 +64,6 @@ public class ItemBoxSpawner : NetworkBehaviour
             itemBox.ResetBox();
             itemBox.gameObject.SetActive(true);
         }
-        
     }
 
     private void ItemBox_OnBoxCollected(ItemBox itemBox)
@@ -65,33 +85,33 @@ public class ItemBoxSpawner : NetworkBehaviour
         if (!itemBoxRef.TryGet(out NetworkObject netObj)) return;
         if (!netObj.TryGetComponent(out ItemBox itemBox)) return;
         
+            
         StartCoroutine(ResetItemBoxCoroutine(itemBox));
     }
     
     
     private IEnumerator ResetItemBoxCoroutine(ItemBox itemBox)
     {
+        bool isHost = NetworkManager.Singleton != null && NetworkManager.Singleton.IsHost;
+
+        if (itemBox.TryGetComponent<NetworkTransform>(out var networkTransform) && !isHost)
+        {
+            networkTransform.enabled = false;
+        }
+
         itemBox.gameObject.SetActive(false);
-        yield return itemBoxResetWaitForSeconds;
         
+        yield return itemBoxResetWaitForSeconds;
+
+        itemBox.OnBoxCollected -= ItemBox_OnBoxCollected;
         itemBox.OnBoxCollected += ItemBox_OnBoxCollected;
 
         itemBox.gameObject.SetActive(true);
-    }
-    
-    
-    private void GameManager_OnGameStart()
-    {
-        if (!IsServer) return;
-        
-        if (isBoxesSpawneds) return;
-        
-        foreach (Transform spawnPoint in spawnItemHolder)
+
+        if (itemBox.TryGetComponent<NetworkTransform>(out networkTransform) && !isHost)
         {
-            SpawnItemBox(spawnPoint);
+            networkTransform.enabled = true;
         }
-        
-        isBoxesSpawneds = true;
     }
     
 
