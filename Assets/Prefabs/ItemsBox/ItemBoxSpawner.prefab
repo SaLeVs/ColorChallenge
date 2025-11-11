@@ -45,8 +45,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 3192700034
-  InScenePlacedSourceGlobalObjectIdHash: 0
+  GlobalObjectIdHash: 122214610
+  InScenePlacedSourceGlobalObjectIdHash: 3866466671
   DeferredDespawnTick: 0
   Ownership: 1
   AlwaysReplicateAsRoot: 0
@@ -72,15 +72,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemBoxSpawner
   ShowTopMostFoldoutHeaderGroup: 1
   itemBoxPrefab: {fileID: 5700681089549201702, guid: c70d01d6f6e183b4f99d663b71e61b80, type: 3}
-  maxBox: 100
-  layerMask:
-    serializedVersion: 2
-    m_Bits: 896
-  groundMask:
-    serializedVersion: 2
-    m_Bits: 64
-  xSpawnRange: {x: -120, y: 120}
-  ySpawnRange: {x: 0, y: 6}
-  zSpawnRange: {x: -120, y: 120}
-  raycastStartHeight: 0
-  raycastMaxDistance: 50
+  spawnItemHolder: {fileID: 0}
+  itemBoxResetTime: 3

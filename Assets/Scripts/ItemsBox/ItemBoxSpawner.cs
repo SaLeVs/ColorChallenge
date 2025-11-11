@@ -54,8 +54,6 @@ public class ItemBoxSpawner : NetworkBehaviour
         if (itemBox.TryGetComponent(out NetworkObject netObj) && netObj.IsSpawned)
         {
             itemBox.ResetBox();
-
-            // Cria referência de rede (serializável)
             NetworkObjectReference itemBoxRef = netObj;
             ResetItemBoxClientRpc(itemBoxRef);
         }
@@ -65,19 +63,15 @@ public class ItemBoxSpawner : NetworkBehaviour
     [Rpc(SendTo.ClientsAndHost)]
     private void ResetItemBoxClientRpc(NetworkObjectReference itemBoxRef)
     {
-        Debug.Log("Trying to reset item box on client...");
         if (!itemBoxRef.TryGet(out NetworkObject netObj)) return;
-        Debug.Log("Get network object reference on client...");
         if (!netObj.TryGetComponent(out ItemBox itemBox)) return;
-        Debug.Log("Get ItemBox component on client...");
-
+        
         StartCoroutine(ResetItemBoxCoroutine(itemBox));
     }
     
     
     private IEnumerator ResetItemBoxCoroutine(ItemBox itemBox)
     {
-        Debug.Log("Starting item box reset coroutine...");
         itemBox.gameObject.SetActive(false);
         yield return itemBoxResetWaitForSeconds;
         
@@ -85,7 +79,6 @@ public class ItemBoxSpawner : NetworkBehaviour
         itemBox.OnBoxCollected += ItemBox_OnBoxCollected;
 
         itemBox.gameObject.SetActive(true);
-        Debug.Log("Item box reset completed.");
     }
     
     
