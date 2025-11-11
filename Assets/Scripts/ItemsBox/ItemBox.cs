@@ -42,6 +42,7 @@ public class ItemBox : NetworkBehaviour
 
         if (colliderObject.transform.root.TryGetComponent(out PlayerInventory playerInventory))
         {
+            playerInventory.RequestRemoveWeaponServerRpc();
             playerInventory.RequestAddWeaponServerRpc(_selectedItemId.Value);
         }
         

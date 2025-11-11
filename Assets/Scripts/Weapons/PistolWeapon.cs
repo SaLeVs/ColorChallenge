@@ -19,6 +19,11 @@ public class PistolWeapon : BaseWeapons
     private bool _serverIsShooting;
     private Vector3 _aimDirection;
 
+
+    private void OnEnable()
+    {
+        PlayerAimCamera.OnWorldAimOriginChanged += PlayerAimCamera_OnWorldAimOriginChanged;
+    }
     
     private void InputReader_OnShootEvent(bool isShooting)
     {
@@ -41,6 +46,9 @@ public class PistolWeapon : BaseWeapons
     
     private void PlayerAimCamera_OnWorldAimOriginChanged(ulong clientId, Vector3 worldOrigin)
     {
+        if (this == null) return;
+        if (!isActiveAndEnabled) return;
+        
         if (clientId != OwnerClientId) return;
         
         _aimDirection = (worldOrigin - firePoint.position).normalized;
@@ -109,6 +117,12 @@ public class PistolWeapon : BaseWeapons
         _muzzleFlashRoutine = null;
     }
 
+    
+    private void OnDisable()
+    {
+        PlayerAimCamera.OnWorldAimOriginChanged -= PlayerAimCamera_OnWorldAimOriginChanged;
+    }
+    
     public override void Uninitialize()
     {
         if (!IsOwner) return;
