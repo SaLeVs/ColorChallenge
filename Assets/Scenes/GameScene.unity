@@ -1807,10 +1807,6 @@ PrefabInstance:
       propertyPath: GlobalObjectIdHash
       value: 122214610
       objectReference: {fileID: 0}
-    - target: {fileID: 4802923136862237085, guid: 1c54eeba01389de4c84de83938d344c4, type: 3}
-      propertyPath: InScenePlacedSourceGlobalObjectIdHash
-      value: 3866466671
-      objectReference: {fileID: 0}
     - target: {fileID: 8664030562901661653, guid: 1c54eeba01389de4c84de83938d344c4, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -1821,7 +1817,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8664030562901661653, guid: 1c54eeba01389de4c84de83938d344c4, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -104.7
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8664030562901661653, guid: 1c54eeba01389de4c84de83938d344c4, type: 3}
       propertyPath: m_LocalRotation.w
@@ -1859,46 +1855,6 @@ PrefabInstance:
       propertyPath: spawnItemHolder
       value: 
       objectReference: {fileID: 1935457883}
-    - target: {fileID: 9115566630784176311, guid: 1c54eeba01389de4c84de83938d344c4, type: 3}
-      propertyPath: itemBoxResetTime
-      value: 3
-      objectReference: {fileID: 0}
-    - target: {fileID: 9115566630784176311, guid: 1c54eeba01389de4c84de83938d344c4, type: 3}
-      propertyPath: spawnList.Array.size
-      value: 8
-      objectReference: {fileID: 0}
-    - target: {fileID: 9115566630784176311, guid: 1c54eeba01389de4c84de83938d344c4, type: 3}
-      propertyPath: 'spawnList.Array.data[0]'
-      value: 
-      objectReference: {fileID: 935866462}
-    - target: {fileID: 9115566630784176311, guid: 1c54eeba01389de4c84de83938d344c4, type: 3}
-      propertyPath: 'spawnList.Array.data[1]'
-      value: 
-      objectReference: {fileID: 353423658}
-    - target: {fileID: 9115566630784176311, guid: 1c54eeba01389de4c84de83938d344c4, type: 3}
-      propertyPath: 'spawnList.Array.data[2]'
-      value: 
-      objectReference: {fileID: 1535601411}
-    - target: {fileID: 9115566630784176311, guid: 1c54eeba01389de4c84de83938d344c4, type: 3}
-      propertyPath: 'spawnList.Array.data[3]'
-      value: 
-      objectReference: {fileID: 1464946237}
-    - target: {fileID: 9115566630784176311, guid: 1c54eeba01389de4c84de83938d344c4, type: 3}
-      propertyPath: 'spawnList.Array.data[4]'
-      value: 
-      objectReference: {fileID: 32793040}
-    - target: {fileID: 9115566630784176311, guid: 1c54eeba01389de4c84de83938d344c4, type: 3}
-      propertyPath: 'spawnList.Array.data[5]'
-      value: 
-      objectReference: {fileID: 693952676}
-    - target: {fileID: 9115566630784176311, guid: 1c54eeba01389de4c84de83938d344c4, type: 3}
-      propertyPath: 'spawnList.Array.data[6]'
-      value: 
-      objectReference: {fileID: 934772130}
-    - target: {fileID: 9115566630784176311, guid: 1c54eeba01389de4c84de83938d344c4, type: 3}
-      propertyPath: 'spawnList.Array.data[7]'
-      value: 
-      objectReference: {fileID: 1817658498}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

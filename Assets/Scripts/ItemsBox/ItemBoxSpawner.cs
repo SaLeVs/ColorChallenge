@@ -38,7 +38,6 @@ public class ItemBoxSpawner : NetworkBehaviour
         
         if (itemBoxInstance.TryGetComponent(out ItemBox itemBox))
         {
-            itemBox.OnBoxCollected -= ItemBox_OnBoxCollected;
             itemBox.OnBoxCollected += ItemBox_OnBoxCollected;
             
             itemBox.ResetBox();
@@ -75,7 +74,6 @@ public class ItemBoxSpawner : NetworkBehaviour
         itemBox.gameObject.SetActive(false);
         yield return itemBoxResetWaitForSeconds;
         
-        itemBox.OnBoxCollected -= ItemBox_OnBoxCollected;
         itemBox.OnBoxCollected += ItemBox_OnBoxCollected;
 
         itemBox.gameObject.SetActive(true);
