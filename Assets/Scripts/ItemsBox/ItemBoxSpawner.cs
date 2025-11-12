@@ -13,14 +13,14 @@ public class ItemBoxSpawner : NetworkBehaviour
     [BetterHeader("Settings")] 
     [SerializeField] private float itemBoxResetTime;
         
-    private Coroutine itemBoxResetCoroutine;
-    private WaitForSeconds itemBoxResetWaitForSeconds;
-    private bool isBoxesSpawneds = false;
+    private Coroutine _itemBoxResetCoroutine;
+    private WaitForSeconds _itemBoxResetWaitForSeconds;
+    private bool _isBoxesSpawned;
     
     
     public override void OnNetworkSpawn()
     {
-        itemBoxResetWaitForSeconds = new WaitForSeconds(itemBoxResetTime);
+        _itemBoxResetWaitForSeconds = new WaitForSeconds(itemBoxResetTime);
         
         if (!IsServer) return;
         
@@ -30,12 +30,10 @@ public class ItemBoxSpawner : NetworkBehaviour
     private void GameManager_OnGameStart()
     {
         if (!IsServer) return;
-        
-        if (isBoxesSpawneds) return;
+        if (_isBoxesSpawned) return;
         
         StartCoroutine(SpawnItemBoxCoroutine());
-        
-        isBoxesSpawneds = true;
+        _isBoxesSpawned = true;
     }
 
     private IEnumerator SpawnItemBoxCoroutine()
@@ -99,16 +97,16 @@ public class ItemBoxSpawner : NetworkBehaviour
             networkTransform.enabled = false;
         }
 
-        itemBox.gameObject.SetActive(false);
+        itemBox.SetActive(false);
         
-        yield return itemBoxResetWaitForSeconds;
+        yield return _itemBoxResetWaitForSeconds;
 
         itemBox.OnBoxCollected -= ItemBox_OnBoxCollected;
         itemBox.OnBoxCollected += ItemBox_OnBoxCollected;
 
-        itemBox.gameObject.SetActive(true);
+        itemBox.SetActive(true);
 
-        if (itemBox.TryGetComponent<NetworkTransform>(out networkTransform) && !isHost)
+        if (itemBox.TryGetComponent(out networkTransform) && !isHost)
         {
             networkTransform.enabled = true;
         }
@@ -121,10 +119,10 @@ public class ItemBoxSpawner : NetworkBehaviour
         
         GameManager.OnGameStart -= GameManager_OnGameStart;
 
-        if (itemBoxResetCoroutine != null)
+        if (_itemBoxResetCoroutine != null)
         {
-            StopCoroutine(itemBoxResetCoroutine);
-            itemBoxResetCoroutine = null;
+            StopCoroutine(_itemBoxResetCoroutine);
+            _itemBoxResetCoroutine = null;
         }
         
     }

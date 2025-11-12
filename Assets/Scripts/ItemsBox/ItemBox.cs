@@ -13,13 +13,18 @@ public class ItemBox : NetworkBehaviour
     [SerializeField] private BaseCollisionController collisionController;
     [SerializeField] private List<WeaponDataSO> weaponsSelectedsForBox; 
     
+    private NetworkVariable<bool> _isActive = new NetworkVariable<bool>(true);
     private NetworkVariable<int> _selectedItemId = new NetworkVariable<int>(0);
+    
     private List<int> _itemIds = new List<int>();
     private bool _hasBoxCollected;
     
         
     public override void OnNetworkSpawn()
     {
+        _isActive.OnValueChanged += OnActiveStateChanged;
+        gameObject.SetActive(_isActive.Value);
+        
         if (!IsServer) return;
         
         _itemIds.Clear();
@@ -32,6 +37,19 @@ public class ItemBox : NetworkBehaviour
         collisionController.OnTriggerEvent += BaseCollisionController_OnTriggerEvent;
     }
 
+    private void OnActiveStateChanged(bool previousValue, bool newValue)
+    {
+        gameObject.SetActive(newValue);
+    }
+    
+    public void SetActive(bool state)
+    {
+        if (!IsServer) return;
+        _isActive.Value = state;
+    }
+
+
+    
     private void BaseCollisionController_OnTriggerEvent(Collider colliderObject)
     {
         if (_hasBoxCollected) return;
@@ -68,5 +86,6 @@ public class ItemBox : NetworkBehaviour
         if (!IsServer) return;
         
         collisionController.OnTriggerEvent -= BaseCollisionController_OnTriggerEvent;
+        _isActive.OnValueChanged -= OnActiveStateChanged;
     }
 }
