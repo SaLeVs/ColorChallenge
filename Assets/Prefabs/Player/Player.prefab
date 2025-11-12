@@ -372,7 +372,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 589395650
+  GlobalObjectIdHash: 99622378
   InScenePlacedSourceGlobalObjectIdHash: 589395650
   DeferredDespawnTick: 0
   Ownership: 1
@@ -488,6 +488,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerSpawn
   ShowTopMostFoldoutHeaderGroup: 1
+  networkTransform: {fileID: 2585707542145046389}
 --- !u!114 &2992573539656691911
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -512,6 +513,7 @@ MonoBehaviour:
     playerDash: {fileID: 0}
     groundCheck: {fileID: 0}
     velocityController: {fileID: 0}
+  <playerHealth>k__BackingField: {fileID: 1681147282631706703}
   orientation: {fileID: 6581002943434912402}
   rb: {fileID: 5000765923488125753}
   animator: {fileID: 6632841647919455764}

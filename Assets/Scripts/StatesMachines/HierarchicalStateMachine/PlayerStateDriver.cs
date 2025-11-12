@@ -8,11 +8,17 @@ public class PlayerStateDriver : NetworkBehaviour
     public PlayerStateData playerStateData = new PlayerStateData();
     private PlayerContext _playerContext = new PlayerContext();
     
+    public static event Action<PlayerStateDriver> OnPlayerSpawned;
+    public static event Action<PlayerStateDriver> OnPlayerDespawned;
+    
+    [field: SerializeField] public Health playerHealth { get; private set; }
+    
     [SerializeField] private Transform orientation;
     [SerializeField] private Rigidbody rb;
     [SerializeField] private Animator animator;
     [SerializeField] private InputReader inputReader;
     [SerializeField] private Transform gfx;
+    
     
     [SerializeField] private PlayerMovement playerMovement;
     [SerializeField] private PlayerDash playerDash;
@@ -31,6 +37,11 @@ public class PlayerStateDriver : NetworkBehaviour
     
     public override void OnNetworkSpawn()
     {
+        if (IsServer)
+        {
+            OnPlayerSpawned?.Invoke(this);
+        }
+        
         if (!IsSpawned) return;
 
         InitializePlayerContext();
@@ -148,6 +159,11 @@ public class PlayerStateDriver : NetworkBehaviour
 
     public override void OnNetworkDespawn()
     {
+        if (IsServer)
+        {
+            OnPlayerDespawned?.Invoke(this);
+        }
+        
         if (!IsOwner) return;
         
         inputReader.OnMoveEvent += PlayerControls_OnMoveEvent;

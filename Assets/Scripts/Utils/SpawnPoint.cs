@@ -15,6 +15,7 @@ public class SpawnPoint : MonoBehaviour
 
     public static Vector3 GetRandomSpawnPos()
     {
+        Debug.Log($"GetRandomSpawnPos: {spawnPoints.Count} ");
         return spawnPoints.Count == 0 ? Vector3.zero : spawnPoints[Random.Range(0, spawnPoints.Count)].transform.position;
     }
 
