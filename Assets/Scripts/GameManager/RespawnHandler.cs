@@ -44,7 +44,7 @@ public class RespawnHandler : NetworkBehaviour
     {
         yield return null;
         
-        NetworkObject playerInstance = Instantiate(playerPrefab, Vector3.zero, Quaternion.identity);
+        NetworkObject playerInstance = Instantiate(playerPrefab, SpawnPoint.GetRandomSpawnPos(), Quaternion.identity);
         playerInstance.SpawnAsPlayerObject(ownerClientId);
     }
     

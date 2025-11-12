@@ -1,16 +1,21 @@
 using Unity.Netcode;
 using UnityEngine;
 
-[DefaultExecutionOrder(0)]
+[DefaultExecutionOrder(100)]
 public class PlayerSpawn : NetworkBehaviour
 {
     public override void OnNetworkSpawn()
     {
-        if (!IsServer)
+        if (IsServer)
+        {
+            Vector3 spawnPoint = SpawnPoint.GetRandomSpawnPos();
+            transform.position = spawnPoint;
+        }
+        else
         {
             enabled = false;
-            return;
         }
+        
         
         SpawnPlayer();
         base.OnNetworkSpawn();
