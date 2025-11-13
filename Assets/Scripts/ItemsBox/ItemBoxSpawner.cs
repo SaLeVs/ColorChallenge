@@ -13,117 +13,108 @@ public class ItemBoxSpawner : NetworkBehaviour
     [BetterHeader("Settings")] 
     [SerializeField] private float itemBoxResetTime;
         
-    private Coroutine _itemBoxResetCoroutine;
-    private WaitForSeconds _itemBoxResetWaitForSeconds;
-    private bool _isBoxesSpawned;
-    
+     private WaitForSeconds _resetDelay;
+    private bool _boxesSpawned;
+
     
     public override void OnNetworkSpawn()
     {
-        _itemBoxResetWaitForSeconds = new WaitForSeconds(itemBoxResetTime);
-        
+        _resetDelay = new WaitForSeconds(itemBoxResetTime);
+
         if (!IsServer) return;
-        
-        GameManager.OnGameStart += GameManager_OnGameStart;
+
+        GameManager.OnGameStart += OnGameStart;
     }
 
-    private void GameManager_OnGameStart()
+    private void OnGameStart()
     {
         if (!IsServer) return;
-        if (_isBoxesSpawned) return;
-        
-        StartCoroutine(SpawnItemBoxCoroutine());
-        _isBoxesSpawned = true;
+        if (_boxesSpawned) return;
+
+        StartCoroutine(SpawnBoxes());
+        _boxesSpawned = true;
     }
 
-    private IEnumerator SpawnItemBoxCoroutine()
+    private IEnumerator SpawnBoxes()
     {
         foreach (Transform spawnPoint in spawnItemHolder)
         {
-            SpawnItemBox(spawnPoint);
-            yield return null; 
+            StartCoroutine(SpawnBox(spawnPoint));
+            yield return null;
         }
     }
-    
-    private void SpawnItemBox(Transform spawnPoint)
+
+    private IEnumerator SpawnBox(Transform spawnPoint)
     {
         GameObject itemBoxInstance = ObjectPoolManager.SpawnObject(itemBoxPrefab, spawnPoint.position, spawnPoint.rotation);
+        yield return null;
 
-        if (itemBoxInstance.TryGetComponent(out NetworkObject networkObject))
-        {
-            if (!networkObject.IsSpawned)
-                networkObject.Spawn();
-        }
-        
+        if (!itemBoxInstance.TryGetComponent(out NetworkObject netObj)) yield break;
+        if (!netObj.IsSpawned) netObj.Spawn();
+
+        yield return null;
+
         if (itemBoxInstance.TryGetComponent(out ItemBox itemBox))
         {
-            itemBox.OnBoxCollected += ItemBox_OnBoxCollected;
-            
             itemBox.ResetBox();
-            itemBox.gameObject.SetActive(true);
+            itemBox.SetActive(true);
+            itemBox.OnBoxCollected += OnBoxCollected;
         }
     }
 
-    private void ItemBox_OnBoxCollected(ItemBox itemBox)
+    private void OnBoxCollected(ItemBox itemBox)
     {
-        itemBox.OnBoxCollected -= ItemBox_OnBoxCollected;
-    
-        if (itemBox.TryGetComponent(out NetworkObject netObj) && netObj.IsSpawned)
+        if (!IsServer) return;
+
+        itemBox.OnBoxCollected -= OnBoxCollected;
+
+        if (itemBox.TryGetComponent(out NetworkObject boxNetworkObject) && boxNetworkObject.IsSpawned)
         {
             itemBox.ResetBox();
-            NetworkObjectReference itemBoxRef = netObj;
-            ResetItemBoxClientRpc(itemBoxRef);
+            ResetBoxClientRpc(boxNetworkObject);
         }
     }
-    
-    
+
     [Rpc(SendTo.ClientsAndHost)]
-    private void ResetItemBoxClientRpc(NetworkObjectReference itemBoxRef)
+    private void ResetBoxClientRpc(NetworkObjectReference boxNetworkObject)
     {
-        if (!itemBoxRef.TryGet(out NetworkObject netObj)) return;
-        if (!netObj.TryGetComponent(out ItemBox itemBox)) return;
-        
-            
-        StartCoroutine(ResetItemBoxCoroutine(itemBox));
-    }
-    
-    
-    private IEnumerator ResetItemBoxCoroutine(ItemBox itemBox)
-    {
-        bool isHost = NetworkManager.Singleton != null && NetworkManager.Singleton.IsHost;
+        if (!boxNetworkObject.TryGet(out NetworkObject networkObject)) return;
+        if (!networkObject.TryGetComponent(out ItemBox itemBox)) return;
 
-        if (itemBox.TryGetComponent<NetworkTransform>(out var networkTransform) && !isHost)
+        StartCoroutine(ResetBoxRoutine(itemBox));
+    }
+
+    private IEnumerator ResetBoxRoutine(ItemBox itemBox)
+    {
+        if (itemBox.TryGetComponent(out NetworkTransform networkTransform))
         {
-            networkTransform.enabled = false;
+            if (itemBox.TryGetComponent(out NetworkObject netObj) && netObj.IsSpawned)
+                networkTransform.enabled = false;
         }
 
         itemBox.SetActive(false);
-        
-        yield return _itemBoxResetWaitForSeconds;
 
-        itemBox.OnBoxCollected -= ItemBox_OnBoxCollected;
-        itemBox.OnBoxCollected += ItemBox_OnBoxCollected;
+        yield return _resetDelay;
 
+        itemBox.OnBoxCollected -= OnBoxCollected;
+        itemBox.OnBoxCollected += OnBoxCollected;
+
+        itemBox.ResetBox();
         itemBox.SetActive(true);
 
-        if (itemBox.TryGetComponent(out networkTransform) && !isHost)
+        if (itemBox.TryGetComponent(out NetworkTransform networkTransformReenable))
         {
-            networkTransform.enabled = true;
+            if (itemBox.TryGetComponent(out NetworkObject netObjReenable) && netObjReenable.IsSpawned)
+                networkTransformReenable.enabled = true;
         }
+        
+        
     }
-    
 
     public override void OnNetworkDespawn()
     {
         if (!IsServer) return;
-        
-        GameManager.OnGameStart -= GameManager_OnGameStart;
 
-        if (_itemBoxResetCoroutine != null)
-        {
-            StopCoroutine(_itemBoxResetCoroutine);
-            _itemBoxResetCoroutine = null;
-        }
-        
+        GameManager.OnGameStart -= OnGameStart;
     }
 }

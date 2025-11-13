@@ -30,25 +30,22 @@ public class ItemBox : NetworkBehaviour
         _itemIds.Clear();
         
         foreach (WeaponDataSO weapon in weaponsSelectedsForBox)
-        {
             _itemIds.Add(weapon.itemId);
-        }
         
         collisionController.OnTriggerEvent += BaseCollisionController_OnTriggerEvent;
     }
 
-    private void OnActiveStateChanged(bool previousValue, bool newValue)
+    
+    private void OnActiveStateChanged(bool _, bool newValue)
     {
         gameObject.SetActive(newValue);
     }
     
-    public void SetActive(bool state)
+    public void SetActive(bool boxState)
     {
         if (!IsServer) return;
-        _isActive.Value = state;
+        _isActive.Value = boxState;
     }
-
-
     
     private void BaseCollisionController_OnTriggerEvent(Collider colliderObject)
     {
