@@ -54,6 +54,10 @@ MonoBehaviour:
     - 71c65d0b0d1e17e4a9d0cd91ec29a5b2
     - 87738cfb808be9d4a9b10f3c41bf60c4
     - 969d31294a2785d46bfe16b7103f64a7
+    - 9462b91b304c28547bfb77d092647c47
+    - 634bbf5218c8efe4a8cb16dff185b41c
+    - 2db55f8432849b745baf580050dd8960
+    - fa081d4c5c0355f45b1547ddea6b8673
     values:
     - iconNameOrGuid: Settings Icon
       colorIndex: 1
@@ -215,6 +219,23 @@ MonoBehaviour:
       colorIndex: 4
       isIconRecursive: 0
       isColorRecursive: 0
+    - iconNameOrGuid: 
+      colorIndex: 3
+      isIconRecursive: 0
+      isColorRecursive: 0
+    - iconNameOrGuid: 
+      colorIndex: 8
+      isIconRecursive: 0
+      isColorRecursive: 0
+    - iconNameOrGuid: 
+      colorIndex: 2
+      isIconRecursive: 0
+      isColorRecursive: 0
+    - iconNameOrGuid: 
+      colorIndex: 10
+      isIconRecursive: 0
+      isColorRecursive: 0
   bookmarks:
+  - guid: dc28c96496dab994bbad32b0ec82f17c
   - guid: 9c53962885c2c4f449125a979d6ad240
   - guid: 9fee82f0cd9867446a9dd92acea54f1d
