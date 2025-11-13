@@ -8,13 +8,22 @@ public class SpawnPoint : MonoBehaviour
 {
     private static List<SpawnPoint> spawnPoints = new List<SpawnPoint>();
 
-    private void OnEnable()
+    private void Awake()
     {
         spawnPoints.Add(this);
     }
 
     public static Vector3 GetRandomSpawnPos()
     {
+        if (spawnPoints.Count == 0)
+        {
+            var spawnPointsFound = FindObjectsByType<SpawnPoint>(FindObjectsSortMode.None);
+            if (spawnPointsFound != null && spawnPointsFound.Length > 0)
+            {
+                spawnPoints = new List<SpawnPoint>(spawnPointsFound);
+            }
+        }
+        
         return spawnPoints.Count == 0 ? Vector3.zero : spawnPoints[Random.Range(0, spawnPoints.Count)].transform.position;
     }
     
@@ -27,7 +36,7 @@ public class SpawnPoint : MonoBehaviour
     #endif
     
 
-    private void OnDisable()
+    private void OnDestroy()
     {
         spawnPoints.Remove(this);
     }
