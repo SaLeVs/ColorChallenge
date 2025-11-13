@@ -6,24 +6,11 @@ public class PlayerSpawn : NetworkBehaviour
 {
     public override void OnNetworkSpawn()
     {
-        if (IsServer)
-        {
-            Vector3 spawnPoint = SpawnPoint.GetRandomSpawnPos();
-            transform.position = spawnPoint;
-        }
-        else
-        {
-            enabled = false;
-        }
-        
-        
-        SpawnPlayer();
-        base.OnNetworkSpawn();
-    }
+        if (!IsServer) return;
 
-    private void SpawnPlayer()
-    {
         Vector3 spawnPoint = SpawnPoint.GetRandomSpawnPos();
         transform.position = spawnPoint;
+
+        base.OnNetworkSpawn();
     }
 }
