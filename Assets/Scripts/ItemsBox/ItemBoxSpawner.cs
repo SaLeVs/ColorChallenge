@@ -70,6 +70,11 @@ public class ItemBoxSpawner : NetworkBehaviour
 
         if (itemBox.TryGetComponent(out NetworkObject boxNetworkObject) && boxNetworkObject.IsSpawned)
         {
+            if (boxNetworkObject.TryGetComponent(out NetworkTransform serverNetworkTransform))
+            {
+                serverNetworkTransform.enabled = false;
+            }
+            
             itemBox.ResetBox();
             ResetBoxClientRpc(boxNetworkObject);
         }
