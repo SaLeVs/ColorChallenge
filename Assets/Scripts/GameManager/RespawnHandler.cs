@@ -5,15 +5,14 @@ using UnityEngine;
 public class RespawnHandler : NetworkBehaviour
 {
     [SerializeField] private NetworkObject playerPrefab;
-
-
+    
     public override void OnNetworkSpawn()
     {
         if(!IsServer) return;
     
         PlayerStateDriver[] players = FindObjectsByType<PlayerStateDriver>(FindObjectsSortMode.None);
 
-        foreach (PlayerStateDriver playerStateDriver in players )
+        foreach (PlayerStateDriver playerStateDriver in players)
         {
             PlayerStateDriver_OnPlayerSpawned(playerStateDriver);
         }
