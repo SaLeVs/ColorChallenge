@@ -29,19 +29,27 @@ public class RespawnHandler : NetworkBehaviour
     
     private void PlayerStateDriver_OnPlayerDie(PlayerStateDriver player)
     {
+        if (player.TryGetComponent(out PlayerInventory inventory))
+        {
+            inventory.RequestRemoveWeaponServerRpc();
+            Debug.Log("Remove weapon server RPC");
+        }
+        
         StartCoroutine(KillPlayer(player));
         StartCoroutine(RespawnPlayer(player.OwnerClientId));
     }
 
     private IEnumerator KillPlayer(PlayerStateDriver player)
     {
-        yield return null;
+        yield return new WaitForSeconds(0.3f);
+
         Destroy(player.gameObject);
+        
     }
     
     private IEnumerator RespawnPlayer(ulong ownerClientId)
     {
-        yield return null;
+        yield return new WaitForSeconds(3f);
         
         NetworkObject playerInstance = Instantiate(playerPrefab, SpawnPoint.GetRandomSpawnPos(), Quaternion.identity);
         playerInstance.SpawnAsPlayerObject(ownerClientId);
