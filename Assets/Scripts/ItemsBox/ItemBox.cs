@@ -53,7 +53,7 @@ public class ItemBox : NetworkBehaviour
         
         _hasBoxCollected = true;
         
-        if (colliderObject.attachedRigidbody == null) return;
+        if (!colliderObject.attachedRigidbody) return;
 
         if (colliderObject.transform.root.TryGetComponent(out PlayerInventory playerInventory))
         {
@@ -61,6 +61,7 @@ public class ItemBox : NetworkBehaviour
             playerInventory.RequestAddWeaponServerRpc(_selectedItemId.Value);
         }
         
+        Debug.Log("Collected");
         OnBoxCollected?.Invoke(this);
     }
 
