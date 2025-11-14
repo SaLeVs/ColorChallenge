@@ -5,7 +5,7 @@ using UnityEngine;
 
 public class PlayerInventory : NetworkBehaviour
 {
-    public Action<BaseWeapons> OnWeaponChanged;
+    public event Action<BaseWeapons> OnWeaponChanged;
     
     [BetterHeader("References")]
     [SerializeField] private Transform weaponHolder;
@@ -80,6 +80,7 @@ public class PlayerInventory : NetworkBehaviour
         {
             RemoveWeaponClientRpc(networkObject);
             networkObject.Despawn();
+            
             _currentWeaponData = null;
         }
         
@@ -109,7 +110,7 @@ public class PlayerInventory : NetworkBehaviour
         
         currentWeapon.SetActive(false);
         _currentWeapon = null;
-        
+        OnWeaponChanged?.Invoke(null);
     }
     
 }
