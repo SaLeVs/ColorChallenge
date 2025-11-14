@@ -5,6 +5,8 @@ using UnityEngine;
 
 public class PlayerInventory : NetworkBehaviour
 {
+    public Action<BaseWeapons> OnWeaponChanged;
+    
     [BetterHeader("References")]
     [SerializeField] private Transform weaponHolder;
     [SerializeField] private WeaponListSO weaponListMaster;
@@ -38,6 +40,15 @@ public class PlayerInventory : NetworkBehaviour
         {
             _currentWeapon = networkObject.gameObject;
             SetupWeapon(_currentWeapon);
+            
+            if (_currentWeapon.TryGetComponent(out BaseWeapons baseWeapons))
+            {
+                OnWeaponChanged?.Invoke(baseWeapons);
+            }
+            else
+            {
+                OnWeaponChanged?.Invoke(null);
+            }
         }
 
     }

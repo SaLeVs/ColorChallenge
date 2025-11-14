@@ -94,6 +94,7 @@ public class PistolWeapon : BaseWeapons
         }
         
         _currentBullets--;
+        OnAmmoChanged?.Invoke(_currentBullets);
     }
 
     [Rpc(SendTo.ClientsAndHost)]
