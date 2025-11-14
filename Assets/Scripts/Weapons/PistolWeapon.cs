@@ -94,7 +94,7 @@ public class PistolWeapon : BaseWeapons
         }
         
         _currentBullets--;
-        OnAmmoChanged?.Invoke(_currentBullets);
+        
     }
 
     [Rpc(SendTo.ClientsAndHost)]
@@ -109,6 +109,7 @@ public class PistolWeapon : BaseWeapons
         muzzleFlash.SetActive(true);
         _muzzleFlashRoutine ??= StartCoroutine(MuzzleFlashRoutine());
         ObjectPoolManager.SpawnObject(weaponData.projectileData.clientProjectilePrefab, firePoint.position, Quaternion.LookRotation(_aimDirection, Vector3.up));
+        OnAmmoChanged?.Invoke(_currentBullets);
     }
 
     private IEnumerator MuzzleFlashRoutine()
