@@ -9,18 +9,41 @@ public class PlayerInventoryUI : NetworkBehaviour
     [SerializeField] private Image weaponImageUI;
     [SerializeField] private TextMeshProUGUI bulletsText;
     
+    private BaseWeapons _currentWeapon;
+    
     
     public override void OnNetworkSpawn()
     {
+        weaponImageUI.enabled = false;
+        bulletsText.enabled = false;
+        
         if (!IsOwner) return;
+        
+        weaponImageUI.enabled = true;
+        bulletsText.enabled = true;
         
         playerInventory.OnWeaponChanged += PlayerInventory_OnWeaponChanged;
     }
 
     private void PlayerInventory_OnWeaponChanged(BaseWeapons baseWeapon)
     {
-        baseWeapon.WeaponData.image = weaponImageUI.sprite;
-        baseWeapon.OnAmmoChanged += BaseWeapon_OnAmmoChanged;
+        if (_currentWeapon != null)
+        {
+            _currentWeapon.OnAmmoChanged -= BaseWeapon_OnAmmoChanged;
+        }
+
+        _currentWeapon = baseWeapon;
+
+        if (_currentWeapon == null)
+        {
+            weaponImageUI.sprite = null;
+            bulletsText.SetText(string.Empty);
+            return;
+        }
+        
+        weaponImageUI.sprite = _currentWeapon.WeaponData != null ? _currentWeapon.WeaponData.image : null;
+        _currentWeapon.OnAmmoChanged += BaseWeapon_OnAmmoChanged;
+        BaseWeapon_OnAmmoChanged(_currentWeapon.WeaponData.bullets);
     }
 
     private void BaseWeapon_OnAmmoChanged(float currentAmmo)
@@ -32,7 +55,13 @@ public class PlayerInventoryUI : NetworkBehaviour
     public override void OnNetworkDespawn()
     {
         if (!IsOwner) return;
-        
+
         playerInventory.OnWeaponChanged -= PlayerInventory_OnWeaponChanged;
+
+        if (_currentWeapon != null)
+        {
+            _currentWeapon.OnAmmoChanged -= BaseWeapon_OnAmmoChanged;
+            _currentWeapon = null;
+        }
     }
 }

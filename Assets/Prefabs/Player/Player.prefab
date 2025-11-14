@@ -373,7 +373,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 589395650
+  GlobalObjectIdHash: 99622378
   InScenePlacedSourceGlobalObjectIdHash: 589395650
   DeferredDespawnTick: 0
   Ownership: 1
@@ -1398,6 +1398,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4e8c0bad6d445c94bac09209acf11b9f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerInventoryUI
+  ShowTopMostFoldoutHeaderGroup: 1
+  playerInventory: {fileID: 3115555318820744098}
+  weaponImageUI: {fileID: 2630225001466506073}
+  bulletsText: {fileID: 7020740318616739921}
 --- !u!1 &4642953734832440423
 GameObject:
   m_ObjectHideFlags: 0
