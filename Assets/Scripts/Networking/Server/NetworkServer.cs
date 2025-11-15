@@ -70,25 +70,25 @@ public class NetworkServer : IDisposable
         }
     }
 
-    public UserData GetUserDataByClientId(ulong clientId)
-    {
-       if(clientIdToAuth.TryGetValue(clientId, out string authId))
-       {
-            if (authIdToUserData.TryGetValue(authId, out UserData userData))
-            {
-                return userData;
-            }
-            return null;
-       }
-       return null;
-    }
+    // public UserData GetUserDataByClientId(ulong clientId)
+    // {
+    //    if(clientIdToAuth.TryGetValue(clientId, out string authId))
+    //    {
+    //         if (authIdToUserData.TryGetValue(authId, out UserData userData))
+    //         {
+    //             return userData;
+    //         }
+    //         return null;
+    //    }
+    //    return null;
+    // }
 
     public void Dispose()
     {
         if(_networkManager != null) { return; }
 
         _networkManager.ConnectionApprovalCallback -= NetworkManager_ApprovalCheck;
-        _networkManager.OnClientConnectedCallback -= NetworkManager_OnClientDisconnectCallback;
+        _networkManager.OnClientDisconnectCallback -= NetworkManager_OnClientDisconnectCallback;
         _networkManager.OnServerStarted -= NetworkManager_OnServerStarted;
         
         if(_networkManager.IsListening)

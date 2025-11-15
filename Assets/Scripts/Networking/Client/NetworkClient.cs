@@ -41,5 +41,6 @@ public class NetworkClient : IDisposable
         {
             networkManager.OnClientDisconnectCallback -= NetworkManager_OnClientDisconnectCallback;
         }
+        
     }
 }

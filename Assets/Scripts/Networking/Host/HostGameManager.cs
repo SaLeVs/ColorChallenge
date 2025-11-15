@@ -1,3 +1,4 @@
+using System;
 using System.Text;
 using System.Threading.Tasks;
 using Unity.Netcode;
@@ -5,7 +6,7 @@ using Unity.Services.Authentication;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-public class HostGameManager
+public class HostGameManager : IDisposable
 {
     private const string GameSceneName = "Game";
     private NetworkServer _networkServer;
@@ -25,5 +26,10 @@ public class HostGameManager
         NetworkManager.Singleton.NetworkConfig.ConnectionData = payLoadBytes;
         
         SceneManager.LoadScene(GameSceneName, LoadSceneMode.Single);
+    }
+
+    public void Dispose()
+    {
+        _networkServer?.Dispose();
     }
 }
