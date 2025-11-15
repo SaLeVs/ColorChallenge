@@ -1,6 +1,7 @@
 using System.Text;
 using System.Threading.Tasks;
 using Unity.Netcode;
+using Unity.Services.Authentication;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -14,7 +15,8 @@ public class HostGameManager
         
         UserData userData = new UserData
         {
-            userName = PlayerPrefs.GetString(NameSelector.PlayerNameKey, "Missing name")
+            userName = PlayerPrefs.GetString(NameSelector.PlayerNameKey, "Missing name"),
+            userAuthId = AuthenticationService.Instance.PlayerId
         };
         
         string payLoad = JsonUtility.ToJson(userData);

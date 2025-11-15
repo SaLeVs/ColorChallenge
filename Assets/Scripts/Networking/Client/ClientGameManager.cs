@@ -1,17 +1,23 @@
 using System.Text;
 using System.Threading.Tasks;
 using Unity.Netcode;
+using Unity.Services.Authentication;
 using Unity.Services.Core;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
 public class ClientGameManager
 {
-    
+    private NetworkClient _networkClient;
     private const string MenuSceneName = "Menu";
+    
+    
     public async Task<bool> InitAsync()
     {
         await UnityServices.InitializeAsync();
+
+        _networkClient = new NetworkClient(NetworkManager.Singleton);
+        
         AuthState authState = await AuthenticationWrapper.DoAuth();
         
         if (authState == AuthState.Authenticated)
@@ -27,7 +33,8 @@ public class ClientGameManager
     {
         UserData userData = new UserData
         {
-            userName = PlayerPrefs.GetString(NameSelector.PlayerNameKey, "Missing name")
+            userName = PlayerPrefs.GetString(NameSelector.PlayerNameKey, "Missing name"),
+            userAuthId = AuthenticationService.Instance.PlayerId
         };
         
         string payLoad = JsonUtility.ToJson(userData);

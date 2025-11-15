@@ -8,7 +8,6 @@ using UnityEngine;
 public class NetworkServer : IDisposable
 {
     private NetworkManager _networkManager;
-    private NetworkObject _playerPrefab;
 
     public Action<UserData> OnUserJoined;
     public Action<UserData> OnUserLeft;
@@ -18,10 +17,9 @@ public class NetworkServer : IDisposable
     private Dictionary<ulong, string> clientIdToAuth = new Dictionary<ulong, string>();
     private Dictionary<string, UserData> authIdToUserData = new Dictionary<string, UserData>();
 
-    public NetworkServer(NetworkManager networkManager, NetworkObject playerPrefab)
+    public NetworkServer(NetworkManager networkManager)
     {
         _networkManager = networkManager;
-        _playerPrefab = playerPrefab;   
         networkManager.ConnectionApprovalCallback += NetworkManager_ApprovalCheck;
         networkManager.OnServerStarted += NetworkManager_OnServerStarted;
     }
@@ -38,24 +36,22 @@ public class NetworkServer : IDisposable
     {
         string payLoad = System.Text.Encoding.UTF8.GetString(request.Payload);
         UserData userData = JsonUtility.FromJson<UserData>(payLoad);
-    
-        Debug.Log(userData.userName);
-        //clientIdToAuth[request.ClientNetworkId] = userData.userAuthId;
-        //authIdToUserData[userData.userAuthId] = userData;
+        
+        clientIdToAuth[request.ClientNetworkId] = userData.userAuthId;
+        authIdToUserData[userData.userAuthId] = userData;
 
         OnUserJoined?.Invoke(userData);
-
-        _ = SpawnPlayerDelayed(request.ClientNetworkId);
+        
         response.Approved = true;
-        response.CreatePlayerObject = false;
+        response.CreatePlayerObject = true;
     }
 
-    private async Task SpawnPlayerDelayed(ulong clientId)
-    {
-        await Task.Delay(1000);
-        NetworkObject playerInstance = GameObject.Instantiate(_playerPrefab, SpawnPoint.GetRandomSpawnPos(), Quaternion.identity);
-        playerInstance.SpawnAsPlayerObject(clientId);
-    }
+    // private async Task SpawnPlayerDelayed(ulong clientId)
+    // {
+    //     await Task.Delay(1000);
+    //     NetworkObject playerInstance = GameObject.Instantiate(_playerPrefab, SpawnPoint.GetRandomSpawnPos(), Quaternion.identity);
+    //     playerInstance.SpawnAsPlayerObject(clientId);
+    // }
 
     private void NetworkManager_OnServerStarted()
     {
