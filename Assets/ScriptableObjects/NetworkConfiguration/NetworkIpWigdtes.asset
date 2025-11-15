@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f7384cfd033123e4d90124523af03b9c, type: 3}
+  m_Name: NetworkIpWigdtes
+  m_EditorClassIdentifier: Unity.Multiplayer.Widgets.Core::Unity.Multiplayer.Widgets.WidgetConfiguration
+  Name: PucSystem
+  ConnectionType: 1
+  ConnectionMode: 0
+  ListenIpAddress: 127.0.0.1
+  PublishIpAddress: 127.0.0.1
+  Port: 0
+  NetworkHandler: {fileID: 0}
+  MaxPlayers: 5
+  EnableVoiceChat: 0
