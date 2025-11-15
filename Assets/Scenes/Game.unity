@@ -1020,6 +1020,7 @@ GameObject:
   - component: {fileID: 906088188}
   - component: {fileID: 906088190}
   - component: {fileID: 906088189}
+  - component: {fileID: 906088191}
   m_Layer: 5
   m_Name: LeaderBoardBackground
   m_TagString: Untagged
@@ -1085,6 +1086,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 906088187}
   m_CullTransparentMesh: 1
+--- !u!114 &906088191
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 906088187}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 48154ff4478fdf8498710fedd259e43e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Leaderboard
 --- !u!1 &934772129
 GameObject:
   m_ObjectHideFlags: 0
