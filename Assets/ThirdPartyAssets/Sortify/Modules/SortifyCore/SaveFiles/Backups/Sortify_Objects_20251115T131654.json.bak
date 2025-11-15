@@ -194,6 +194,46 @@
         {
             "colors": [
                 {
+                    "objID": "NetBootstrap_CANVASES_4",
+                    "colorValue": "BFBF40FF"
+                },
+                {
+                    "objID": "NetBootstrap_SYSTEMS_0",
+                    "colorValue": "BF4040FF"
+                }
+            ],
+            "styles": [
+                {
+                    "objID": "NetBootstrap_CANVASES_4",
+                    "styleType": 1
+                },
+                {
+                    "objID": "NetBootstrap_SYSTEMS_0",
+                    "styleType": 1
+                }
+            ],
+            "showComponents": [],
+            "sceneName": "NetBootstrap"
+        },
+        {
+            "colors": [
+                {
+                    "objID": "Menu_CANVASES_2",
+                    "colorValue": "BFBF40FF"
+                }
+            ],
+            "styles": [
+                {
+                    "objID": "Menu_CANVASES_2",
+                    "styleType": 1
+                }
+            ],
+            "showComponents": [],
+            "sceneName": "Menu"
+        },
+        {
+            "colors": [
+                {
                     "objID": "Game_CANVASES_13",
                     "colorValue": "BFBF40FF"
                 },
@@ -222,46 +262,6 @@
             ],
             "showComponents": [],
             "sceneName": "Game"
-        },
-        {
-            "colors": [
-                {
-                    "objID": "Menu_CANVASES_2",
-                    "colorValue": "BFBF40FF"
-                }
-            ],
-            "styles": [
-                {
-                    "objID": "Menu_CANVASES_2",
-                    "styleType": 1
-                }
-            ],
-            "showComponents": [],
-            "sceneName": "Menu"
-        },
-        {
-            "colors": [
-                {
-                    "objID": "NetBootstrap_CANVASES_4",
-                    "colorValue": "BFBF40FF"
-                },
-                {
-                    "objID": "NetBootstrap_SYSTEMS_0",
-                    "colorValue": "BF4040FF"
-                }
-            ],
-            "styles": [
-                {
-                    "objID": "NetBootstrap_CANVASES_4",
-                    "styleType": 1
-                },
-                {
-                    "objID": "NetBootstrap_SYSTEMS_0",
-                    "styleType": 1
-                }
-            ],
-            "showComponents": [],
-            "sceneName": "NetBootstrap"
         }
     ]
 }
