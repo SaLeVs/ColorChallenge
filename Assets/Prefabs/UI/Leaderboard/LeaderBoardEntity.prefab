@@ -225,3 +225,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fde22fcc25bc313409e003b3ddc05088, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LeaderboardEntity
+  leaderBoardText: {fileID: 460339721588368940}

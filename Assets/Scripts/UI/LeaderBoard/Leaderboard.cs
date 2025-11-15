@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+using System.Linq;
 using Unity.Netcode;
 using UnityEngine;
 
@@ -8,10 +10,12 @@ public class Leaderboard : NetworkBehaviour
     [SerializeField] private LeaderboardEntity leaderboardEntity;
     
     private NetworkList<LeaderboardEntityState> _leaderboardEntities;
+    private List<LeaderboardEntity> _entityDisplays;
 
     private void Awake()
     {
         _leaderboardEntities = new NetworkList<LeaderboardEntityState>();
+        _entityDisplays = new List<LeaderboardEntity>();
     }
 
     public override void OnNetworkSpawn()
@@ -49,11 +53,30 @@ public class Leaderboard : NetworkBehaviour
         switch (changeEvent.Type)
         {
             case NetworkListEvent<LeaderboardEntityState>.EventType.Add:
-                LeaderboardEntity newEntity = Instantiate(leaderboardEntity, leaderboardEmptyHolder);
+                if (!_entityDisplays.Any(x => x.ClientId == changeEvent.Value.ClientId))
+                {
+                    LeaderboardEntity newEntity = Instantiate(leaderboardEntity, leaderboardEmptyHolder);
+                    newEntity.Initialize(changeEvent.Value.ClientId, changeEvent.Value.PlayerName, changeEvent.Value.Score);
+                    _entityDisplays.Add(newEntity);
+                }
                 break;
             case NetworkListEvent<LeaderboardEntityState>.EventType.Remove:
-                // Remove
+                LeaderboardEntity displayToRemove = _entityDisplays.FirstOrDefault(x => x.ClientId == changeEvent.Value.ClientId);
+                if (displayToRemove != null)
+                {
+                    displayToRemove.transform.SetParent(null);
+                    Destroy(displayToRemove.gameObject);
+                    _entityDisplays.Remove(displayToRemove);
+                }
                 break;
+            case NetworkListEvent<LeaderboardEntityState>.EventType.Value:
+                LeaderboardEntity displayToUpdate = _entityDisplays.FirstOrDefault(x => x.ClientId == changeEvent.Value.ClientId);
+                if (displayToUpdate != null)
+                {
+                    displayToUpdate.UpdateScore(changeEvent.Value.Score);
+                }
+                break;
+                
         }
     }
     
