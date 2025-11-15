@@ -1,5 +1,6 @@
 using System;using System.Text;
 using System.Threading.Tasks;
+using Unity.Multiplayer.Widgets;
 using Unity.Netcode;
 using Unity.Services.Authentication;
 using Unity.Services.Core;
@@ -22,6 +23,7 @@ public class ClientGameManager : IDisposable
         
         if (authState == AuthState.Authenticated)
         {
+            WidgetServiceInitialization.ServicesInitialized();
             Debug.Log("Player authenticated by AuthenticationWrapper.");
             return true;
         }

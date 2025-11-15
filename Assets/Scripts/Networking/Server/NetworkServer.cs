@@ -37,6 +37,7 @@ public class NetworkServer : IDisposable
         string payLoad = System.Text.Encoding.UTF8.GetString(request.Payload);
         UserData userData = JsonUtility.FromJson<UserData>(payLoad);
         
+        Debug.Log(userData.userName);
         clientIdToAuth[request.ClientNetworkId] = userData.userAuthId;
         authIdToUserData[userData.userAuthId] = userData;
 
