@@ -9,7 +9,6 @@ public class ApplicationController : MonoBehaviour
 
     [SerializeField] private ClientSingleton clientPrefab;
     [SerializeField] private HostSingleton hostPrefab;
-    [SerializeField] private NetworkObject playerPrefab; 
 
     private const string GameSceneName = "Game";
 
