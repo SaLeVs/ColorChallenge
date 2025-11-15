@@ -10,9 +10,9 @@ public class PlayerNameDisplay : NetworkBehaviour
     [SerializeField] private TMP_Text playerNameText;
     private void Start()
     {
-        // PlayerStateDriver_OnPlayerNameChanged(string.Empty, string.Empty);
-        //
-        // if (IsOwner) return;
+         PlayerStateDriver_OnPlayerNameChanged(string.Empty, string.Empty);
+        
+         if (IsOwner) return;
         
         PlayerStateDriver_OnPlayerNameChanged(string.Empty, player.playerName.Value);
         player.playerName.OnValueChanged += PlayerStateDriver_OnPlayerNameChanged;
