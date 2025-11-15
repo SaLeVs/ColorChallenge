@@ -13,4 +13,84 @@ public class Leaderboard : NetworkBehaviour
     {
         _leaderboardEntities = new NetworkList<LeaderboardEntityState>();
     }
+
+    public override void OnNetworkSpawn()
+    {
+        if (IsClient)
+        {
+            _leaderboardEntities.OnListChanged += LeaderBoard_OnLeaderboardEntitiesChanged;
+            
+            foreach (LeaderboardEntityState entity in _leaderboardEntities)
+            {
+                LeaderBoard_OnLeaderboardEntitiesChanged(new NetworkListEvent<LeaderboardEntityState>
+                {
+                    Type = NetworkListEvent<LeaderboardEntityState>.EventType.Add,
+                    Value = entity
+                });
+            }
+        }
+
+        if (!IsServer) return;
+        
+        PlayerStateDriver[] players = FindObjectsByType<PlayerStateDriver>(FindObjectsSortMode.None);
+            
+        foreach (PlayerStateDriver playerStateDriver in players)
+        {
+            PlayerStateDriver_OnPlayerSpawned(playerStateDriver);
+        }
+            
+        PlayerStateDriver.OnPlayerSpawned += PlayerStateDriver_OnPlayerSpawned; 
+        PlayerStateDriver.OnPlayerDespawned += PlayerStateDriver_OnPlayerDespawned;
+    }
+
+    
+    private void LeaderBoard_OnLeaderboardEntitiesChanged(NetworkListEvent<LeaderboardEntityState> changeEvent)
+    {
+        switch (changeEvent.Type)
+        {
+            case NetworkListEvent<LeaderboardEntityState>.EventType.Add:
+                LeaderboardEntity newEntity = Instantiate(leaderboardEntity, leaderboardEmptyHolder);
+                break;
+            case NetworkListEvent<LeaderboardEntityState>.EventType.Remove:
+                // Remove
+                break;
+        }
+    }
+    
+    private void PlayerStateDriver_OnPlayerSpawned(PlayerStateDriver player)
+    {
+        _leaderboardEntities.Add(new LeaderboardEntityState
+        {
+            ClientId = player.OwnerClientId,
+            PlayerName = player.playerName.Value,
+            Score = 0
+        });
+    }
+    
+    private void PlayerStateDriver_OnPlayerDespawned(PlayerStateDriver player)
+    {
+        if (_leaderboardEntities == null) return;
+        
+        foreach (LeaderboardEntityState entity in _leaderboardEntities)
+        {
+            if (entity.ClientId != player.OwnerClientId) continue;
+
+            _leaderboardEntities.Remove(entity);
+            break;    
+        }
+    }
+
+    public override void OnNetworkDespawn()
+    {
+        
+        if (IsClient)
+        {
+            _leaderboardEntities.OnListChanged -= LeaderBoard_OnLeaderboardEntitiesChanged;
+        }
+
+        if (!IsServer) return;
+        
+        PlayerStateDriver.OnPlayerSpawned -= PlayerStateDriver_OnPlayerSpawned; 
+        PlayerStateDriver.OnPlayerDespawned -= PlayerStateDriver_OnPlayerDespawned;
+    }
 }
