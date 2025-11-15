@@ -3,10 +3,8 @@ using UnityEngine.SceneManagement;
 
 public class MenuSessionController : MonoBehaviour
 {
-    private const string GameSceneName = "Game";
-    
-    public void OnSessionStart()
+    public async void OnSessionStart()
     {
-        SceneManager.LoadScene(GameSceneName);
+        await HostSingleton.Instance.GameManager.StartHostAsync();
     }
 }

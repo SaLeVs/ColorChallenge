@@ -274,7 +274,7 @@
         {
             "colors": [
                 {
-                    "objID": "Bootstrap_CANVASES_4",
+                    "objID": "Bootstrap_CANVASES_3",
                     "colorValue": "BFBF40FF"
                 },
                 {
@@ -284,7 +284,7 @@
             ],
             "styles": [
                 {
-                    "objID": "Bootstrap_CANVASES_4",
+                    "objID": "Bootstrap_CANVASES_3",
                     "styleType": 1
                 },
                 {
