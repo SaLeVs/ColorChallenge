@@ -194,22 +194,6 @@
         {
             "colors": [
                 {
-                    "objID": "Menu_CANVASES_2",
-                    "colorValue": "BFBF40FF"
-                }
-            ],
-            "styles": [
-                {
-                    "objID": "Menu_CANVASES_2",
-                    "styleType": 1
-                }
-            ],
-            "showComponents": [],
-            "sceneName": "Menu"
-        },
-        {
-            "colors": [
-                {
                     "objID": "Game_CANVASES_13",
                     "colorValue": "BFBF40FF"
                 },
@@ -238,6 +222,22 @@
             ],
             "showComponents": [],
             "sceneName": "Game"
+        },
+        {
+            "colors": [
+                {
+                    "objID": "Menu_CANVASES_2",
+                    "colorValue": "BFBF40FF"
+                }
+            ],
+            "styles": [
+                {
+                    "objID": "Menu_CANVASES_2",
+                    "styleType": 1
+                }
+            ],
+            "showComponents": [],
+            "sceneName": "Menu"
         },
         {
             "colors": [

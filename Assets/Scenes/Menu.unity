@@ -1263,9 +1263,6 @@ MonoBehaviour:
   WidgetConfiguration: {fileID: 11400000, guid: 9c5df1466dff4d146bd4d83f6cdf18c7, type: 2}
   JoiningSession:
     m_PersistentCalls:
-      m_Calls: []
-  JoinedSession:
-    m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 605033850}
         m_TargetAssemblyTypeName: MenuSessionController, Assembly-CSharp
@@ -1279,6 +1276,9 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  JoinedSession:
+    m_PersistentCalls:
+      m_Calls: []
   FailedToJoinSession:
     m_PersistentCalls:
       m_Calls: []
