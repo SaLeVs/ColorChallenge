@@ -190,6 +190,22 @@
             ],
             "showComponents": [],
             "sceneName": "GameScene"
+        },
+        {
+            "colors": [
+                {
+                    "objID": "Menu_CANVASES_2",
+                    "colorValue": "BFBF40FF"
+                }
+            ],
+            "styles": [
+                {
+                    "objID": "Menu_CANVASES_2",
+                    "styleType": 1
+                }
+            ],
+            "showComponents": [],
+            "sceneName": "Menu"
         }
     ]
 }
