@@ -194,22 +194,6 @@
         {
             "colors": [
                 {
-                    "objID": "Menu_CANVASES_2",
-                    "colorValue": "BFBF40FF"
-                }
-            ],
-            "styles": [
-                {
-                    "objID": "Menu_CANVASES_2",
-                    "styleType": 1
-                }
-            ],
-            "showComponents": [],
-            "sceneName": "Menu"
-        },
-        {
-            "colors": [
-                {
                     "objID": "NetBootstrap_CANVASES_4",
                     "colorValue": "BFBF40FF"
                 },
@@ -230,6 +214,22 @@
             ],
             "showComponents": [],
             "sceneName": "NetBootstrap"
+        },
+        {
+            "colors": [
+                {
+                    "objID": "Menu_CANVASES_2",
+                    "colorValue": "BFBF40FF"
+                }
+            ],
+            "styles": [
+                {
+                    "objID": "Menu_CANVASES_2",
+                    "styleType": 1
+                }
+            ],
+            "showComponents": [],
+            "sceneName": "Menu"
         }
     ]
 }

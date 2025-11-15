@@ -6,7 +6,7 @@ public class ClientSingleton : MonoBehaviour
 {
     private static ClientSingleton _instance;
     
-    private ClientGameManager _clientGameManager;
+    public ClientGameManager GameManager { get; private set; }
     
     public static ClientSingleton Instance
     {
@@ -30,9 +30,9 @@ public class ClientSingleton : MonoBehaviour
         DontDestroyOnLoad(gameObject);
     }
 
-    public async Task CreateClient()
+    public async Task<bool> CreateClient()
     {
-        _clientGameManager = new ClientGameManager();
-        await _clientGameManager.InitAsync();
+        GameManager = new ClientGameManager();
+        return await GameManager.InitAsync();
     }
 }

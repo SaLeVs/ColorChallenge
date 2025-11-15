@@ -31,8 +31,12 @@ public class ApplicationController : MonoBehaviour
             hostSingleton.CreateHost();
 
             ClientSingleton clientSingleton = Instantiate(clientPrefab);
-            await clientSingleton.CreateClient();
-            
+            bool authenticated = await clientSingleton.CreateClient();
+
+            if (authenticated)
+            {
+                ClientSingleton.Instance.GameManager.GoToMenu();
+            }
         }
     }
 }

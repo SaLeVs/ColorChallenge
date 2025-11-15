@@ -1,10 +1,28 @@
 using System.Threading.Tasks;
+using Unity.Services.Core;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class ClientGameManager
 {
-    public async Task InitAsync()
+    
+    private const string MenuSceneName = "Menu";
+    public async Task<bool> InitAsync()
     {
-        // Authenticate player
+        await UnityServices.InitializeAsync();
+        AuthState authState = await AuthenticationWrapper.DoAuth();
+        
+        if (authState == AuthState.Authenticated)
+        {
+            Debug.Log("Player authenticated by AuthenticationWrapper.");
+            return true;
+        }
+
+        return false;
+    }
+
+    public void GoToMenu()
+    {
+        SceneManager.LoadScene(MenuSceneName);
     }
 }
