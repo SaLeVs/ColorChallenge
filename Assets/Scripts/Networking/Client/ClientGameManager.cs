@@ -1,4 +1,6 @@
+using System.Text;
 using System.Threading.Tasks;
+using Unity.Netcode;
 using Unity.Services.Core;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -23,7 +25,15 @@ public class ClientGameManager
     
     public async Task StartClientAsync()
     {
-        Debug.Log("Starting Client...");
+        UserData userData = new UserData
+        {
+            userName = PlayerPrefs.GetString(NameSelector.PlayerNameKey, "Missing name")
+        };
+        
+        string payLoad = JsonUtility.ToJson(userData);
+        byte[] payLoadBytes = Encoding.UTF8.GetBytes(payLoad);
+        
+        NetworkManager.Singleton.NetworkConfig.ConnectionData = payLoadBytes;
     }
     
     public void GoToMenu()
