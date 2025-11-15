@@ -1,5 +1,6 @@
 using System;
 using System.Linq;
+using Unity.Collections;
 using Unity.Netcode;
 using UnityEngine;
 
@@ -12,6 +13,8 @@ public class PlayerStateDriver : NetworkBehaviour
     public static event Action<PlayerStateDriver> OnPlayerDespawned;
     
     [field: SerializeField] public Health playerHealth { get; private set; }
+    
+    public NetworkVariable<FixedString32Bytes> playerName = new NetworkVariable<FixedString32Bytes>();
     
     [SerializeField] private Transform orientation;
     [SerializeField] private Rigidbody rb;
@@ -39,7 +42,11 @@ public class PlayerStateDriver : NetworkBehaviour
     {
         if (IsServer)
         {
+            UserData userData = HostSingleton.Instance.GameManager.NetworkServer.GetUserDataByClientId(OwnerClientId);
+            playerName.Value = userData.userName;
+            
             OnPlayerSpawned?.Invoke(this);
+            
         }
         
         if (!IsSpawned) return;

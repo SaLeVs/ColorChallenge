@@ -9,10 +9,11 @@ using UnityEngine.SceneManagement;
 public class HostGameManager : IDisposable
 {
     private const string GameSceneName = "Game";
-    private NetworkServer _networkServer;
+    public NetworkServer NetworkServer { get; private set; }
+    
     public async Task StartHostAsync()
     {
-        _networkServer = new NetworkServer(NetworkManager.Singleton);
+        NetworkServer = new NetworkServer(NetworkManager.Singleton);
         
         UserData userData = new UserData
         {
@@ -30,6 +31,6 @@ public class HostGameManager : IDisposable
 
     public void Dispose()
     {
-        _networkServer?.Dispose();
+        NetworkServer?.Dispose();
     }
 }
