@@ -84,7 +84,9 @@ public class PistolWeapon : BaseWeapons
 
     public override void Shoot()
     {
-        SpawnDummyProjectileClientRpc(_aimDirection);
+        _currentBullets--;
+        
+        SpawnDummyProjectileClientRpc(_aimDirection, _currentBullets);
         
         GameObject projectileInstance = ObjectPoolManager.SpawnObject(weaponData.projectileData.serverProjectilePrefab, firePoint.position, Quaternion.LookRotation(_aimDirection, Vector3.up));
         
@@ -93,13 +95,15 @@ public class PistolWeapon : BaseWeapons
             projectileDamage.SetOwner(OwnerClientId); // maybe make an interface can be good here
         }
         
-        _currentBullets--;
+        
         
     }
 
     [Rpc(SendTo.ClientsAndHost)]
-    private void SpawnDummyProjectileClientRpc(Vector3 aimDirection)
+    private void SpawnDummyProjectileClientRpc(Vector3 aimDirection, int currentBullets)
     {
+        _currentBullets = currentBullets;
+        OnAmmoChanged?.Invoke(_currentBullets);
         _aimDirection = aimDirection;
         SpawnDummyProjectile();
     }
@@ -109,7 +113,6 @@ public class PistolWeapon : BaseWeapons
         muzzleFlash.SetActive(true);
         _muzzleFlashRoutine ??= StartCoroutine(MuzzleFlashRoutine());
         ObjectPoolManager.SpawnObject(weaponData.projectileData.clientProjectilePrefab, firePoint.position, Quaternion.LookRotation(_aimDirection, Vector3.up));
-        OnAmmoChanged?.Invoke(_currentBullets);
     }
 
     private IEnumerator MuzzleFlashRoutine()
