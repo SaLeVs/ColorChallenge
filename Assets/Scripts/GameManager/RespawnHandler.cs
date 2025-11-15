@@ -32,7 +32,6 @@ public class RespawnHandler : NetworkBehaviour
         if (player.TryGetComponent(out PlayerInventory inventory))
         {
             inventory.RequestRemoveWeaponServerRpc();
-            Debug.Log("Remove weapon server RPC");
         }
         
         StartCoroutine(KillPlayer(player));

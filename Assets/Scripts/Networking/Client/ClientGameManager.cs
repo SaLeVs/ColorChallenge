@@ -24,7 +24,6 @@ public class ClientGameManager : IDisposable
         if (authState == AuthState.Authenticated)
         {
             WidgetServiceInitialization.ServicesInitialized();
-            Debug.Log("Player authenticated by AuthenticationWrapper.");
             return true;
         }
 

@@ -41,7 +41,6 @@ public class Health : NetworkBehaviour, IDamageable
         
         if (currentHealth.Value == 0)
         {
-            
             OnDie?.Invoke(this);
             _isDead = true; 
         }

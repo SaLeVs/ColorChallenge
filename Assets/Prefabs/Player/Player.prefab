@@ -338,7 +338,6 @@ GameObject:
   - component: {fileID: 2585707542145046389}
   - component: {fileID: 896778772566904544}
   - component: {fileID: 5000765923488125753}
-  - component: {fileID: 8353631374386421982}
   - component: {fileID: 2992573539656691911}
   - component: {fileID: 4278380876193921051}
   - component: {fileID: 24899854424979943}
@@ -390,7 +389,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 99622378
+  GlobalObjectIdHash: 589395650
   InScenePlacedSourceGlobalObjectIdHash: 589395650
   DeferredDespawnTick: 0
   Ownership: 1
@@ -493,19 +492,6 @@ Rigidbody:
   m_Interpolate: 1
   m_Constraints: 112
   m_CollisionDetection: 2
---- !u!114 &8353631374386421982
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1544591811524114930}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 05c3cdb0898b3cd4ca4d5b8000ffcc08, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerSpawn
-  ShowTopMostFoldoutHeaderGroup: 1
 --- !u!114 &2992573539656691911
 MonoBehaviour:
   m_ObjectHideFlags: 0
