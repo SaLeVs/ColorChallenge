@@ -7,4 +7,9 @@ public class MenuSessionController : MonoBehaviour
     {
         await HostSingleton.Instance.GameManager.StartHostAsync();
     }
+
+    public async void OnSessionJoin()
+    {
+        await ClientSingleton.Instance.GameManager.StartClientAsync();
+    }
 }

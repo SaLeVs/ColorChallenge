@@ -20,9 +20,16 @@ public class ClientGameManager
 
         return false;
     }
-
+    
+    public async Task StartClientAsync()
+    {
+        Debug.Log("Starting Client...");
+    }
+    
     public void GoToMenu()
     {
-        SceneManager.LoadScene(MenuSceneName);
+        SceneManager.LoadScene(MenuSceneName, LoadSceneMode.Single);
     }
+    
+    
 }

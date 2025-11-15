@@ -8,6 +8,6 @@ public class HostGameManager
   
     public async Task StartHostAsync()
     {
-      SceneManager.LoadScene(GameSceneName, LoadSceneMode.Single);
+        SceneManager.LoadScene(GameSceneName, LoadSceneMode.Single);
     }
 }
