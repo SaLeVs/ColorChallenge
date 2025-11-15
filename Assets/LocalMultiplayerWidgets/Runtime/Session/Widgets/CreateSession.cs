@@ -19,6 +19,7 @@ namespace Unity.Multiplayer.Widgets
             {
                 if (Input.GetKeyDown(KeyCode.Return) && !string.IsNullOrEmpty(value))
                 {
+                  
                     EnterSession();
                 }
             });
