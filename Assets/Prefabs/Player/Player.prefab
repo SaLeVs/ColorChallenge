@@ -369,7 +369,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 40c63263384171d48ae9cdbe7a802ab6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LookAtCamera
-  mode: 0
+  mode: 1
   canvasTransform: {fileID: 806996153642496284}
 --- !u!1 &1544591811524114930
 GameObject:
