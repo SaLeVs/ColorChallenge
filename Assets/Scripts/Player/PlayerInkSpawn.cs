@@ -1,15 +1,16 @@
+using System;
 using Unity.Netcode;
 using UnityEngine;
 
 public class PlayerInkSpawn : NetworkBehaviour
 {
-    [SerializeField] private GameObject inkPrefab;
+    
     [SerializeField] private Transform inkSpawnPoint;
     [SerializeField] private float spawnThreshold = 2f;
+    [SerializeField] private InkColor inkColor;
     
     private Vector3 _lastSpawnPos;
     private float _distanceAccumulator = 0f;
-
     
     public override void OnNetworkSpawn()
     {
@@ -29,23 +30,17 @@ public class PlayerInkSpawn : NetworkBehaviour
         if (_distanceAccumulator >= spawnThreshold)
         {
             Vector3 spawnPos = inkSpawnPoint.position;
-            RequestSpawnInkServerRpc(spawnPos);
+            InkSpawnManager.Instance.RequestSpawnInkServerRpc(spawnPos, inkColor);
             _distanceAccumulator -= spawnThreshold;
         }
     }
-    
-    [Rpc(SendTo.Server)]
-    private void RequestSpawnInkServerRpc(Vector3 position)
-    {
-        GameObject spawned = ObjectPoolManager.SpawnObject(inkPrefab, position, Quaternion.identity, ObjectPoolManager.PoolType.GameObjects);
-        RequestSpawnInkClientRpc(position);
-    }
-    
-    [Rpc(SendTo.ClientsAndHost)]
-    private void RequestSpawnInkClientRpc(Vector3 position)
-    {
-        if (IsServer) return;
-        
-        GameObject spawned = ObjectPoolManager.SpawnObject(inkPrefab, position, Quaternion.identity, ObjectPoolManager.PoolType.GameObjects);
-    }
+}
+
+public enum InkColor
+{
+    Red,
+    Blue,
+    Green,
+    Yellow,
+    Purple
 }
