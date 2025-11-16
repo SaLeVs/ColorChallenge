@@ -75,6 +75,37 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!1 &411113118277406108
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5023825017493569065}
+  m_Layer: 7
+  m_Name: InkSpawnPosition
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5023825017493569065
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 411113118277406108}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8962117596692492650}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &415797281840474953
 GameObject:
   m_ObjectHideFlags: 0
@@ -344,6 +375,7 @@ GameObject:
   - component: {fileID: 8271954838195923065}
   - component: {fileID: 179112678543541392}
   - component: {fileID: 1905855126354342878}
+  - component: {fileID: 8233876328905038396}
   - component: {fileID: 3115555318820744098}
   - component: {fileID: 1681147282631706703}
   m_Layer: 7
@@ -370,6 +402,7 @@ Transform:
   - {fileID: 4902134635819068106}
   - {fileID: 6481873890671623662}
   - {fileID: 6581002943434912402}
+  - {fileID: 5023825017493569065}
   - {fileID: 8223099980335837073}
   - {fileID: 4028985870386993131}
   - {fileID: 806996153642496284}
@@ -647,6 +680,22 @@ MonoBehaviour:
   rb: {fileID: 5000765923488125753}
   groundCheck: {fileID: 4278380876193921051}
   jumpForce: 8
+--- !u!114 &8233876328905038396
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1544591811524114930}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b56adeb674c2f3341b38f4e874a28150, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerInkSpawn
+  ShowTopMostFoldoutHeaderGroup: 1
+  inkPrefab: {fileID: 257259102168094408, guid: acea8fc0d6ee29a44b132a05c165fe37, type: 3}
+  inkSpawnPoint: {fileID: 5023825017493569065}
+  spawnThreshold: 2
 --- !u!114 &3115555318820744098
 MonoBehaviour:
   m_ObjectHideFlags: 0
