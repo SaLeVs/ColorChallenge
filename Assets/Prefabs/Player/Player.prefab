@@ -274,6 +274,7 @@ GameObject:
   - component: {fileID: 1593798152341372487}
   - component: {fileID: 3543965123630470271}
   - component: {fileID: 5805223769247214406}
+  - component: {fileID: 2488500574045095327}
   m_Layer: 7
   m_Name: OverheadCanvas
   m_TagString: Untagged
@@ -356,6 +357,20 @@ MonoBehaviour:
   ShowTopMostFoldoutHeaderGroup: 1
   player: {fileID: 2992573539656691911}
   playerNameText: {fileID: 1282701222721315369}
+--- !u!114 &2488500574045095327
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 594409212249407573}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 40c63263384171d48ae9cdbe7a802ab6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LookAtCamera
+  mode: 0
+  canvasTransform: {fileID: 806996153642496284}
 --- !u!1 &1544591811524114930
 GameObject:
   m_ObjectHideFlags: 0
@@ -375,7 +390,6 @@ GameObject:
   - component: {fileID: 8271954838195923065}
   - component: {fileID: 179112678543541392}
   - component: {fileID: 1905855126354342878}
-  - component: {fileID: 8233876328905038396}
   - component: {fileID: 3115555318820744098}
   - component: {fileID: 1681147282631706703}
   m_Layer: 7
@@ -680,22 +694,6 @@ MonoBehaviour:
   rb: {fileID: 5000765923488125753}
   groundCheck: {fileID: 4278380876193921051}
   jumpForce: 8
---- !u!114 &8233876328905038396
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1544591811524114930}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b56adeb674c2f3341b38f4e874a28150, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerInkSpawn
-  ShowTopMostFoldoutHeaderGroup: 1
-  inkPrefab: {fileID: 257259102168094408, guid: acea8fc0d6ee29a44b132a05c165fe37, type: 3}
-  inkSpawnPoint: {fileID: 5023825017493569065}
-  spawnThreshold: 2
 --- !u!114 &3115555318820744098
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -931,7 +929,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2703355559469953539}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b080cd754cd7ae04e8cd006e8d7c2a00, type: 3}
   m_Name: 

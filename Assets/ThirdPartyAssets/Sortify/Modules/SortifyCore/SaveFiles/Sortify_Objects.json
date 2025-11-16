@@ -218,30 +218,6 @@
         {
             "colors": [
                 {
-                    "objID": "NetBootstrap_CANVASES_4",
-                    "colorValue": "BFBF40FF"
-                },
-                {
-                    "objID": "NetBootstrap_SYSTEMS_0",
-                    "colorValue": "BF4040FF"
-                }
-            ],
-            "styles": [
-                {
-                    "objID": "NetBootstrap_CANVASES_4",
-                    "styleType": 1
-                },
-                {
-                    "objID": "NetBootstrap_SYSTEMS_0",
-                    "styleType": 1
-                }
-            ],
-            "showComponents": [],
-            "sceneName": "NetBootstrap"
-        },
-        {
-            "colors": [
-                {
                     "objID": "Game_CANVASES_13",
                     "colorValue": "BFBF40FF"
                 },
@@ -294,6 +270,30 @@
             ],
             "showComponents": [],
             "sceneName": "Bootstrap"
+        },
+        {
+            "colors": [
+                {
+                    "objID": "NetBootstrap_CANVASES_4",
+                    "colorValue": "BFBF40FF"
+                },
+                {
+                    "objID": "NetBootstrap_SYSTEMS_0",
+                    "colorValue": "BF4040FF"
+                }
+            ],
+            "styles": [
+                {
+                    "objID": "NetBootstrap_CANVASES_4",
+                    "styleType": 1
+                },
+                {
+                    "objID": "NetBootstrap_SYSTEMS_0",
+                    "styleType": 1
+                }
+            ],
+            "showComponents": [],
+            "sceneName": "NetBootstrap"
         }
     ]
 }
