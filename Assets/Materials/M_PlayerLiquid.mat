@@ -77,6 +77,10 @@ Material:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
+    - _SampleTexture2D_6dbcdf7d52924378a6af25d3f93cf564_Texture_1_Texture2D:
+        m_Texture: {fileID: 2800000, guid: d06d496acb63e2840b5b684387336d34, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     - _SpecGlossMap:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
@@ -131,7 +135,9 @@ Material:
     - _WorkflowMode: 1
     - _XRMotionVectorsPass: 1
     - _ZWrite: 1
-    - _fillLiquid: 0.718
+    - _fillLiquid: 0.85
+    - _waveSize: 0
+    - _waveSpeed: 2
     m_Colors:
     - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
     - _Color: {r: 1, g: 1, b: 1, a: 1}
@@ -139,5 +145,7 @@ Material:
     - _SideColor: {r: 8, g: 0, b: 0, a: 1}
     - _SpecColor: {r: 0.19999996, g: 0.19999996, b: 0.19999996, a: 1}
     - _TopColor: {r: 1.6387162, g: 0.007729812, b: 0.007729812, a: 1}
+    - _waveDistortion: {r: 0.2, g: 0.2, b: 0, a: 0}
+    - _waveSize: {r: 5, g: 5, b: 0, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
