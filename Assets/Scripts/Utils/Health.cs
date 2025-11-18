@@ -8,7 +8,6 @@ public class Health : NetworkBehaviour, IDamageable
     public Action<Health> OnDie;
     
     [BetterHeader("Settings")] 
-    [SerializeField] private Material damageMaterial;
     [SerializeField] private string materialPropertyName = "_fillLiquid";
     [field: SerializeField] public float MaxHealth {get; private set;}
     
@@ -21,7 +20,6 @@ public class Health : NetworkBehaviour, IDamageable
         if (!IsServer) return;
         
         currentHealth.Value = MaxHealth;
-        damageMaterial.shader.FindPropertyIndex(materialPropertyName);
     }
 
     public void TakeDamage(float damage)
@@ -43,7 +41,6 @@ public class Health : NetworkBehaviour, IDamageable
         
         if (currentHealth.Value == 0)
         {
-            
             OnDie?.Invoke(this);
             _isDead = true; 
         }

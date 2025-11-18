@@ -61,7 +61,6 @@ public class ItemBox : NetworkBehaviour
             playerInventory.RequestAddWeaponServerRpc(_selectedItemId.Value);
         }
         
-        Debug.Log("Collected");
         OnBoxCollected?.Invoke(this);
     }
 

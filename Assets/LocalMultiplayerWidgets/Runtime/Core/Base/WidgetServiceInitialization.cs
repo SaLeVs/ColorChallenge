@@ -21,11 +21,11 @@ namespace Unity.Multiplayer.Widgets
 
             var widgetDependencies = WidgetDependencies.Instance;
             
-            if (UnityServices.State != ServicesInitializationState.Initialized)
-            {
-                await UnityServices.InitializeAsync();
-                Debug.Log("Initialized Unity Services");
-            }
+            // if (UnityServices.State != ServicesInitializationState.Initialized)
+            // {
+            //     await UnityServices.InitializeAsync();
+            //     Debug.Log("Initialized Unity Services");
+            // }
 
             if (!widgetDependencies.AuthenticationService.IsSignedIn)
             {
