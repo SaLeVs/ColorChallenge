@@ -266,11 +266,11 @@
         {
             "colors": [
                 {
-                    "objID": "Game_CANVASES_13",
+                    "objID": "Game_CANVASES_14",
                     "colorValue": "BFBF40FF"
                 },
                 {
-                    "objID": "Game_ENVORIMENT_7",
+                    "objID": "Game_ENVORIMENT_8",
                     "colorValue": "40BF40FF"
                 },
                 {
@@ -280,11 +280,11 @@
             ],
             "styles": [
                 {
-                    "objID": "Game_CANVASES_13",
+                    "objID": "Game_CANVASES_14",
                     "styleType": 1
                 },
                 {
-                    "objID": "Game_ENVORIMENT_7",
+                    "objID": "Game_ENVORIMENT_8",
                     "styleType": 1
                 },
                 {

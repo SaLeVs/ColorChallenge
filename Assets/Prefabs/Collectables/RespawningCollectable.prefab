@@ -12,9 +12,13 @@ PrefabInstance:
       propertyPath: m_Name
       value: RespawningCollectable
       objectReference: {fileID: 0}
+    - target: {fileID: 5475625144425611035, guid: a291e1c61ae229244a882d25e07d6ee5, type: 3}
+      propertyPath: m_Layer
+      value: 12
+      objectReference: {fileID: 0}
     - target: {fileID: 7406949052671729133, guid: a291e1c61ae229244a882d25e07d6ee5, type: 3}
       propertyPath: GlobalObjectIdHash
-      value: 311566550
+      value: 1948843212
       objectReference: {fileID: 0}
     - target: {fileID: 7406949052671729133, guid: a291e1c61ae229244a882d25e07d6ee5, type: 3}
       propertyPath: SceneMigrationSynchronization
@@ -63,6 +67,10 @@ PrefabInstance:
     - target: {fileID: 7639254222236774648, guid: a291e1c61ae229244a882d25e07d6ee5, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7697575973115151172, guid: a291e1c61ae229244a882d25e07d6ee5, type: 3}
+      propertyPath: m_Layer
+      value: 12
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
