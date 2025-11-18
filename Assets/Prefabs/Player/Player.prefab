@@ -929,7 +929,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2703355559469953539}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b080cd754cd7ae04e8cd006e8d7c2a00, type: 3}
   m_Name: 
@@ -937,7 +937,7 @@ MonoBehaviour:
   renderer: {fileID: 8386458785041318140}
   maxWobble: 0.005
   wobbleSpeed: 0.5
-  recovery: 1
+  recovery: 4
   updateInterval: 0.02
 --- !u!1 &2836634984724715626
 GameObject:
