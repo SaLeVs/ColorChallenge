@@ -37,7 +37,6 @@ public class GameManager : NetworkBehaviour
     {
         if (NetworkManager.Singleton != null)
             NetworkManager.Singleton.OnClientConnectedCallback -= OnClientConnected;
-        
     }
     
 }

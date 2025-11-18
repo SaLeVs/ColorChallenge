@@ -8,6 +8,7 @@ public class Leaderboard : NetworkBehaviour
 {
     [SerializeField] private Transform leaderboardEmptyHolder;
     [SerializeField] private LeaderboardEntity leaderboardEntity;
+    [SerializeField] private int entitiesToDisplay = 9;
     
     private NetworkList<LeaderboardEntityState> _leaderboardEntities;
     private List<LeaderboardEntity> _entityDisplays;
@@ -78,6 +79,28 @@ public class Leaderboard : NetworkBehaviour
                 break;
                 
         }
+        
+        _entityDisplays.Sort((x, y) => y.Score.CompareTo(x.Score));
+
+        for (int i = 0; i < _entityDisplays.Count; i++)
+        {
+            _entityDisplays[i].transform.SetSiblingIndex(i);
+            _entityDisplays[i].UpdateText();
+            _entityDisplays[i].gameObject.SetActive(i <= entitiesToDisplay - 1);
+        }
+        
+        LeaderboardEntity myDisplay = _entityDisplays.FirstOrDefault(x => x.ClientId == NetworkManager.Singleton.LocalClientId);
+        
+        if (myDisplay != null)
+        {
+            if (myDisplay.transform.GetSiblingIndex() >= entitiesToDisplay)
+            {
+                leaderboardEmptyHolder.GetChild(entitiesToDisplay -1).gameObject.SetActive(false);
+                myDisplay.gameObject.SetActive(true);
+            }
+            
+        }
+        
     }
     
     private void PlayerStateDriver_OnPlayerSpawned(PlayerStateDriver player)

@@ -1,5 +1,6 @@
 using TMPro;
 using Unity.Collections;
+using Unity.Netcode;
 using UnityEngine;
 
 public class LeaderboardEntity : MonoBehaviour
@@ -18,6 +19,11 @@ public class LeaderboardEntity : MonoBehaviour
         PlayerName = playerName;
         Score = score;
 
+       /*if (clientId == NetworkManager.Singleton.LocalClientId)
+        {
+            For Change the UI color for the local player
+        } */
+       
         UpdateScore(Score);
         
     }
@@ -29,8 +35,9 @@ public class LeaderboardEntity : MonoBehaviour
         UpdateText();
     }
     
-    private void UpdateText()
+    
+    public void UpdateText()
     {
-        leaderBoardText.SetText($"1. {PlayerName.ToString()} - {Score}");
+        leaderBoardText.SetText($"{transform.GetSiblingIndex() + 1}. {PlayerName.ToString()} - {Score}");
     }
 }
