@@ -18,7 +18,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7406949052671729133, guid: a291e1c61ae229244a882d25e07d6ee5, type: 3}
       propertyPath: GlobalObjectIdHash
-      value: 1948843212
+      value: 311566550
       objectReference: {fileID: 0}
     - target: {fileID: 7406949052671729133, guid: a291e1c61ae229244a882d25e07d6ee5, type: 3}
       propertyPath: SceneMigrationSynchronization

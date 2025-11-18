@@ -88,8 +88,28 @@ public class Leaderboard : NetworkBehaviour
             PlayerName = player.playerName.Value,
             Score = 0
         });
+        
+        player.collectableWallet.totalCollectables.OnValueChanged += (oldCoins, newCoins) => 
+            PlayerCollectableWallet_OnValueChanged(player.OwnerClientId, newCoins);
     }
-    
+
+    private void PlayerCollectableWallet_OnValueChanged(ulong clientId, int newValue)
+    {
+        for (int i = 0; i < _leaderboardEntities.Count; i++)
+        {
+            if (_leaderboardEntities[i].ClientId != clientId) continue;
+
+            _leaderboardEntities[i] = new LeaderboardEntityState()
+            {
+                ClientId = _leaderboardEntities[i].ClientId,
+                PlayerName = _leaderboardEntities[i].PlayerName,
+                Score = newValue
+            };
+            
+            return;
+        }
+    }
+
     private void PlayerStateDriver_OnPlayerDespawned(PlayerStateDriver player)
     {
         if (_leaderboardEntities == null) return;
@@ -101,6 +121,9 @@ public class Leaderboard : NetworkBehaviour
             _leaderboardEntities.Remove(entity);
             break;    
         }
+        
+        player.collectableWallet.totalCollectables.OnValueChanged -= (oldCoins, newCoins) => 
+            PlayerCollectableWallet_OnValueChanged(player.OwnerClientId, newCoins);
     }
 
     public override void OnNetworkDespawn()

@@ -13,6 +13,7 @@ public class PlayerStateDriver : NetworkBehaviour
     public static event Action<PlayerStateDriver> OnPlayerDespawned;
     
     [field: SerializeField] public Health playerHealth { get; private set; }
+    [field: SerializeField] public CollectableWallet collectableWallet { get; private set; }
     
     public NetworkVariable<FixedString32Bytes> playerName = new NetworkVariable<FixedString32Bytes>();
     
@@ -28,6 +29,7 @@ public class PlayerStateDriver : NetworkBehaviour
     [SerializeField] private PlayerJump playerJump;
     [SerializeField] private VelocityController playerVelocityController;
     [SerializeField] private GroundCheck groundCheck;
+    
     //[SerializeField] private ClientMovePrediction clientMovePrediction;
     
     private HierarchicalStateMachine _stateMachine;
