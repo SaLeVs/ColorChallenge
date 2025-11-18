@@ -392,6 +392,7 @@ GameObject:
   - component: {fileID: 1905855126354342878}
   - component: {fileID: 3115555318820744098}
   - component: {fileID: 1681147282631706703}
+  - component: {fileID: 4567209571644006824}
   m_Layer: 7
   m_Name: Player
   m_TagString: Untagged
@@ -725,6 +726,21 @@ MonoBehaviour:
   materialPropertyName: _fillLiquid
   <MaxHealth>k__BackingField: 100
   currentHealth:
+    m_InternalValue: 0
+--- !u!114 &4567209571644006824
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1544591811524114930}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2029913165860e74f870b9c94a821dbe, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CollectableWallet
+  ShowTopMostFoldoutHeaderGroup: 1
+  totalCollectables:
     m_InternalValue: 0
 --- !u!1 &1651834494849962232
 GameObject:

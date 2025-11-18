@@ -10,11 +10,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 5475625144425611035, guid: a291e1c61ae229244a882d25e07d6ee5, type: 3}
       propertyPath: m_Name
-      value: CollectableBase Variant
+      value: RespawningCollectable
       objectReference: {fileID: 0}
     - target: {fileID: 7406949052671729133, guid: a291e1c61ae229244a882d25e07d6ee5, type: 3}
       propertyPath: GlobalObjectIdHash
-      value: 1100451204
+      value: 311566550
       objectReference: {fileID: 0}
     - target: {fileID: 7406949052671729133, guid: a291e1c61ae229244a882d25e07d6ee5, type: 3}
       propertyPath: SceneMigrationSynchronization
@@ -67,5 +67,32 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5475625144425611035, guid: a291e1c61ae229244a882d25e07d6ee5, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3910817295871676832}
   m_SourcePrefab: {fileID: 100100000, guid: a291e1c61ae229244a882d25e07d6ee5, type: 3}
+--- !u!1 &1887784242253715578 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5475625144425611035, guid: a291e1c61ae229244a882d25e07d6ee5, type: 3}
+  m_PrefabInstance: {fileID: 5895095136306833249}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &3910817295871676832
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1887784242253715578}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 888c32c9fd1ac994890346b2b0233b9e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RespawningCollectable
+  ShowTopMostFoldoutHeaderGroup: 1
+  gfx: {fileID: 4259522728780882981}
+--- !u!1 &4259522728780882981 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7697575973115151172, guid: a291e1c61ae229244a882d25e07d6ee5, type: 3}
+  m_PrefabInstance: {fileID: 5895095136306833249}
+  m_PrefabAsset: {fileID: 0}
