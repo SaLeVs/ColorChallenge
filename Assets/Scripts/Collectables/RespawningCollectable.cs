@@ -2,8 +2,6 @@ using UnityEngine;
 
 public class RespawningCollectable : Collectable
 {
-    
-
     public override int Collect()
     {
         if (!IsServer)

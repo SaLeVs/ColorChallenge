@@ -4,7 +4,7 @@ using UnityEngine;
 public abstract class Collectable : NetworkBehaviour
 {
     [SerializeField] private GameObject gfx;
-    protected int _collectableValue;
+    protected int _collectableValue = 10;
     protected bool _alreadyCollected;
     
     public abstract int Collect();
