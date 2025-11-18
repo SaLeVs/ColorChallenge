@@ -1,6 +1,7 @@
+using Unity.Netcode;
 using UnityEngine;
 
-public abstract class Collectable : MonoBehaviour
+public abstract class Collectable : NetworkBehaviour
 {
     [SerializeField] private GameObject gfx;
     protected int _collectableValue;
