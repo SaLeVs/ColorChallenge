@@ -82,6 +82,7 @@ MonoBehaviour:
     customIcons:
     - HumanTemplate Icon
     - StandaloneInputModule Icon
+    - UnityVersionLogo
     enabled: 1
   - builtinIcons: []
     customIcons: []
