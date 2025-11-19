@@ -278,7 +278,7 @@
         {
             "colors": [
                 {
-                    "objID": "Game_CANVASES_14",
+                    "objID": "Game_CANVASES_17",
                     "colorValue": "BFBF40FF"
                 },
                 {
@@ -292,7 +292,7 @@
             ],
             "styles": [
                 {
-                    "objID": "Game_CANVASES_14",
+                    "objID": "Game_CANVASES_17",
                     "styleType": 1
                 },
                 {
