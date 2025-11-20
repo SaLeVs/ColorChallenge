@@ -15,10 +15,10 @@ public class PlayerCamMovement : NetworkBehaviour
     [SerializeField] private float topClamp = 70.0f;
     [SerializeField] private float bottomClamp = -30.0f;
     [SerializeField] private bool lockCameraPosition;
+    [SerializeField] private float cameraThreshold;
     
     private float _yaw;
     private float _pitch;
-    private const float Threshold = 0.1f;
     
     private Vector2 _camMovementInput;
     
@@ -45,7 +45,7 @@ public class PlayerCamMovement : NetworkBehaviour
     {
         if (!IsOwner) return; 
         
-        if (_camMovementInput.sqrMagnitude >= Threshold && !lockCameraPosition)
+        if (_camMovementInput.sqrMagnitude >= cameraThreshold && !lockCameraPosition)
         {
             _yaw += _camMovementInput.x * sensitivityX;
             _pitch -= _camMovementInput.y * sensitivityY;
@@ -54,7 +54,7 @@ public class PlayerCamMovement : NetworkBehaviour
         _yaw = ClampAngle(_yaw, float.MinValue, float.MaxValue);
         _pitch = ClampAngle(_pitch, bottomClamp, topClamp);
         
-        cinemachineCameraTarget.transform.rotation = Quaternion.Euler(_pitch, _yaw, 0.0f);
+         cinemachineCameraTarget.transform.rotation = Quaternion.Euler(_pitch, _yaw, 0.0f);
         
         orientation.rotation = Quaternion.Euler(0f, _yaw, 0f);
     }

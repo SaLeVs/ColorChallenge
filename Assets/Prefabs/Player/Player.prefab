@@ -75,37 +75,6 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!1 &411113118277406108
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 5023825017493569065}
-  m_Layer: 7
-  m_Name: InkSpawnPosition
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &5023825017493569065
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 411113118277406108}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 8962117596692492650}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &415797281840474953
 GameObject:
   m_ObjectHideFlags: 0
@@ -417,7 +386,6 @@ Transform:
   - {fileID: 4902134635819068106}
   - {fileID: 6481873890671623662}
   - {fileID: 6581002943434912402}
-  - {fileID: 5023825017493569065}
   - {fileID: 8223099980335837073}
   - {fileID: 4028985870386993131}
   - {fileID: 806996153642496284}
@@ -860,7 +828,6 @@ GameObject:
   - component: {fileID: 8194940629509020977}
   - component: {fileID: 9057061941020969158}
   - component: {fileID: 8386458785041318140}
-  - component: {fileID: 6404072274146080112}
   m_Layer: 7
   m_Name: Liquid
   m_TagString: Untagged
@@ -939,23 +906,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &6404072274146080112
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2703355559469953539}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b080cd754cd7ae04e8cd006e8d7c2a00, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Wobble
-  renderer: {fileID: 8386458785041318140}
-  maxWobble: 0.005
-  wobbleSpeed: 0.5
-  recovery: 4
-  updateInterval: 0.02
 --- !u!1 &2836634984724715626
 GameObject:
   m_ObjectHideFlags: 0
@@ -1216,7 +1166,7 @@ Animator:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4034100279649422880}
-  m_Enabled: 1
+  m_Enabled: 0
   m_Avatar: {fileID: 0}
   m_Controller: {fileID: 9100000, guid: 4c0e45224c8e03d4ea880e2c41946a21, type: 2}
   m_CullingMode: 0
@@ -1681,7 +1631,7 @@ MonoBehaviour:
   inputReader: {fileID: 11400000, guid: 9c5f180e0f0ea33459be3ea5021ce389, type: 2}
   aimColliderMask:
     serializedVersion: 2
-    m_Bits: 832
+    m_Bits: 960
   orientation: {fileID: 5921608377242026768}
 --- !u!1 &5455512445483151730
 GameObject:
@@ -3029,7 +2979,7 @@ MonoBehaviour:
     Enabled: 1
     CollisionFilter:
       serializedVersion: 2
-      m_Bits: 65
+      m_Bits: 833
     IgnoreTag: Player
     CameraRadius: 0.15
     DampingIntoCollision: 0

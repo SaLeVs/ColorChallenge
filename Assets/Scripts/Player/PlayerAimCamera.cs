@@ -60,13 +60,18 @@ public class PlayerAimCamera : NetworkBehaviour
         
         Vector3 worldAimTarget = _worldAimOrigin;
         worldAimTarget.y = transform.position.y;
-        Vector3 aimDirection = (worldAimTarget - transform.position).normalized;
+        Vector3 aimDirection = (worldAimTarget - transform.position);
+        aimDirection.y = 0f;
+
+        if (aimDirection.sqrMagnitude < 0.0001f) return;
+
+        aimDirection.Normalize();
         
-        Vector3 currentRotation = orientation.eulerAngles;
-        Vector3 newForward = Vector3.Lerp(transform.forward, aimDirection, Time.deltaTime * 20f);
-        float yRotation = Quaternion.LookRotation(newForward).eulerAngles.y;
-    
-        orientation.rotation = Quaternion.Euler(currentRotation.x, yRotation, currentRotation.z);
+        float targetY = Quaternion.LookRotation(aimDirection).eulerAngles.y;
+        Vector3 currentEuler = orientation.eulerAngles;
+        Quaternion targetRotation = Quaternion.Euler(currentEuler.x, targetY, currentEuler.z);
+
+        orientation.rotation = Quaternion.Slerp(orientation.rotation, targetRotation, Time.deltaTime * 20f);
         
     }
     
