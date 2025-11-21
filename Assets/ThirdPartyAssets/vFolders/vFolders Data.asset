@@ -63,6 +63,10 @@ MonoBehaviour:
     - 205cc83dd700ca648a4fa3d9e2c7d97a
     - bb8ee059ba4da7942b05661f2c9bdfa4
     - ab54153ef5df0c942a9a3a7500882300
+    - ecb0b3039f1284f4c9b5ce44f5be1150
+    - 1a94155cad9030c43bdba1aa9ae31dc0
+    - 9d469e417f0026c42bcd9272b0e7318f
+    - 8d75463dce1643f4fb077ecded0b1037
     values:
     - iconNameOrGuid: Settings Icon
       colorIndex: 1
@@ -258,6 +262,22 @@ MonoBehaviour:
       isColorRecursive: 0
     - iconNameOrGuid: UnityVersionLogo
       colorIndex: 4
+      isIconRecursive: 0
+      isColorRecursive: 0
+    - iconNameOrGuid: 
+      colorIndex: 6
+      isIconRecursive: 0
+      isColorRecursive: 0
+    - iconNameOrGuid: 
+      colorIndex: 6
+      isIconRecursive: 0
+      isColorRecursive: 0
+    - iconNameOrGuid: 
+      colorIndex: 3
+      isIconRecursive: 0
+      isColorRecursive: 0
+    - iconNameOrGuid: 
+      colorIndex: 1
       isIconRecursive: 0
       isColorRecursive: 0
   bookmarks:
