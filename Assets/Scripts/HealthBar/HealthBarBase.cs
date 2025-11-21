@@ -16,7 +16,6 @@ public abstract class HealthBarBase : NetworkBehaviour
     protected abstract void Health_OnHealthChanged(float previousValue, float newValue);
 
     protected virtual void OnDestroy()
-    
     {
         healthComponent.currentHealth.OnValueChanged -= Health_OnHealthChanged;
     }

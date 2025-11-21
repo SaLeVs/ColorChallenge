@@ -8,7 +8,6 @@ public class Health : NetworkBehaviour, IDamageable
     public Action<Health> OnDie;
     
     [BetterHeader("Settings")] 
-    [SerializeField] private string materialPropertyName = "_fillLiquid";
     [field: SerializeField] public float MaxHealth {get; private set;}
     
     public NetworkVariable<float> currentHealth = new NetworkVariable<float>();

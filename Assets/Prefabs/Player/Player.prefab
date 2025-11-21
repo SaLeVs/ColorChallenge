@@ -693,7 +693,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
   ShowTopMostFoldoutHeaderGroup: 1
-  materialPropertyName: _fillLiquid
   <MaxHealth>k__BackingField: 100
   currentHealth:
     m_InternalValue: 0
@@ -829,6 +828,7 @@ GameObject:
   - component: {fileID: 8194940629509020977}
   - component: {fileID: 9057061941020969158}
   - component: {fileID: 8386458785041318140}
+  - component: {fileID: 326544312049840694}
   m_Layer: 7
   m_Name: Liquid
   m_TagString: Untagged
@@ -907,6 +907,23 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &326544312049840694
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2703355559469953539}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0545628004a7fb24ab0b3eaa3e0742c0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LiquidHealthFill
+  ShowTopMostFoldoutHeaderGroup: 1
+  health: {fileID: 1681147282631706703}
+  targetRenderer: {fileID: 8386458785041318140}
+  materialPropertyName: _fillLiquid
+  smoothing: 0.5
 --- !u!1 &2836634984724715626
 GameObject:
   m_ObjectHideFlags: 0
