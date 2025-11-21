@@ -302,6 +302,12 @@
             "sceneName": "Game"
         },
         {
+            "colors": [],
+            "styles": [],
+            "showComponents": [],
+            "sceneName": "Demonstration_URP"
+        },
+        {
             "colors": [
                 {
                     "objID": "Cutscene_MANAGERS_0",
