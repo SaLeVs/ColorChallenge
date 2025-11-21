@@ -19,17 +19,17 @@ public class Health : NetworkBehaviour, IDamageable
     {
         if (!IsServer) return;
         
-        currentHealth.Value = MaxHealth;
+        currentHealth.Value = 0;
     }
 
     public void TakeDamage(float damage)
     {
-        ModifyHealth(-damage);
+        ModifyHealth(damage);
     }
 
     public void RestoreHealth(float heal)
     {
-        ModifyHealth(heal);
+        ModifyHealth(-heal);
     }
 
     private void ModifyHealth(float value)
@@ -37,9 +37,9 @@ public class Health : NetworkBehaviour, IDamageable
         if (_isDead) return;
         
         float newHealth = currentHealth.Value + value;
-        currentHealth.Value = Mathf.Clamp(newHealth, 0, MaxHealth);
+        currentHealth.Value = Mathf.Clamp(newHealth, 0f, MaxHealth);
         
-        if (currentHealth.Value == 0)
+        if (currentHealth.Value >= MaxHealth)
         {
             OnDie?.Invoke(this);
             _isDead = true; 
