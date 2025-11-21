@@ -14,12 +14,12 @@ public class LiquidHealthFill : NetworkBehaviour
     {
         health.currentHealth.OnValueChanged += Health_OnHealthChanged;
         _fillMaterial = targetRenderer.material;
+        Health_OnHealthChanged(0f, 0f);
     }
 
     private void Health_OnHealthChanged(float previousValue, float newValue)
     {
         _currentFillValue = NormalizeFillValue(newValue);
-        Debug.Log($"Current Fill Value: {_currentFillValue}, Normalized: {NormalizeFillValue(newValue)}");
         _fillMaterial.SetFloat(materialPropertyName, _currentFillValue);
     }
     
