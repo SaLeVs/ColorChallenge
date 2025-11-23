@@ -9213,7 +9213,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1544591811524114930, guid: efca688a9044b8e4bb3d58cfc382fccd, type: 3}
       propertyPath: m_Name
-      value: Cutscene
+      value: CutsceneKing
       objectReference: {fileID: 0}
     - target: {fileID: 8962117596692492650, guid: efca688a9044b8e4bb3d58cfc382fccd, type: 3}
       propertyPath: m_LocalPosition.x
@@ -9261,13 +9261,43 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 8962117596692492650, guid: efca688a9044b8e4bb3d58cfc382fccd, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1958670858}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1544591811524114930, guid: efca688a9044b8e4bb3d58cfc382fccd, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 95214779}
   m_SourcePrefab: {fileID: 100100000, guid: efca688a9044b8e4bb3d58cfc382fccd, type: 3}
 --- !u!4 &95214777 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8962117596692492650, guid: efca688a9044b8e4bb3d58cfc382fccd, type: 3}
   m_PrefabInstance: {fileID: 95214776}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &95214778 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1544591811524114930, guid: efca688a9044b8e4bb3d58cfc382fccd, type: 3}
+  m_PrefabInstance: {fileID: 95214776}
+  m_PrefabAsset: {fileID: 0}
+--- !u!95 &95214779
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 95214778}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 0}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1001 &96332748
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -48624,6 +48654,10 @@ PlayableDirector:
     value: {fileID: 798904005}
   - key: {fileID: 4009220537766361682, guid: 20e7438800b797445b4cae17c9554b8f, type: 2}
     value: {fileID: 798904006}
+  - key: {fileID: -5784179544052710612, guid: 20e7438800b797445b4cae17c9554b8f, type: 2}
+    value: {fileID: 1847679430}
+  - key: {fileID: -3562110836110952053, guid: 20e7438800b797445b4cae17c9554b8f, type: 2}
+    value: {fileID: 95214778}
   m_ExposedReferences:
     m_References:
     - 7581817dc54fd2348b99a727ba7e2500: {fileID: 1545408656}
@@ -194946,6 +194980,93 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 3847993470477998233, guid: e99923fe62c83a947a744a24dec42892, type: 3}
   m_PrefabInstance: {fileID: 1846838064}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &1847679429
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 448162269932703216, guid: e664c9a93a017304f8796b4764711596, type: 3}
+      propertyPath: m_Name
+      value: Toon3DExplosionBlue
+      objectReference: {fileID: 0}
+    - target: {fileID: 1510542076297736576, guid: e664c9a93a017304f8796b4764711596, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 5.84
+      objectReference: {fileID: 0}
+    - target: {fileID: 1510542076297736576, guid: e664c9a93a017304f8796b4764711596, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 49.282692
+      objectReference: {fileID: 0}
+    - target: {fileID: 1510542076297736576, guid: e664c9a93a017304f8796b4764711596, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -98.44
+      objectReference: {fileID: 0}
+    - target: {fileID: 1510542076297736576, guid: e664c9a93a017304f8796b4764711596, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1510542076297736576, guid: e664c9a93a017304f8796b4764711596, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1510542076297736576, guid: e664c9a93a017304f8796b4764711596, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1510542076297736576, guid: e664c9a93a017304f8796b4764711596, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1510542076297736576, guid: e664c9a93a017304f8796b4764711596, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1510542076297736576, guid: e664c9a93a017304f8796b4764711596, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1510542076297736576, guid: e664c9a93a017304f8796b4764711596, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 448162269932703216, guid: e664c9a93a017304f8796b4764711596, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1847679431}
+  m_SourcePrefab: {fileID: 100100000, guid: e664c9a93a017304f8796b4764711596, type: 3}
+--- !u!1 &1847679430 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 448162269932703216, guid: e664c9a93a017304f8796b4764711596, type: 3}
+  m_PrefabInstance: {fileID: 1847679429}
+  m_PrefabAsset: {fileID: 0}
+--- !u!95 &1847679431
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1847679430}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 0}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1001 &1847936658
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -226937,6 +227058,7 @@ SceneRoots:
   - {fileID: 1913246790}
   - {fileID: 526309910}
   - {fileID: 798904004}
+  - {fileID: 1847679429}
   - {fileID: 56182831}
   - {fileID: 1545408657}
   - {fileID: 1329672672}
