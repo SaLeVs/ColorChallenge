@@ -308,6 +308,12 @@
             "sceneName": "Demonstration_URP"
         },
         {
+            "colors": [],
+            "styles": [],
+            "showComponents": [],
+            "sceneName": "VFX_Lab_Stylized Shoot & Hit"
+        },
+        {
             "colors": [
                 {
                     "objID": "Cutscene_MANAGERS_0",

@@ -338,6 +338,12 @@
             ],
             "showComponents": [],
             "sceneName": "Cutscene"
+        },
+        {
+            "colors": [],
+            "styles": [],
+            "showComponents": [],
+            "sceneName": "VFX_Lab_Stylized Shoot & Hit"
         }
     ]
 }
