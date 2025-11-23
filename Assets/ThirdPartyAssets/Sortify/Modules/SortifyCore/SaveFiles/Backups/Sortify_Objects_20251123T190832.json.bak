@@ -314,6 +314,12 @@
             "sceneName": "VFX_Lab_Stylized Shoot & Hit"
         },
         {
+            "colors": [],
+            "styles": [],
+            "showComponents": [],
+            "sceneName": "DemoScene"
+        },
+        {
             "colors": [
                 {
                     "objID": "Cutscene_MANAGERS_0",
@@ -344,12 +350,6 @@
             ],
             "showComponents": [],
             "sceneName": "Cutscene"
-        },
-        {
-            "colors": [],
-            "styles": [],
-            "showComponents": [],
-            "sceneName": "DemoScene"
         }
     ]
 }
