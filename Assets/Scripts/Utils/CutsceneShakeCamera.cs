@@ -1,10 +1,12 @@
+using System;
+using Unity.Cinemachine;
 using UnityEngine;
 
 public class CutsceneShakeCamera : MonoBehaviour
 {
-    [SerializedField] private CinemachineImpulseSource impulseSource;
+    [SerializeField] private CinemachineImpulseSource impulseSource;
     
-    public void ShakeCamera()
+    private void OnEnable()
     {
         impulseSource.GenerateImpulse();
     }

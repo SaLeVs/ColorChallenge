@@ -48768,6 +48768,8 @@ PlayableDirector:
     value: {fileID: 449998243}
   - key: {fileID: 954867691934561310, guid: 20e7438800b797445b4cae17c9554b8f, type: 2}
     value: {fileID: 1787381043}
+  - key: {fileID: -8660854191824477788, guid: 20e7438800b797445b4cae17c9554b8f, type: 2}
+    value: {fileID: 856742725}
   m_ExposedReferences:
     m_References:
     - 7581817dc54fd2348b99a727ba7e2500: {fileID: 1545408656}
@@ -89423,6 +89425,7 @@ GameObject:
   m_Component:
   - component: {fileID: 856742727}
   - component: {fileID: 856742726}
+  - component: {fileID: 856742728}
   m_Layer: 0
   m_Name: CameraShake
   m_TagString: Untagged
@@ -89498,6 +89501,19 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &856742728
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 856742725}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cf72cee1caf1e994ab9015d42a22656f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CutsceneShakeCamera
+  impulseSource: {fileID: 856742726}
 --- !u!1001 &858217821
 PrefabInstance:
   m_ObjectHideFlags: 0
