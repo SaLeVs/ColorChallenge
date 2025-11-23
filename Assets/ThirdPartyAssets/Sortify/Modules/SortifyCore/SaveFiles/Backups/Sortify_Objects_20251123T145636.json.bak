@@ -316,6 +316,10 @@
                 {
                     "objID": "Cutscene_ENVORIMENT_2",
                     "colorValue": "40BF40FF"
+                },
+                {
+                    "objID": "Cutscene_CANVAS_26",
+                    "colorValue": "BFBF40FF"
                 }
             ],
             "styles": [
@@ -325,6 +329,10 @@
                 },
                 {
                     "objID": "Cutscene_ENVORIMENT_2",
+                    "styleType": 1
+                },
+                {
+                    "objID": "Cutscene_CANVAS_26",
                     "styleType": 1
                 }
             ],

@@ -10145,11 +10145,11 @@ Transform:
   m_GameObject: {fileID: 109000849}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 0.70710576, z: -0, w: 0.7071079}
-  m_LocalPosition: {x: -0.00018984076, y: 0, z: 65}
-  m_LocalScale: {x: 200, y: 1, z: 200}
+  m_LocalPosition: {x: -41.741932, y: -6.45903, z: -55.823883}
+  m_LocalScale: {x: 200.00002, y: 1, z: 200.00002}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 1984210454}
   m_LocalEulerAnglesHint: {x: 0, y: 90, z: 0}
 --- !u!1001 &109622147
 PrefabInstance:
@@ -13732,8 +13732,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 138139967}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -41.74174, y: -6.45903, z: -120.82388}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -13744,7 +13744,7 @@ Transform:
   - {fileID: 355688891}
   - {fileID: 461557098}
   - {fileID: 1906324348}
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 1984210454}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &138486059
 PrefabInstance:
@@ -50380,8 +50380,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 484828500}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -41.74174, y: -6.45903, z: -120.82388}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -50390,7 +50390,7 @@ Transform:
   - {fileID: 87782820}
   - {fileID: 1071925167}
   - {fileID: 1716788777}
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 1984210454}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!65 &484828502
 BoxCollider:
@@ -95281,6 +95281,37 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5417547937433757688, guid: f6b811cbc748e4045a75436915059a51, type: 3}
   m_PrefabInstance: {fileID: 925469037}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &926595512
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 926595513}
+  m_Layer: 0
+  m_Name: CANVAS
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &926595513
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 926595512}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &928002420
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -117400,7 +117431,6 @@ GameObject:
   - component: {fileID: 1134222609}
   - component: {fileID: 1134222608}
   - component: {fileID: 1134222607}
-  - component: {fileID: 1134222606}
   m_Layer: 5
   m_Name: DialogueSoldier1
   m_TagString: Untagged
@@ -117427,51 +117457,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 100}
   m_SizeDelta: {x: 600, y: 180}
   m_Pivot: {x: 0.5, y: 0}
---- !u!114 &1134222606
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1134222604}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 57a6945b90dcd0c4b81619c0d8b5c283, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Febucci.TextAnimator.Runtime::Febucci.UI.TypewriterByCharacter
-  useTypeWriter: 1
-  startTypewriterMode: 1
-  hideAppearancesOnSkip: 0
-  hideDisappearancesOnSkip: 0
-  triggerEventsOnSkip: 0
-  resetTypingSpeedAtStartup: 1
-  disappearanceOrientation: 0
-  triggerShowedAfterEffectsEnd: 0
-  triggerDisappearedAfterEffectsEnd: 0
-  onTextShowed:
-    m_PersistentCalls:
-      m_Calls: []
-  onTypewriterStart:
-    m_PersistentCalls:
-      m_Calls: []
-  onTextDisappeared:
-    m_PersistentCalls:
-      m_Calls: []
-  onCharacterVisible:
-    m_PersistentCalls:
-      m_Calls: []
-  onMessage:
-    m_PersistentCalls:
-      m_Calls: []
-  waitForNormalChars: 0.03
-  waitLong: 0.6
-  waitMiddle: 0.2
-  avoidMultiplePunctuationWait: 0
-  waitForNewLines: 1
-  waitForLastCharacter: 1
-  useTypewriterWaitForDisappearances: 1
-  disappearanceWaitTime: 0.015
-  disappearanceSpeedMultiplier: 1
 --- !u!114 &1134222607
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -117487,8 +117472,8 @@ MonoBehaviour:
   typewriterStartsAutomatically: 1
   animationLoop: 0
   timeScale: 0
-  _text: 'SOLDIER: <wave> We were born ready, Your Highness. We will make our nation
-    proud.'
+  _text: ' <bounce> SOLDIER: </bounce>  We were born ready, Your Highness. We will
+    make our nation proud.'
   useDynamicScaling: 1
   referenceFontSize: 10
   isResettingTimeOnNewText: 1
@@ -117524,8 +117509,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'SOLDIER: <wave> We were born ready, Your Highness. We will make our nation
-    proud.'
+  m_text: ' <bounce> SOLDIER: </bounce>  We were born ready, Your Highness. We will
+    make our nation proud.'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: c2f49fe8c22d94f9a9e6cd06ad490155, type: 2}
   m_sharedMaterial: {fileID: 3074828514974314926, guid: c2f49fe8c22d94f9a9e6cd06ad490155, type: 2}
@@ -124507,7 +124492,6 @@ GameObject:
   - component: {fileID: 1195247945}
   - component: {fileID: 1195247944}
   - component: {fileID: 1195247947}
-  - component: {fileID: 1195247946}
   m_Layer: 5
   m_Name: DialogueKing1
   m_TagString: Untagged
@@ -124554,7 +124538,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: ' KING: All set for the fight, soldier?'
+  m_text: ' <bounce> KING: </bounce> All set for the fight, soldier?'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: c2f49fe8c22d94f9a9e6cd06ad490155, type: 2}
   m_sharedMaterial: {fileID: 3074828514974314926, guid: c2f49fe8c22d94f9a9e6cd06ad490155, type: 2}
@@ -124633,51 +124617,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1195247942}
   m_CullTransparentMesh: 1
---- !u!114 &1195247946
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1195247942}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 57a6945b90dcd0c4b81619c0d8b5c283, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Febucci.TextAnimator.Runtime::Febucci.UI.TypewriterByCharacter
-  useTypeWriter: 1
-  startTypewriterMode: 1
-  hideAppearancesOnSkip: 0
-  hideDisappearancesOnSkip: 0
-  triggerEventsOnSkip: 0
-  resetTypingSpeedAtStartup: 1
-  disappearanceOrientation: 0
-  triggerShowedAfterEffectsEnd: 0
-  triggerDisappearedAfterEffectsEnd: 0
-  onTextShowed:
-    m_PersistentCalls:
-      m_Calls: []
-  onTypewriterStart:
-    m_PersistentCalls:
-      m_Calls: []
-  onTextDisappeared:
-    m_PersistentCalls:
-      m_Calls: []
-  onCharacterVisible:
-    m_PersistentCalls:
-      m_Calls: []
-  onMessage:
-    m_PersistentCalls:
-      m_Calls: []
-  waitForNormalChars: 0.03
-  waitLong: 0.6
-  waitMiddle: 0.2
-  avoidMultiplePunctuationWait: 0
-  waitForNewLines: 1
-  waitForLastCharacter: 1
-  useTypewriterWaitForDisappearances: 1
-  disappearanceWaitTime: 0.015
-  disappearanceSpeedMultiplier: 1
 --- !u!114 &1195247947
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -124693,7 +124632,7 @@ MonoBehaviour:
   typewriterStartsAutomatically: 1
   animationLoop: 0
   timeScale: 0
-  _text: ' KING: <wave> All set for the fight, soldier?'
+  _text: ' <bounce> KING: </bounce> All set for the fight, soldier?'
   useDynamicScaling: 1
   referenceFontSize: 10
   isResettingTimeOnNewText: 1
@@ -127261,8 +127200,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1218626858}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -41.74174, y: -6.45903, z: -120.82388}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -127274,7 +127213,7 @@ Transform:
   - {fileID: 1022225883}
   - {fileID: 397656113}
   - {fileID: 1481841239}
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 1984210454}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1218923586
 PrefabInstance:
@@ -135241,7 +135180,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1304931770
 RectTransform:
   m_ObjectHideFlags: 0
@@ -135373,7 +135312,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Febucci.TextAnimator.Runtime::Febucci.UI.TypewriterByCharacter
   useTypeWriter: 1
-  startTypewriterMode: 1
+  startTypewriterMode: -1
   hideAppearancesOnSkip: 0
   hideDisappearancesOnSkip: 0
   triggerEventsOnSkip: 0
@@ -135396,8 +135335,8 @@ MonoBehaviour:
   onMessage:
     m_PersistentCalls:
       m_Calls: []
-  waitForNormalChars: 0.03
-  waitLong: 0.6
+  waitForNormalChars: 0.05
+  waitLong: 0.4
   waitMiddle: 0.2
   avoidMultiplePunctuationWait: 0
   waitForNewLines: 1
@@ -174278,7 +174217,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Febucci.TextAnimator.Runtime::Febucci.UI.TypewriterByCharacter
   useTypeWriter: 1
-  startTypewriterMode: 1
+  startTypewriterMode: -1
   hideAppearancesOnSkip: 0
   hideDisappearancesOnSkip: 0
   triggerEventsOnSkip: 0
@@ -174301,8 +174240,8 @@ MonoBehaviour:
   onMessage:
     m_PersistentCalls:
       m_Calls: []
-  waitForNormalChars: 0.03
-  waitLong: 0.6
+  waitForNormalChars: 0.05
+  waitLong: 0.4
   waitMiddle: 0.2
   avoidMultiplePunctuationWait: 0
   waitForNewLines: 1
@@ -195897,8 +195836,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1873936840}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -41.74174, y: -6.45903, z: -120.82388}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -195919,7 +195858,7 @@ Transform:
   - {fileID: 1911466208}
   - {fileID: 435852704}
   - {fileID: 127242453}
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 1984210454}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1873994859
 PrefabInstance:
@@ -205850,7 +205789,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: ring_001
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: -3520203509497259135, guid: ccb707daee2cef24cac2d4eef4b15369, type: 3}
+    - {fileID: 1006655074107791564, guid: ccb707daee2cef24cac2d4eef4b15369, type: 3}
+    - {fileID: 2234390311497649241, guid: ccb707daee2cef24cac2d4eef4b15369, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -208659,6 +208601,42 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 3987407772279786967, guid: 3d6d786d16c9cc5479f2d2d611d3caff, type: 3}
   m_PrefabInstance: {fileID: 1984132723}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1984210453
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1984210454}
+  m_Layer: 0
+  m_Name: Arena
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1984210454
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1984210453}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 41.74174, y: 6.45903, z: 120.82388}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 484828501}
+  - {fileID: 138139968}
+  - {fileID: 1218626859}
+  - {fileID: 1873936841}
+  - {fileID: 109000852}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1984327617
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -225483,12 +225461,8 @@ SceneRoots:
   - {fileID: 832575519}
   - {fileID: 1875047089}
   - {fileID: 30571933}
-  - {fileID: 484828501}
-  - {fileID: 138139968}
-  - {fileID: 1218626859}
-  - {fileID: 1873936841}
-  - {fileID: 109000852}
   - {fileID: 1543447827}
+  - {fileID: 1984210454}
   - {fileID: 858266679}
   - {fileID: 95214776}
   - {fileID: 1462454665}
@@ -225506,7 +225480,8 @@ SceneRoots:
   - {fileID: 1545408657}
   - {fileID: 1329672672}
   - {fileID: 462221750}
+  - {fileID: 926595513}
   - {fileID: 595263105}
-  - {fileID: 574176347}
   - {fileID: 1377446552}
   - {fileID: 1140464228}
+  - {fileID: 574176347}
