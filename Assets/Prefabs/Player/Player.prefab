@@ -495,7 +495,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 589395650
+  GlobalObjectIdHash: 99622378
   InScenePlacedSourceGlobalObjectIdHash: 589395650
   DeferredDespawnTick: 0
   Ownership: 1
@@ -659,6 +659,8 @@ MonoBehaviour:
         byte0027: 0
         byte0028: 0
         byte0029: 0
+  colorIndex:
+    m_InternalValue: 0
   orientation: {fileID: 6581002943434912402}
   rb: {fileID: 5000765923488125753}
   animator: {fileID: 6632841647919455764}
@@ -918,6 +920,7 @@ GameObject:
   - component: {fileID: 9057061941020969158}
   - component: {fileID: 8386458785041318140}
   - component: {fileID: 326544312049840694}
+  - component: {fileID: 3372250286883449454}
   m_Layer: 7
   m_Name: Liquid
   m_TagString: Untagged
@@ -1012,6 +1015,24 @@ MonoBehaviour:
   health: {fileID: 1681147282631706703}
   targetRenderer: {fileID: 8386458785041318140}
   materialPropertyName: _fillLiquid
+--- !u!114 &3372250286883449454
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2703355559469953539}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3bf26c28a0807de4aa8e3a0032d4257c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerColorDisplay
+  ShowTopMostFoldoutHeaderGroup: 1
+  playerColorLookUp: {fileID: 11400000, guid: 21cecee86a2fdf84b8a732311f4534a1, type: 2}
+  player: {fileID: 2992573539656691911}
+  targetRenderer: {fileID: 8386458785041318140}
+  colorSidePropertyName: _SideColor
+  colorTopPropertyName: _TopColor
 --- !u!1 &4034100279649422880
 GameObject:
   m_ObjectHideFlags: 0
