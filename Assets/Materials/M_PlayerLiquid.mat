@@ -142,7 +142,7 @@ Material:
     - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
     - _Color: {r: 1, g: 1, b: 1, a: 1}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
-    - _SideColor: {r: 10.680627, g: 10.680627, b: 10.680627, a: 1}
+    - _SideColor: {r: 15.056578, g: 0, b: 16.111887, a: 1}
     - _SpecColor: {r: 0.19999996, g: 0.19999996, b: 0.19999996, a: 1}
     - _TopColor: {r: 2.9209046, g: 2.9209046, b: 2.9209046, a: 1}
     - _waveDistortion: {r: 0.2, g: 0.2, b: 0, a: 0}

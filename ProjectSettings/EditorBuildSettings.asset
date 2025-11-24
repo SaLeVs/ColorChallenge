@@ -6,8 +6,17 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Scenes/Cutscene.unity
-    guid: eb36f317ff1792743ab2a2f106c9bd46
+    path: Assets/Scenes/Bootstrap.unity
+    guid: a3691edc36ddd1e499ed2811ca00dfd8
+  - enabled: 1
+    path: Assets/Scenes/NetBootstrap.unity
+    guid: 27c8bb7914a9fae489ca3a5ebffa16b6
+  - enabled: 1
+    path: Assets/Scenes/Menu.unity
+    guid: 36dfb3e6426e7954eb816f5b934de476
+  - enabled: 1
+    path: Assets/Scenes/Game.unity
+    guid: 99c9720ab356a0642a771bea13969a05
   m_configObjects:
     com.unity.input.settings: {fileID: 11400000, guid: 9e7be553448fa2546aea5752021cbcf7, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 9a0f011a7f581d9479738d1ed451f7ca, type: 3}
