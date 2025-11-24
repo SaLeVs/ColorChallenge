@@ -16,6 +16,7 @@ public class PlayerStateDriver : NetworkBehaviour
     [field: SerializeField] public CollectableWallet collectableWallet { get; private set; }
     
     public NetworkVariable<FixedString32Bytes> playerName = new NetworkVariable<FixedString32Bytes>();
+    public NetworkVariable<int> colorIndex = new NetworkVariable<int>();
     
     [SerializeField] private Transform orientation;
     [SerializeField] private Rigidbody rb;
@@ -46,6 +47,7 @@ public class PlayerStateDriver : NetworkBehaviour
         {
             UserData userData = HostSingleton.Instance.GameManager.NetworkServer.GetUserDataByClientId(OwnerClientId);
             playerName.Value = userData.userName;
+            colorIndex.Value = userData.colorIndex;
             
             OnPlayerSpawned?.Invoke(this);
             

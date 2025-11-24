@@ -16,6 +16,7 @@ public class NetworkServer : IDisposable
 
     private Dictionary<ulong, string> clientIdToAuth = new Dictionary<ulong, string>();
     private Dictionary<string, UserData> authIdToUserData = new Dictionary<string, UserData>();
+    private Dictionary<string, int> playerIdToColorIndex = new Dictionary<string, int>();
 
     public NetworkServer(NetworkManager networkManager)
     {
@@ -37,10 +38,16 @@ public class NetworkServer : IDisposable
         string payLoad = System.Text.Encoding.UTF8.GetString(request.Payload);
         UserData userData = JsonUtility.FromJson<UserData>(payLoad);
         
-        Debug.Log(userData.userName);
         clientIdToAuth[request.ClientNetworkId] = userData.userAuthId;
         authIdToUserData[userData.userAuthId] = userData;
-
+        
+        if(!playerIdToColorIndex.TryGetValue(userData.userAuthId, out int existingColorIndex))
+        {
+            existingColorIndex = playerIdToColorIndex.Count;
+            playerIdToColorIndex.Add(userData.userAuthId, existingColorIndex);
+        }
+        userData.colorIndex = existingColorIndex;
+        
         OnUserJoined?.Invoke(userData);
         
         response.Approved = true;
@@ -68,6 +75,7 @@ public class NetworkServer : IDisposable
         {
             clientIdToAuth.Remove(clientId);
             OnUserLeft?.Invoke(authIdToUserData[authId]);
+            playerIdToColorIndex.Remove(authId);
             authIdToUserData.Remove(authId);
             OnClientLeft?.Invoke(authId);
         }
