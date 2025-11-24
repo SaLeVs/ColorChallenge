@@ -5,6 +5,7 @@ using UnityEngine;
 public class RespawnHandler : NetworkBehaviour
 {
     [SerializeField] private NetworkObject playerPrefab;
+    [SerializeField] private GameObject explosionEffectPrefab;
     
     public override void OnNetworkSpawn()
     {
@@ -40,7 +41,15 @@ public class RespawnHandler : NetworkBehaviour
 
     private IEnumerator KillPlayer(PlayerStateDriver player)
     {
-        yield return new WaitForSeconds(0.3f);
+        GameObject playerExplosionInstance = ObjectPoolManager.SpawnObject(explosionEffectPrefab, player.transform.position, Quaternion.identity,
+            ObjectPoolManager.PoolType.GameObjects);
+        
+        if(playerExplosionInstance.TryGetComponent(out PlayerParticlesColor explosionColor))
+        {
+            explosionColor.SetParticlesColorByIndex(player.colorIndex.Value);
+        }
+
+        yield return new WaitForEndOfFrame();
 
         Destroy(player.gameObject);
         

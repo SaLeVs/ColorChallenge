@@ -131643,14 +131643,6 @@ PrefabInstance:
       propertyPath: GlobalObjectIdHash
       value: 3617667155
       objectReference: {fileID: 0}
-    - target: {fileID: 1827297352279235150, guid: 51c7b237b03b5384cad7e1b991b6c416, type: 3}
-      propertyPath: SceneMigrationSynchronization
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1827297352279235150, guid: 51c7b237b03b5384cad7e1b991b6c416, type: 3}
-      propertyPath: InScenePlacedSourceGlobalObjectIdHash
-      value: 3658704018
-      objectReference: {fileID: 0}
     - target: {fileID: 4280662965401593053, guid: 51c7b237b03b5384cad7e1b991b6c416, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0

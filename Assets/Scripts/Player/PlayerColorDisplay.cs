@@ -31,9 +31,4 @@ public class PlayerColorDisplay : NetworkBehaviour
         _fillMaterial.SetColor(colorSidePropertyName, _sideColor);
         _fillMaterial.SetColor(colorTopPropertyName, _topColor);
     }
-
-    public override void OnNetworkDespawn()
-    {
-        
-    }
 }

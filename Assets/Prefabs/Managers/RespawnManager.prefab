@@ -45,14 +45,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 3658704018
-  InScenePlacedSourceGlobalObjectIdHash: 0
+  GlobalObjectIdHash: 3617667155
+  InScenePlacedSourceGlobalObjectIdHash: 3658704018
   DeferredDespawnTick: 0
   Ownership: 1
   AlwaysReplicateAsRoot: 0
   SynchronizeTransform: 1
   ActiveSceneSynchronization: 0
-  SceneMigrationSynchronization: 1
+  SceneMigrationSynchronization: 0
   SpawnWithObservers: 1
   DontDestroyWithOwner: 0
   AutoObjectParentSync: 1
@@ -72,3 +72,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RespawnHandler
   ShowTopMostFoldoutHeaderGroup: 1
   playerPrefab: {fileID: 6173768451066608851, guid: addee310286752e4ab25d6077d9834ed, type: 3}
+  explosionEffectPrefab: {fileID: 448162269932703216, guid: b356e43f5bfe7cd4b9f4b98ea5cac89e, type: 3}
