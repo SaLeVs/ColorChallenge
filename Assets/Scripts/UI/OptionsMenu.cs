@@ -35,12 +35,14 @@ public class OptionsMenu : MonoBehaviour
     {
         PlayerPrefs.SetFloat(_sensibilityKey, sensibilityValue);
         UpdateSensibilityText(sensibilityValueText, sensibilityValue);
+        OnSensibilityChanged?.Invoke(sensibilityValue);
     }
     
     public void AimSensibilitySlider_OnSensibilityChanged(float aimSensibilityValue)
     {
         PlayerPrefs.SetFloat(_aimSensibilityKey, aimSensibilityValue);
         UpdateSensibilityText(aimSensibilityValueText, aimSensibilityValue);
+        OnAimSensibilityChanged?.Invoke(aimSensibilityValue);
     }
 
     private void UpdateSensibilityText(TextMeshProUGUI sensibilityText,float savedSensibility)
