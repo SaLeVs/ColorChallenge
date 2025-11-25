@@ -792,6 +792,7 @@ MonoBehaviour:
   ShowTopMostFoldoutHeaderGroup: 1
   weaponHolder: {fileID: 4676379933829775898}
   weaponListMaster: {fileID: 11400000, guid: 03a295da4bd5f84499270f5e8ed0dfa0, type: 2}
+  playerStateDriver: {fileID: 2992573539656691911}
 --- !u!114 &1681147282631706703
 MonoBehaviour:
   m_ObjectHideFlags: 0
