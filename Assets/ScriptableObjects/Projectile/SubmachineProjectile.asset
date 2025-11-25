@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9b1a6c6672983014e9010ceda558897b, type: 3}
+  m_Name: SubmachineProjectile
+  m_EditorClassIdentifier: 
+  speed: 180
+  damage: 5
+  knockback: 50
+  hitEffectPrefab: {fileID: 686560194651972754, guid: a8129087bf0eb6045a341c938ae28009, type: 3}
+  serverProjectilePrefab: {fileID: 3568795310273165169, guid: 8fa7b6e8d9e9f034e94a03299dc22fc1, type: 3}
+  clientProjectilePrefab: {fileID: 5228278183495094960, guid: 6515a5db23f04604db88383d70b12aea, type: 3}

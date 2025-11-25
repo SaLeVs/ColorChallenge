@@ -67,16 +67,10 @@ public class PistolWeapon : BaseWeapons
     {
         _serverIsShooting = isShooting;
         _aimDirection = aimDirection;
-
         
         if(isShooting && _shootRoutine == null && _currentBullets > 0)
         {
             _shootRoutine = StartCoroutine(ShootCoroutine());
-        }
-        else if (!_serverIsShooting && _shootRoutine != null)
-        {
-            StopCoroutine(_shootRoutine);
-            _shootRoutine = null;
         }
     } 
 
