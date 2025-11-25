@@ -88,6 +88,7 @@ GameObject:
   - component: {fileID: 7113767431040414772}
   - component: {fileID: 1486890050535168323}
   - component: {fileID: 2975396841266832160}
+  - component: {fileID: 4656421095078239929}
   m_Layer: 7
   m_Name: Canvas
   m_TagString: Untagged
@@ -181,6 +182,20 @@ MonoBehaviour:
   m_BlockingMask:
     serializedVersion: 2
     m_Bits: 247
+--- !u!114 &4656421095078239929
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 415797281840474953}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aaad4102382deec4c8d4418af052f8f8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerOptions
+  inputReader: {fileID: 11400000, guid: 9c5f180e0f0ea33459be3ea5021ce389, type: 2}
+  optionsMenuUI: {fileID: 9214638792169783267}
 --- !u!1 &544501742616340478
 GameObject:
   m_ObjectHideFlags: 0
@@ -480,7 +495,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 99622378
+  GlobalObjectIdHash: 589395650
   InScenePlacedSourceGlobalObjectIdHash: 589395650
   DeferredDespawnTick: 0
   Ownership: 1
@@ -1537,7 +1552,7 @@ Transform:
   m_GameObject: {fileID: 5217964138106473134}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 1.4000003, y: 2.5, z: -7}
+  m_LocalPosition: {x: 1.4000003, y: 2.5, z: -2.491263}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3341,5 +3356,10 @@ PrefabInstance:
 --- !u!224 &6700730882301866911 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 3490394604339632163, guid: 023676bf6ef791e44b6e535869f1e52f, type: 3}
+  m_PrefabInstance: {fileID: 7822075640438139836}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &9214638792169783267 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1399882206106440799, guid: 023676bf6ef791e44b6e535869f1e52f, type: 3}
   m_PrefabInstance: {fileID: 7822075640438139836}
   m_PrefabAsset: {fileID: 0}

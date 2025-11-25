@@ -18,7 +18,7 @@ public class OptionsMenu : MonoBehaviour
     private const string _sensibilityKey = "MouseSensibility";
     private const string _aimSensibilityKey = "AimMouseSensibility";
     
-    private void Start()
+    private void OnEnable()
     {
         float savedSensibility = PlayerPrefs.GetFloat(_sensibilityKey, 1f);
         float savedAimSensibility = PlayerPrefs.GetFloat(_aimSensibilityKey, 1f);
