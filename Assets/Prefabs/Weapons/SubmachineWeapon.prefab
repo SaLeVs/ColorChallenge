@@ -200,7 +200,8 @@ PrefabInstance:
       propertyPath: m_Name
       value: SubmachineWeapon
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 5905851027135491541, guid: dc7236c7567a1ea42b90f20caf241f4b, type: 3}
     m_RemovedGameObjects:
     - {fileID: 913592870404815839, guid: dc7236c7567a1ea42b90f20caf241f4b, type: 3}
     - {fileID: 2258383861999055420, guid: dc7236c7567a1ea42b90f20caf241f4b, type: 3}
@@ -212,10 +213,18 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 4075974073511024333}
     m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 6501647926531468508, guid: dc7236c7567a1ea42b90f20caf241f4b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5508327242528585558}
     - targetCorrespondingSourceObject: {fileID: 171821339921764298, guid: dc7236c7567a1ea42b90f20caf241f4b, type: 3}
       insertIndex: -1
       addedObject: {fileID: 3597210525816473950}
   m_SourcePrefab: {fileID: 100100000, guid: dc7236c7567a1ea42b90f20caf241f4b, type: 3}
+--- !u!4 &911958915184757510 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4059464612180031636, guid: dc7236c7567a1ea42b90f20caf241f4b, type: 3}
+  m_PrefabInstance: {fileID: 3815094533102039954}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &1593549902609523953 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2516559405734090595, guid: dc7236c7567a1ea42b90f20caf241f4b, type: 3}
@@ -242,6 +251,29 @@ MonoBehaviour:
   particleSystemComponents:
   - {fileID: 4075974073511024332}
   - {fileID: 718332669878826817}
+--- !u!1 &7983630981892726606 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6501647926531468508, guid: dc7236c7567a1ea42b90f20caf241f4b, type: 3}
+  m_PrefabInstance: {fileID: 3815094533102039954}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &5508327242528585558
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7983630981892726606}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d6602b74b93835849b124d04f1e5491d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SubmachineWeapon
+  ShowTopMostFoldoutHeaderGroup: 1
+  weaponData: {fileID: 11400000, guid: 933411738527c844589e68dffdad4d6f, type: 2}
+  inputReader: {fileID: 11400000, guid: 9c5f180e0f0ea33459be3ea5021ce389, type: 2}
+  firePoint: {fileID: 911958915184757510}
+  muzzleFlash: {fileID: 3932661561260948568}
+  muzzleFlashDuration: 0.4
 --- !u!4 &8625424742201579519 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4846535488340665453, guid: dc7236c7567a1ea42b90f20caf241f4b, type: 3}

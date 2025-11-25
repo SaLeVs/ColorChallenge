@@ -5,7 +5,7 @@ using UnityEngine;
 
 public class SubmachineWeapon : BaseWeapons
 {
-     [SerializeField] private GameObject muzzleFlash;
+    [SerializeField] private GameObject muzzleFlash;
     
     [BetterHeader("Settings")]
     [SerializeField] private float muzzleFlashDuration;
@@ -19,12 +19,7 @@ public class SubmachineWeapon : BaseWeapons
     private bool _serverIsShooting;
     private Vector3 _aimDirection;
     private int _currentColorIndex;
-
-
-    private void OnEnable()
-    {
-        PlayerAimCamera.OnWorldAimOriginChanged += PlayerAimCamera_OnWorldAimOriginChanged;
-    }
+    
     
     private void InputReader_OnShootEvent(bool isShooting)
     {
@@ -34,7 +29,6 @@ public class SubmachineWeapon : BaseWeapons
     private void PlayerAimCamera_OnWorldAimOriginChanged(ulong clientId, Vector3 worldOrigin)
     {
         if (this == null) return;
-        if (!isActiveAndEnabled) return;
         
         if (clientId != OwnerClientId) return;
         
@@ -51,7 +45,6 @@ public class SubmachineWeapon : BaseWeapons
     {
         _timeBetweenShoots = new WaitForSeconds(weaponData.fireRate);
         _muzzleFlashTime =  new WaitForSeconds(muzzleFlashDuration);
-        
         _currentBullets = weaponData.bullets;
         
         if (!IsOwner) return;
@@ -140,11 +133,6 @@ public class SubmachineWeapon : BaseWeapons
         {
             particles.SetParticlesColorByIndex(_currentColorIndex);
         }
-    }
-    
-    private void OnDisable()
-    {
-        PlayerAimCamera.OnWorldAimOriginChanged -= PlayerAimCamera_OnWorldAimOriginChanged;
     }
     
     public override void Uninitialize()

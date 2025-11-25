@@ -39,7 +39,10 @@ public class PlayerAimCamera : NetworkBehaviour
     private void Update()
     {
         if (!IsOwner) return;
-
+        
+        _screenCenterPoint.x = Screen.width / 2f;
+        _screenCenterPoint.y = Screen.height / 2f;
+        
         CalculateAimRay();
         SetAimDirection(_isAiming);
     }
@@ -53,8 +56,10 @@ public class PlayerAimCamera : NetworkBehaviour
         if (Physics.Raycast(_aimRay, out RaycastHit hit, 1000, aimColliderMask))
         {
             _worldAimOrigin = hit.point;
-            OnWorldAimOriginChanged?.Invoke(OwnerClientId, _worldAimOrigin);
         }
+        
+        if (_isAiming)
+            OnWorldAimOriginChanged?.Invoke(OwnerClientId, _worldAimOrigin);
     }
     
     private void SetAimDirection(bool isAiming)
@@ -75,7 +80,6 @@ public class PlayerAimCamera : NetworkBehaviour
         Quaternion targetRotation = Quaternion.Euler(currentEuler.x, targetY, currentEuler.z);
 
         orientation.rotation = Quaternion.Slerp(orientation.rotation, targetRotation, Time.deltaTime * 20f);
-        
     }
     
     public override void OnNetworkDespawn()

@@ -19,12 +19,7 @@ public class PistolWeapon : BaseWeapons
     private bool _serverIsShooting;
     private Vector3 _aimDirection;
     private int _currentColorIndex;
-
-
-    private void OnEnable()
-    {
-        PlayerAimCamera.OnWorldAimOriginChanged += PlayerAimCamera_OnWorldAimOriginChanged;
-    }
+    
     
     private void InputReader_OnShootEvent(bool isShooting)
     {
@@ -34,7 +29,6 @@ public class PistolWeapon : BaseWeapons
     private void PlayerAimCamera_OnWorldAimOriginChanged(ulong clientId, Vector3 worldOrigin)
     {
         if (this == null) return;
-        if (!isActiveAndEnabled) return;
         
         if (clientId != OwnerClientId) return;
         
@@ -51,7 +45,6 @@ public class PistolWeapon : BaseWeapons
     {
         _timeBetweenShoots = new WaitForSeconds(weaponData.fireRate);
         _muzzleFlashTime =  new WaitForSeconds(muzzleFlashDuration);
-        
         _currentBullets = weaponData.bullets;
         
         if (!IsOwner) return;
@@ -142,11 +135,6 @@ public class PistolWeapon : BaseWeapons
         }
     }
     
-    private void OnDisable()
-    {
-        PlayerAimCamera.OnWorldAimOriginChanged -= PlayerAimCamera_OnWorldAimOriginChanged;
-    }
-    
     public override void Uninitialize()
     {
         if (!IsOwner) return;
@@ -160,5 +148,4 @@ public class PistolWeapon : BaseWeapons
         StopCoroutine(_shootRoutine);
         _shootRoutine = null;
     }
-
 }

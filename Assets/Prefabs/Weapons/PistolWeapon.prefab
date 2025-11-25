@@ -96,6 +96,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5905851027135491541, guid: dc7236c7567a1ea42b90f20caf241f4b, type: 3}
+      propertyPath: muzzleFlashDuration
+      value: 0.4
+      objectReference: {fileID: 0}
     - target: {fileID: 6501647926531468508, guid: dc7236c7567a1ea42b90f20caf241f4b, type: 3}
       propertyPath: m_Name
       value: PistolWeapon

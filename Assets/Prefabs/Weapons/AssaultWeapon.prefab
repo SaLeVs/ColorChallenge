@@ -81,6 +81,16 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 2a5d39fc51dacfc40b505689cbfb6edc, type: 3}
+--- !u!198 &479207309315175875 stripped
+ParticleSystem:
+  m_CorrespondingSourceObject: {fileID: 741768862379938629, guid: 2a5d39fc51dacfc40b505689cbfb6edc, type: 3}
+  m_PrefabInstance: {fileID: 931460466400192134}
+  m_PrefabAsset: {fileID: 0}
+--- !u!198 &4021362145344918606 stripped
+ParticleSystem:
+  m_CorrespondingSourceObject: {fileID: 4261401178541585096, guid: 2a5d39fc51dacfc40b505689cbfb6edc, type: 3}
+  m_PrefabInstance: {fileID: 931460466400192134}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &4021362145344918607 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4261401178541585097, guid: 2a5d39fc51dacfc40b505689cbfb6edc, type: 3}
@@ -265,7 +275,8 @@ PrefabInstance:
       propertyPath: m_Name
       value: AssaultWeapon
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 5905851027135491541, guid: dc7236c7567a1ea42b90f20caf241f4b, type: 3}
     m_RemovedGameObjects:
     - {fileID: 913592870404815839, guid: dc7236c7567a1ea42b90f20caf241f4b, type: 3}
     - {fileID: 2258383861999055420, guid: dc7236c7567a1ea42b90f20caf241f4b, type: 3}
@@ -276,11 +287,45 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 2516559405734090595, guid: dc7236c7567a1ea42b90f20caf241f4b, type: 3}
       insertIndex: -1
       addedObject: {fileID: 4021362145344918607}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 6501647926531468508, guid: dc7236c7567a1ea42b90f20caf241f4b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6206979171543240723}
+    - targetCorrespondingSourceObject: {fileID: 171821339921764298, guid: dc7236c7567a1ea42b90f20caf241f4b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2596436640792319285}
   m_SourcePrefab: {fileID: 100100000, guid: dc7236c7567a1ea42b90f20caf241f4b, type: 3}
+--- !u!1 &3051429460079504856 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6501647926531468508, guid: dc7236c7567a1ea42b90f20caf241f4b, type: 3}
+  m_PrefabInstance: {fileID: 8098216202136142084}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &6206979171543240723
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3051429460079504856}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 696ac865033b7604eb2c81ba5693d86a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AssaultWeapon
+  ShowTopMostFoldoutHeaderGroup: 1
+  weaponData: {fileID: 11400000, guid: aeaf443935ac4ca45b4a879146ba4650, type: 2}
+  inputReader: {fileID: 11400000, guid: 9c5f180e0f0ea33459be3ea5021ce389, type: 2}
+  firePoint: {fileID: 5202987103614482832}
+  muzzleFlash: {fileID: 8214787975762742990}
+  muzzleFlashDuration: 0.4
 --- !u!4 &3684224750252320105 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4846535488340665453, guid: dc7236c7567a1ea42b90f20caf241f4b, type: 3}
+  m_PrefabInstance: {fileID: 8098216202136142084}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &5202987103614482832 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4059464612180031636, guid: dc7236c7567a1ea42b90f20caf241f4b, type: 3}
   m_PrefabInstance: {fileID: 8098216202136142084}
   m_PrefabAsset: {fileID: 0}
 --- !u!4 &5948755692991125095 stripped
@@ -288,3 +333,24 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2516559405734090595, guid: dc7236c7567a1ea42b90f20caf241f4b, type: 3}
   m_PrefabInstance: {fileID: 8098216202136142084}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &8214787975762742990 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 171821339921764298, guid: dc7236c7567a1ea42b90f20caf241f4b, type: 3}
+  m_PrefabInstance: {fileID: 8098216202136142084}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &2596436640792319285
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8214787975762742990}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ae213748616e22e4f9006c1237a8e2b7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerParticlesColor
+  playerColorLookUp: {fileID: 11400000, guid: 21cecee86a2fdf84b8a732311f4534a1, type: 2}
+  particleSystemComponents:
+  - {fileID: 4021362145344918606}
+  - {fileID: 479207309315175875}

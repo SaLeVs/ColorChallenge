@@ -9895,7 +9895,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bb81f33630a6c64459a7d54477defe73, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  destroyDelay: 0.075
+  destroyDelay: 0.3
 --- !u!114 &6160712664847746096
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -29,6 +29,8 @@ public class OptionsMenu : MonoBehaviour
         UpdateSensibilityText(sensibilityValueText, savedSensibility);
         UpdateSensibilityText(aimSensibilityValueText, savedAimSensibility);
         
+        SensibilitySlider_OnSensibilityChanged(savedSensibility);
+        AimSensibilitySlider_OnSensibilityChanged(savedAimSensibility);
     }
 
     public void SensibilitySlider_OnSensibilityChanged(float sensibilityValue)
