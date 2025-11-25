@@ -16,7 +16,7 @@ MonoBehaviour:
   weaponName: Assault
   image: {fileID: 21300000, guid: ef28e052eb0cf2b4d83b29a1e058be08, type: 3}
   rarity: 0
-  fireRate: 2
+  fireRate: 0.33
   bullets: 20
   projectileData: {fileID: 11400000, guid: e61d1a248e1b8ec4f87fa37ac4de80fa, type: 2}
-  prefab: {fileID: 5595423176463149665, guid: 76268a198e890064db32d0167c4ef9ff, type: 3}
+  prefab: {fileID: 3051429460079504856, guid: 9180647a45afda747a84c4525f8b05fd, type: 3}

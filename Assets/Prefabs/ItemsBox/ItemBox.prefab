@@ -157,8 +157,8 @@ MonoBehaviour:
   collisionController: {fileID: 8697145818182675082}
   weaponsSelectedsForBox:
   - {fileID: 11400000, guid: 933411738527c844589e68dffdad4d6f, type: 2}
-  - {fileID: 11400000, guid: 933411738527c844589e68dffdad4d6f, type: 2}
-  - {fileID: 11400000, guid: 933411738527c844589e68dffdad4d6f, type: 2}
+  - {fileID: 11400000, guid: ea15fc7ef3c4b1141bc11ef6940ed086, type: 2}
+  - {fileID: 11400000, guid: aeaf443935ac4ca45b4a879146ba4650, type: 2}
 --- !u!1001 &7992491340921871149
 PrefabInstance:
   m_ObjectHideFlags: 0
