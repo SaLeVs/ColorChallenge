@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using UnityEngine;
 
 public class PlayerOptions : MonoBehaviour
@@ -7,31 +8,50 @@ public class PlayerOptions : MonoBehaviour
       [SerializeField] private GameObject optionsMenuUI;
       
       private bool _isMenuActive;
+      
       private void Start()
       {
           inputReader.OnOptionsEvent += InputReader_OnOptionsEvent;
-          
           optionsMenuUI.SetActive(false);
-          SetCursorState(false);
+          
+          StartCoroutine(RegrabCursor());
       }
 
       private void InputReader_OnOptionsEvent(bool isActive)
       {
           _isMenuActive = !optionsMenuUI.activeSelf;
-          
           optionsMenuUI.SetActive(_isMenuActive);
           SetCursorState(_isMenuActive);
       }
-      
+
       private void SetCursorState(bool menuActive)
       {
-          Cursor.visible = menuActive;
-          Cursor.lockState = menuActive ? CursorLockMode.None : CursorLockMode.Locked;
+          if (menuActive)
+          {
+              Cursor.visible = true;
+              Cursor.lockState = CursorLockMode.None;
+          }
+          else
+          {
+              Cursor.visible = false;
+              StartCoroutine(RegrabCursor());
+          }
       }
-    
+
+      private IEnumerator RegrabCursor()
+      {
+          Cursor.lockState = CursorLockMode.None;
+          yield return null; 
+          
+          Cursor.lockState = CursorLockMode.Locked;
+          Cursor.visible = false;
+      }
+
       private void OnDisable()
       {
-          inputReader.OnOptionsEvent -= InputReader_OnOptionsEvent;
-          SetCursorState(false);
+          if (inputReader != null)
+              inputReader.OnOptionsEvent -= InputReader_OnOptionsEvent;
+          
+          StartCoroutine(RegrabCursor());
       }
 }

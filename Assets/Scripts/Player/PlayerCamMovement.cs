@@ -51,9 +51,10 @@ public class PlayerCamMovement : NetworkBehaviour
         _sensitivityY = sensibility;
     }
     
-    private void OptionsMenu_OnAimSensibilityChanged(float obj)
+    private void OptionsMenu_OnAimSensibilityChanged(float aimSensibility)
     {
-        
+        _aimSensitivityX = aimSensibility;
+        _aimSensitivityY = aimSensibility;
     }
     
     private void InputReader_OnCamMovementEvent(Vector2 camMovementInput)

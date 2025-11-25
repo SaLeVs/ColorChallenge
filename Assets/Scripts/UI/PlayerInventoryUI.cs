@@ -20,7 +20,6 @@ public class PlayerInventoryUI : NetworkBehaviour
         if (!IsOwner) return;
         
         bulletsText.SetText(string.Empty);
-        
         playerInventory.OnWeaponChanged += PlayerInventory_OnWeaponChanged;
     }
 
