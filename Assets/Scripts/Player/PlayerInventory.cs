@@ -26,10 +26,6 @@ public class PlayerInventory : NetworkBehaviour
         GameObject weaponInstance = ObjectPoolManager.SpawnObject(_currentWeaponData.prefab, weaponHolder.position, weaponHolder.rotation);
         _currentWeapon = weaponInstance;
         
-        if(weaponInstance.TryGetComponent(out BaseWeapons baseWeapons))
-        {
-            baseWeapons.SetColorIndex(playerStateDriver.colorIndex.Value);
-        }
         
         if (weaponInstance.TryGetComponent(out NetworkObject networkObject))
         {
@@ -49,6 +45,7 @@ public class PlayerInventory : NetworkBehaviour
             
             if (_currentWeapon.TryGetComponent(out BaseWeapons baseWeapons))
             {
+                baseWeapons.SetColorIndex(playerStateDriver.colorIndex.Value);
                 OnWeaponChanged?.Invoke(baseWeapons);
             }
             else
@@ -56,7 +53,6 @@ public class PlayerInventory : NetworkBehaviour
                 OnWeaponChanged?.Invoke(null);
             }
         }
-
     }
     
     private void SetupWeapon(GameObject currentWeapon)

@@ -44,6 +44,7 @@ public class PistolWeapon : BaseWeapons
     public override void SetColorIndex(int colorIndex)
     {
         _currentColorIndex = colorIndex;
+        ApplyMuzzleColor();
     }
     
     public override void Initialize()
@@ -57,11 +58,7 @@ public class PistolWeapon : BaseWeapons
         
         inputReader.OnShootEvent += InputReader_OnShootEvent;
         PlayerAimCamera.OnWorldAimOriginChanged += PlayerAimCamera_OnWorldAimOriginChanged;
-
-        if (muzzleFlash.TryGetComponent(out PlayerParticlesColor particlesColor))
-        {
-            particlesColor.SetParticlesColorByIndex(_currentColorIndex);
-        }
+        ApplyMuzzleColor();
     }
     
 
@@ -115,12 +112,14 @@ public class PistolWeapon : BaseWeapons
         _currentBullets = currentBullets;
         OnAmmoChanged?.Invoke(_currentBullets);
         _aimDirection = aimDirection;
-        SpawnDummyProjectile(currentColorIndex);
+        _currentColorIndex = currentColorIndex;
+        SpawnDummyProjectile();
     }
     
-    private void SpawnDummyProjectile(int colorIndex)
+    private void SpawnDummyProjectile()
     {
-        _currentColorIndex = colorIndex;
+        ApplyMuzzleColor();
+        
         muzzleFlash.SetActive(true);
         _muzzleFlashRoutine ??= StartCoroutine(MuzzleFlashRoutine());
         
@@ -141,6 +140,13 @@ public class PistolWeapon : BaseWeapons
         _muzzleFlashRoutine = null;
     }
 
+    private void ApplyMuzzleColor()
+    {
+        if (muzzleFlash.TryGetComponent(out PlayerParticlesColor particles))
+        {
+            particles.SetParticlesColorByIndex(_currentColorIndex);
+        }
+    }
     
     private void OnDisable()
     {
