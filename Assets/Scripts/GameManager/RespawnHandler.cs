@@ -41,14 +41,7 @@ public class RespawnHandler : NetworkBehaviour
 
     private IEnumerator KillPlayer(PlayerStateDriver player)
     {
-        GameObject playerExplosionInstance = ObjectPoolManager.SpawnObject(explosionEffectPrefab, player.transform.position, Quaternion.identity,
-            ObjectPoolManager.PoolType.GameObjects);
-        
-        if(playerExplosionInstance.TryGetComponent(out PlayerParticlesColor explosionColor))
-        {
-            explosionColor.SetParticlesColorByIndex(player.colorIndex.Value);
-        }
-
+        SpawnExplosionClientRpc(player.transform.position, player.colorIndex.Value);
         yield return new WaitForEndOfFrame();
 
         Destroy(player.gameObject);
@@ -61,6 +54,18 @@ public class RespawnHandler : NetworkBehaviour
         
         NetworkObject playerInstance = Instantiate(playerPrefab, SpawnPoint.GetRandomSpawnPos(), Quaternion.identity);
         playerInstance.SpawnAsPlayerObject(ownerClientId);
+    }
+    
+    [Rpc(SendTo.ClientsAndHost)]
+    private void SpawnExplosionClientRpc(Vector3 position, int colorIndex)
+    {
+        GameObject playerExplosionInstance = ObjectPoolManager.SpawnObject(
+            explosionEffectPrefab, position, Quaternion.identity, ObjectPoolManager.PoolType.GameObjects);
+
+        if(playerExplosionInstance.TryGetComponent(out PlayerParticlesColor explosionColor))
+        {
+            explosionColor.SetParticlesColorByIndex(colorIndex);
+        }
     }
     
 
