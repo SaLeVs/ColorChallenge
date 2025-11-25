@@ -10,6 +10,7 @@ public class PlayerInventory : NetworkBehaviour
     [BetterHeader("References")]
     [SerializeField] private Transform weaponHolder;
     [SerializeField] private WeaponListSO weaponListMaster;
+    [SerializeField] private PlayerStateDriver playerStateDriver;
     
     private GameObject _currentWeapon;
     private WeaponDataSO _currentWeaponData;
@@ -24,6 +25,11 @@ public class PlayerInventory : NetworkBehaviour
         
         GameObject weaponInstance = ObjectPoolManager.SpawnObject(_currentWeaponData.prefab, weaponHolder.position, weaponHolder.rotation);
         _currentWeapon = weaponInstance;
+        
+        if(weaponInstance.TryGetComponent(out BaseWeapons baseWeapons))
+        {
+            baseWeapons.SetColorIndex(playerStateDriver.colorIndex.Value);
+        }
         
         if (weaponInstance.TryGetComponent(out NetworkObject networkObject))
         {

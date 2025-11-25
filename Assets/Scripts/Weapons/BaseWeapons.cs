@@ -16,6 +16,6 @@ public abstract class BaseWeapons : NetworkBehaviour
     
     public abstract void Initialize();
     public abstract void Shoot();
-
+    public abstract void SetColorIndex(int colorIndex);
     public abstract void Uninitialize();
 }

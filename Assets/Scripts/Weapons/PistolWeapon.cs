@@ -18,6 +18,7 @@ public class PistolWeapon : BaseWeapons
     private int _currentBullets;
     private bool _serverIsShooting;
     private Vector3 _aimDirection;
+    private int _currentColorIndex;
 
 
     private void OnEnable()
@@ -98,6 +99,11 @@ public class PistolWeapon : BaseWeapons
         }
     }
 
+    public override void SetColorIndex(int colorIndex)
+    {
+        _currentColorIndex = colorIndex;
+    }
+
     [Rpc(SendTo.ClientsAndHost)]
     private void SpawnDummyProjectileClientRpc(Vector3 aimDirection, int currentBullets)
     {
@@ -111,7 +117,14 @@ public class PistolWeapon : BaseWeapons
     {
         muzzleFlash.SetActive(true);
         _muzzleFlashRoutine ??= StartCoroutine(MuzzleFlashRoutine());
-        ObjectPoolManager.SpawnObject(weaponData.projectileData.clientProjectilePrefab, firePoint.position, Quaternion.LookRotation(_aimDirection, Vector3.up));
+        
+        GameObject projectileInstance = ObjectPoolManager.SpawnObject(weaponData.projectileData.clientProjectilePrefab, 
+           firePoint.position, Quaternion.LookRotation(_aimDirection, Vector3.up));
+
+        if (projectileInstance.TryGetComponent(out PlayerParticlesColor projectileColor))
+        {
+            projectileColor.SetParticlesColorByIndex(_currentColorIndex);
+        }
     }
 
     private IEnumerator MuzzleFlashRoutine()

@@ -1,7 +1,7 @@
 using Unity.Netcode;
 using UnityEngine;
 
-public class PlayerParticlesColor : NetworkBehaviour
+public class PlayerParticlesColor : MonoBehaviour
 {
     [SerializeField] private PlayerColorLookUp playerColorLookUp;
     [SerializeField] private ParticleSystem[] particleSystemComponents;
