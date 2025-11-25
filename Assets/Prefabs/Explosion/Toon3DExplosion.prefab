@@ -9848,7 +9848,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ae213748616e22e4f9006c1237a8e2b7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerExplosionColor
-  ShowTopMostFoldoutHeaderGroup: 1
   playerColorLookUp: {fileID: 11400000, guid: 21cecee86a2fdf84b8a732311f4534a1, type: 2}
   particleSystemComponents:
   - {fileID: 5113126369704716360}

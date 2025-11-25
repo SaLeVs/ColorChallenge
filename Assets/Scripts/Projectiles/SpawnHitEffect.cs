@@ -8,6 +8,8 @@ public class SpawnHitEffect : MonoBehaviour
     [SerializeField] private PlayerParticlesColor playerParticlesColor;
 
     private int _currentColorIndex;
+    
+    
     private void OnEnable()
     {
         collisionController.OnCollisionEvent += BaseCollisionController_OnCollisionEvent;

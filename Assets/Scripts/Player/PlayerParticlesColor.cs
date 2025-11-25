@@ -22,4 +22,9 @@ public class PlayerParticlesColor : MonoBehaviour
             mainParticles.startColor = _particlesColor;
         }
     }
+
+    public void SetColorIndex(int colorIndex)
+    {
+        _currentColorIndex = colorIndex;
+    }
 }

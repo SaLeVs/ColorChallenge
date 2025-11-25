@@ -97,11 +97,9 @@ public class PistolWeapon : BaseWeapons
     {
         _currentBullets--;
         
-        SpawnDummyProjectileClientRpc(_aimDirection, _currentBullets);
+        SpawnDummyProjectileClientRpc(_aimDirection, _currentBullets, _currentColorIndex);
         
         GameObject projectileInstance = ObjectPoolManager.SpawnObject(weaponData.projectileData.serverProjectilePrefab, firePoint.position, Quaternion.LookRotation(_aimDirection, Vector3.up));
-        
-        Debug.Log("Spawn projectile by " + OwnerClientId);
         
         if (projectileInstance.TryGetComponent(out ProjectileDamageOnContact projectileDamage))
         {
@@ -112,16 +110,17 @@ public class PistolWeapon : BaseWeapons
     
 
     [Rpc(SendTo.ClientsAndHost)]
-    private void SpawnDummyProjectileClientRpc(Vector3 aimDirection, int currentBullets)
+    private void SpawnDummyProjectileClientRpc(Vector3 aimDirection, int currentBullets, int currentColorIndex)
     {
         _currentBullets = currentBullets;
         OnAmmoChanged?.Invoke(_currentBullets);
         _aimDirection = aimDirection;
-        SpawnDummyProjectile();
+        SpawnDummyProjectile(currentColorIndex);
     }
     
-    private void SpawnDummyProjectile()
+    private void SpawnDummyProjectile(int colorIndex)
     {
+        _currentColorIndex = colorIndex;
         muzzleFlash.SetActive(true);
         _muzzleFlashRoutine ??= StartCoroutine(MuzzleFlashRoutine());
         
@@ -130,6 +129,7 @@ public class PistolWeapon : BaseWeapons
 
         if (projectileInstance.TryGetComponent(out PlayerParticlesColor projectileColor))
         {
+            projectileColor.SetColorIndex(_currentColorIndex);
             projectileColor.SetParticlesColorByIndex(_currentColorIndex);
         }
     }
