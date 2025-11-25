@@ -40,9 +40,6 @@ public class PlayerAimCamera : NetworkBehaviour
     {
         if (!IsOwner) return;
         
-        _screenCenterPoint.x = Screen.width / 2f;
-        _screenCenterPoint.y = Screen.height / 2f;
-        
         CalculateAimRay();
         SetAimDirection(_isAiming);
     }
