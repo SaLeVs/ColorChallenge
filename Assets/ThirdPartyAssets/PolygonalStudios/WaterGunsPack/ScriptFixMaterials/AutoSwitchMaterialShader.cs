@@ -13,6 +13,7 @@ using System.IO;
 
 namespace PolygonalStudios.MaterialTools
 {
+    #if UnityEditor
     [InitializeOnLoad]
     public static class AutoSwitchMaterialShader
     {
@@ -176,5 +177,7 @@ namespace PolygonalStudios.MaterialTools
             return null;
         }
     }
+#endif
+    
 }
 

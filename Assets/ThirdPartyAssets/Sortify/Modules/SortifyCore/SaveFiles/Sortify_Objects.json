@@ -246,28 +246,54 @@
             "sceneName": "Demonstration"
         },
         {
+            "colors": [],
+            "styles": [],
+            "showComponents": [],
+            "sceneName": "Demonstration_URP"
+        },
+        {
+            "colors": [],
+            "styles": [],
+            "showComponents": [],
+            "sceneName": "VFX_Lab_Stylized Shoot & Hit"
+        },
+        {
+            "colors": [],
+            "styles": [],
+            "showComponents": [],
+            "sceneName": "DemoScene"
+        },
+        {
             "colors": [
                 {
-                    "objID": "Bootstrap_CANVASES_3",
-                    "colorValue": "BFBF40FF"
+                    "objID": "Cutscene_MANAGERS_0",
+                    "colorValue": "BF4040FF"
                 },
                 {
-                    "objID": "Bootstrap_SYSTEMS_0",
-                    "colorValue": "BF4040FF"
+                    "objID": "Cutscene_ENVORIMENT_2",
+                    "colorValue": "40BF40FF"
+                },
+                {
+                    "objID": "Cutscene_CANVAS_30",
+                    "colorValue": "BFBF40FF"
                 }
             ],
             "styles": [
                 {
-                    "objID": "Bootstrap_CANVASES_3",
+                    "objID": "Cutscene_MANAGERS_0",
                     "styleType": 1
                 },
                 {
-                    "objID": "Bootstrap_SYSTEMS_0",
+                    "objID": "Cutscene_ENVORIMENT_2",
+                    "styleType": 1
+                },
+                {
+                    "objID": "Cutscene_CANVAS_30",
                     "styleType": 1
                 }
             ],
             "showComponents": [],
-            "sceneName": "Bootstrap"
+            "sceneName": "Cutscene"
         },
         {
             "colors": [
@@ -302,34 +328,28 @@
             "sceneName": "Game"
         },
         {
-            "colors": [],
-            "styles": [],
-            "showComponents": [],
-            "sceneName": "Demonstration_URP"
-        },
-        {
             "colors": [
                 {
-                    "objID": "Cutscene_MANAGERS_0",
-                    "colorValue": "BF4040FF"
+                    "objID": "Bootstrap_CANVASES_3",
+                    "colorValue": "BFBF40FF"
                 },
                 {
-                    "objID": "Cutscene_ENVORIMENT_2",
-                    "colorValue": "40BF40FF"
+                    "objID": "Bootstrap_SYSTEMS_0",
+                    "colorValue": "BF4040FF"
                 }
             ],
             "styles": [
                 {
-                    "objID": "Cutscene_MANAGERS_0",
+                    "objID": "Bootstrap_CANVASES_3",
                     "styleType": 1
                 },
                 {
-                    "objID": "Cutscene_ENVORIMENT_2",
+                    "objID": "Bootstrap_SYSTEMS_0",
                     "styleType": 1
                 }
             ],
             "showComponents": [],
-            "sceneName": "Cutscene"
+            "sceneName": "Bootstrap"
         }
     ]
 }

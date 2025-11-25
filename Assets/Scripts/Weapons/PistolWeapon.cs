@@ -90,13 +90,12 @@ public class PistolWeapon : BaseWeapons
         
         GameObject projectileInstance = ObjectPoolManager.SpawnObject(weaponData.projectileData.serverProjectilePrefab, firePoint.position, Quaternion.LookRotation(_aimDirection, Vector3.up));
         
+        Debug.Log("Spawn projectile by " + OwnerClientId);
+        
         if (projectileInstance.TryGetComponent(out ProjectileDamageOnContact projectileDamage))
         {
             projectileDamage.SetOwner(OwnerClientId); // maybe make an interface can be good here
         }
-        
-        
-        
     }
 
     [Rpc(SendTo.ClientsAndHost)]
