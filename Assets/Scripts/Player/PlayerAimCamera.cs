@@ -53,10 +53,8 @@ public class PlayerAimCamera : NetworkBehaviour
         if (Physics.Raycast(_aimRay, out RaycastHit hit, 1000, aimColliderMask))
         {
             _worldAimOrigin = hit.point;
-        }
-        
-        if (_isAiming)
             OnWorldAimOriginChanged?.Invoke(OwnerClientId, _worldAimOrigin);
+        }
     }
     
     private void SetAimDirection(bool isAiming)

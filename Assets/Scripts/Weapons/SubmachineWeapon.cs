@@ -10,7 +10,7 @@ public class SubmachineWeapon : BaseWeapons
     [BetterHeader("Settings")]
     [SerializeField] private float muzzleFlashDuration;
     
-    private Coroutine _shootRoutine;
+   private Coroutine _shootRoutine;
     private Coroutine _muzzleFlashRoutine;
     private WaitForSeconds _timeBetweenShoots;
     private WaitForSeconds _muzzleFlashTime;
@@ -21,26 +21,6 @@ public class SubmachineWeapon : BaseWeapons
     private int _currentColorIndex;
     
     
-    private void InputReader_OnShootEvent(bool isShooting)
-    {
-        RequestShootToServerRpc(isShooting, _aimDirection);
-    }
-    
-    private void PlayerAimCamera_OnWorldAimOriginChanged(ulong clientId, Vector3 worldOrigin)
-    {
-        if (this == null) return;
-        
-        if (clientId != OwnerClientId) return;
-        
-        _aimDirection = (worldOrigin - firePoint.position).normalized;
-    }
-    
-    public override void SetColorIndex(int colorIndex)
-    {
-        _currentColorIndex = colorIndex;
-        ApplyMuzzleColor();
-    }
-    
     public override void Initialize()
     {
         _timeBetweenShoots = new WaitForSeconds(weaponData.fireRate);
@@ -49,13 +29,39 @@ public class SubmachineWeapon : BaseWeapons
         
         if (!IsOwner) return;
         
-        inputReader.OnShootEvent += InputReader_OnShootEvent;
         PlayerAimCamera.OnWorldAimOriginChanged += PlayerAimCamera_OnWorldAimOriginChanged;
+        inputReader.OnShootEvent += InputReader_OnShootEvent;
         ApplyMuzzleColor();
     }
     
+    
+    private void PlayerAimCamera_OnWorldAimOriginChanged(ulong clientId, Vector3 worldOrigin)
+    {
+        if (clientId != OwnerClientId) return;
 
+        _aimDirection = (worldOrigin - firePoint.position).normalized;
+        UpdateAimServerRpc(_aimDirection); 
+    }
+    
     [Rpc(SendTo.Server, RequireOwnership = false)]
+    private void UpdateAimServerRpc(Vector3 newAim)
+    {
+        _aimDirection = newAim;
+    }
+    
+    private void InputReader_OnShootEvent(bool isShooting)
+    {
+        RequestShootToServerRpc(isShooting, _aimDirection);
+    }
+    
+    public override void SetColorIndex(int colorIndex)
+    {
+        _currentColorIndex = colorIndex;
+        ApplyMuzzleColor();
+    }
+    
+    
+    [Rpc(SendTo.Server)]
     private void RequestShootToServerRpc(bool isShooting, Vector3 aimDirection)
     {
         _serverIsShooting = isShooting;
@@ -82,7 +88,6 @@ public class SubmachineWeapon : BaseWeapons
         _currentBullets--;
         
         SpawnDummyProjectileClientRpc(_aimDirection, _currentBullets, _currentColorIndex);
-        
         GameObject projectileInstance = ObjectPoolManager.SpawnObject(weaponData.projectileData.serverProjectilePrefab, firePoint.position, Quaternion.LookRotation(_aimDirection, Vector3.up));
         
         if (projectileInstance.TryGetComponent(out ProjectileDamageOnContact projectileDamage))
@@ -100,10 +105,10 @@ public class SubmachineWeapon : BaseWeapons
         OnAmmoChanged?.Invoke(_currentBullets);
         _aimDirection = aimDirection;
         _currentColorIndex = currentColorIndex;
-        SpawnDummyProjectile();
+        SpawnDummyProjectile(aimDirection);
     }
     
-    private void SpawnDummyProjectile()
+    private void SpawnDummyProjectile(Vector3 aimDirection)
     {
         ApplyMuzzleColor();
         
@@ -111,7 +116,7 @@ public class SubmachineWeapon : BaseWeapons
         _muzzleFlashRoutine ??= StartCoroutine(MuzzleFlashRoutine());
         
         GameObject projectileInstance = ObjectPoolManager.SpawnObject(weaponData.projectileData.clientProjectilePrefab, 
-           firePoint.position, Quaternion.LookRotation(_aimDirection, Vector3.up));
+           firePoint.position, Quaternion.LookRotation(aimDirection, Vector3.up));
 
         if (projectileInstance.TryGetComponent(out PlayerParticlesColor projectileColor))
         {
