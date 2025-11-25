@@ -265,6 +265,7 @@ MonoBehaviour:
   collisionController: {fileID: 2019098569686180894}
   projectileData: {fileID: 11400000, guid: 67aae1a1f2495b1428afabe797ac6759, type: 2}
   hitEffectSpawnPoint: {fileID: 1951386342166897052}
+  playerParticlesColor: {fileID: 5430361373081024359}
 --- !u!114 &951484380296579318
 MonoBehaviour:
   m_ObjectHideFlags: 0

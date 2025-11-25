@@ -30,7 +30,22 @@ public class PistolWeapon : BaseWeapons
     {
         RequestShootToServerRpc(isShooting, _aimDirection);
     }
-
+    
+    private void PlayerAimCamera_OnWorldAimOriginChanged(ulong clientId, Vector3 worldOrigin)
+    {
+        if (this == null) return;
+        if (!isActiveAndEnabled) return;
+        
+        if (clientId != OwnerClientId) return;
+        
+        _aimDirection = (worldOrigin - firePoint.position).normalized;
+    }
+    
+    public override void SetColorIndex(int colorIndex)
+    {
+        _currentColorIndex = colorIndex;
+    }
+    
     public override void Initialize()
     {
         _timeBetweenShoots = new WaitForSeconds(weaponData.fireRate);
@@ -42,18 +57,13 @@ public class PistolWeapon : BaseWeapons
         
         inputReader.OnShootEvent += InputReader_OnShootEvent;
         PlayerAimCamera.OnWorldAimOriginChanged += PlayerAimCamera_OnWorldAimOriginChanged;
-    }
 
-    
-    private void PlayerAimCamera_OnWorldAimOriginChanged(ulong clientId, Vector3 worldOrigin)
-    {
-        if (this == null) return;
-        if (!isActiveAndEnabled) return;
-        
-        if (clientId != OwnerClientId) return;
-        
-        _aimDirection = (worldOrigin - firePoint.position).normalized;
+        if (muzzleFlash.TryGetComponent(out PlayerParticlesColor particlesColor))
+        {
+            particlesColor.SetParticlesColorByIndex(_currentColorIndex);
+        }
     }
+    
 
     [Rpc(SendTo.Server, RequireOwnership = false)]
     private void RequestShootToServerRpc(bool isShooting, Vector3 aimDirection)
@@ -99,10 +109,7 @@ public class PistolWeapon : BaseWeapons
         }
     }
 
-    public override void SetColorIndex(int colorIndex)
-    {
-        _currentColorIndex = colorIndex;
-    }
+    
 
     [Rpc(SendTo.ClientsAndHost)]
     private void SpawnDummyProjectileClientRpc(Vector3 aimDirection, int currentBullets)
@@ -146,6 +153,7 @@ public class PistolWeapon : BaseWeapons
         
         inputReader.OnShootEvent -= InputReader_OnShootEvent;
         PlayerAimCamera.OnWorldAimOriginChanged -= PlayerAimCamera_OnWorldAimOriginChanged;
+        _currentColorIndex = 0;
 
         if (_shootRoutine == null) return;
         
