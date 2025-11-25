@@ -30,7 +30,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2399629896827235286, guid: dc7236c7567a1ea42b90f20caf241f4b, type: 3}
       propertyPath: GlobalObjectIdHash
-      value: 1445320278
+      value: 3851498784
       objectReference: {fileID: 0}
     - target: {fileID: 2516559405734090595, guid: dc7236c7567a1ea42b90f20caf241f4b, type: 3}
       propertyPath: m_LocalPosition.x
