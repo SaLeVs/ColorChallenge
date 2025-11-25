@@ -12,11 +12,14 @@ public class PlayerAimCamera : NetworkBehaviour
     [SerializeField] private InputReader inputReader;
     [SerializeField] private LayerMask aimColliderMask;
     [SerializeField] private Transform orientation;
-
+    
+    public bool IsAiming => _isAiming;
+    
     private Vector2 _screenCenterPoint;
     private Ray _aimRay;
     private Vector3 _worldAimOrigin;
     private bool _isAiming;
+    
     
     public override void OnNetworkSpawn()
     {

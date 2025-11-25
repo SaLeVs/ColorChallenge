@@ -4,38 +4,58 @@ using UnityEngine;
 
 public class PlayerCamMovement : NetworkBehaviour
 {
+    [SerializeField] private PlayerAimCamera aimCamera;
     [SerializeField] private InputReader inputReader;
     [SerializeField] private CinemachineVirtualCameraBase cinemachineCamera;
     [SerializeField] private Transform orientation;
     [SerializeField] private int ownerCameraPriority;
     
     [SerializeField] private GameObject cinemachineCameraTarget;
-    [SerializeField] private float sensitivityX = 0.5f;
-    [SerializeField] private float sensitivityY = 0.5f;
     [SerializeField] private float topClamp = 70.0f;
     [SerializeField] private float bottomClamp = -30.0f;
     [SerializeField] private bool lockCameraPosition;
     [SerializeField] private float cameraThreshold;
+
+    private float _sensitivityY = 0.5f;
+    private float _sensitivityX = 0.5f;
+    
+    private float _aimSensitivityY = 0.3f;
+    private float _aimSensitivityX = 0.3f;
     
     private float _yaw;
     private float _pitch;
     
     private Vector2 _camMovementInput;
+    private bool _isAiming;
     
     
     public override void OnNetworkSpawn()
     {
         if (!IsOwner) return;
         
-        
         inputReader.OnCamMovementEvent += InputReader_OnCamMovementEvent;
+        
         _yaw = cinemachineCameraTarget.transform.rotation.eulerAngles.y;
         cinemachineCamera.Priority = ownerCameraPriority;
         
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
+        
+        OptionsMenu.OnSensibilityChanged += OptionsMenu_OnSensibilityChanged;
+        OptionsMenu.OnAimSensibilityChanged += OptionsMenu_OnAimSensibilityChanged;
     }
 
+    private void OptionsMenu_OnSensibilityChanged(float sensibility)
+    {
+        _sensitivityX = sensibility;
+        _sensitivityY = sensibility;
+    }
+    
+    private void OptionsMenu_OnAimSensibilityChanged(float obj)
+    {
+        
+    }
+    
     private void InputReader_OnCamMovementEvent(Vector2 camMovementInput)
     {
        _camMovementInput = camMovementInput;
@@ -47,14 +67,22 @@ public class PlayerCamMovement : NetworkBehaviour
         
         if (_camMovementInput.sqrMagnitude >= cameraThreshold && !lockCameraPosition)
         {
-            _yaw += _camMovementInput.x * sensitivityX;
-            _pitch -= _camMovementInput.y * sensitivityY;
+            if (aimCamera.IsAiming)
+            {
+                _yaw += _camMovementInput.x * _aimSensitivityX;
+                _pitch -= _camMovementInput.y * _aimSensitivityY;
+            }
+            else
+            {
+                _yaw += _camMovementInput.x * _sensitivityX;
+                _pitch -= _camMovementInput.y * _sensitivityY;
+            }
         }
         
-        _yaw = ClampAngle(_yaw, float.MinValue, float.MaxValue);
+        _yaw = ClampAngle(_yaw, float.MinValue, float.MaxValue); 
         _pitch = ClampAngle(_pitch, bottomClamp, topClamp);
         
-         cinemachineCameraTarget.transform.rotation = Quaternion.Euler(_pitch, _yaw, 0.0f);
+        cinemachineCameraTarget.transform.rotation = Quaternion.Euler(_pitch, _yaw, 0.0f);
         
         orientation.rotation = Quaternion.Euler(0f, _yaw, 0f);
     }

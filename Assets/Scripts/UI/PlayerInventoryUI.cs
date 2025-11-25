@@ -19,9 +19,6 @@ public class PlayerInventoryUI : NetworkBehaviour
         
         if (!IsOwner) return;
         
-        weaponImageUI.enabled = true;
-        bulletsText.enabled = true;
-        weaponImageUI.sprite = null;
         bulletsText.SetText(string.Empty);
         
         playerInventory.OnWeaponChanged += PlayerInventory_OnWeaponChanged;
@@ -43,9 +40,12 @@ public class PlayerInventoryUI : NetworkBehaviour
             return;
         }
         
+        weaponImageUI.enabled = true;
         weaponImageUI.sprite = _currentWeapon.WeaponData != null ? _currentWeapon.WeaponData.image : null;
         
+        bulletsText.enabled = true;
         _currentWeapon.OnAmmoChanged += BaseWeapon_OnAmmoChanged;
+        
         BaseWeapon_OnAmmoChanged(_currentWeapon.WeaponData.bullets);
     }
 
