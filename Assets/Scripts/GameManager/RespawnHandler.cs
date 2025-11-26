@@ -4,8 +4,9 @@ using UnityEngine;
 
 public class RespawnHandler : NetworkBehaviour
 {
-    [SerializeField] private NetworkObject playerPrefab;
+    [SerializeField] private PlayerStateDriver playerPrefab;
     [SerializeField] private GameObject explosionEffectPrefab;
+    [SerializeField] private float keptCoinPercentage;
     
     public override void OnNetworkSpawn()
     {
@@ -36,24 +37,28 @@ public class RespawnHandler : NetworkBehaviour
         }
         
         StartCoroutine(KillPlayer(player));
-        StartCoroutine(RespawnPlayer(player.OwnerClientId));
+        
     }
 
     private IEnumerator KillPlayer(PlayerStateDriver player)
     {
         SpawnExplosionClientRpc(player.transform.position, player.colorIndex.Value);
         yield return new WaitForEndOfFrame();
-
+        
+        int keptCoins = (int)(player.collectableWallet.totalCollectables.Value * (keptCoinPercentage / 100f));
         Destroy(player.gameObject);
         
+        StartCoroutine(RespawnPlayer(player.OwnerClientId, keptCoins));
     }
     
-    private IEnumerator RespawnPlayer(ulong ownerClientId)
+    private IEnumerator RespawnPlayer(ulong ownerClientId, int keptCoins)
     {
-        yield return new WaitForSeconds(3f);
+        yield return new WaitForSeconds(2f);
         
-        NetworkObject playerInstance = Instantiate(playerPrefab, SpawnPoint.GetRandomSpawnPos(), Quaternion.identity);
-        playerInstance.SpawnAsPlayerObject(ownerClientId);
+        PlayerStateDriver playerInstance = Instantiate(playerPrefab, SpawnPoint.GetRandomSpawnPos(), Quaternion.identity);
+        
+        playerInstance.NetworkObject.SpawnAsPlayerObject(ownerClientId);
+        playerInstance.collectableWallet.totalCollectables.Value += keptCoins;
     }
     
     [Rpc(SendTo.ClientsAndHost)]
@@ -61,7 +66,7 @@ public class RespawnHandler : NetworkBehaviour
     {
         GameObject playerExplosionInstance = ObjectPoolManager.SpawnObject(
             explosionEffectPrefab, position, Quaternion.identity, ObjectPoolManager.PoolType.GameObjects);
-
+        
         if(playerExplosionInstance.TryGetComponent(out PlayerParticlesColor explosionColor))
         {
             explosionColor.SetParticlesColorByIndex(colorIndex);

@@ -71,5 +71,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RespawnHandler
   ShowTopMostFoldoutHeaderGroup: 1
-  playerPrefab: {fileID: 6173768451066608851, guid: addee310286752e4ab25d6077d9834ed, type: 3}
+  playerPrefab: {fileID: 2992573539656691911, guid: addee310286752e4ab25d6077d9834ed, type: 3}
   explosionEffectPrefab: {fileID: 448162269932703216, guid: b356e43f5bfe7cd4b9f4b98ea5cac89e, type: 3}
+  keptCoinPercentage: 75
