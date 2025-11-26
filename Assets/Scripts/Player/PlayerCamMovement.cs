@@ -28,11 +28,14 @@ public class PlayerCamMovement : NetworkBehaviour
     private Vector2 _camMovementInput;
     private bool _isAiming;
     
+    private const string _sensibilityKey = "MouseSensibility";
+    private const string _aimSensibilityKey = "AimMouseSensibility";
     
     public override void OnNetworkSpawn()
     {
         if (!IsOwner) return;
         
+        ResetSensitivity();
         inputReader.OnCamMovementEvent += InputReader_OnCamMovementEvent;
         
         _yaw = cinemachineCameraTarget.transform.rotation.eulerAngles.y;
@@ -44,7 +47,17 @@ public class PlayerCamMovement : NetworkBehaviour
         OptionsMenu.OnSensibilityChanged += OptionsMenu_OnSensibilityChanged;
         OptionsMenu.OnAimSensibilityChanged += OptionsMenu_OnAimSensibilityChanged;
     }
-
+    
+    
+    private void ResetSensitivity()
+    {
+        _sensitivityX = PlayerPrefs.GetFloat(_sensibilityKey, 1f);
+        _sensitivityY = PlayerPrefs.GetFloat(_sensibilityKey, 1f);
+        
+        _aimSensitivityX = PlayerPrefs.GetFloat(_aimSensibilityKey, 1f);
+        _aimSensitivityY = PlayerPrefs.GetFloat(_aimSensibilityKey, 1f);
+    }
+    
     private void OptionsMenu_OnSensibilityChanged(float sensibility)
     {
         _sensitivityX = sensibility;

@@ -18,19 +18,23 @@ public class OptionsMenu : MonoBehaviour
     private const string _sensibilityKey = "MouseSensibility";
     private const string _aimSensibilityKey = "AimMouseSensibility";
     
+    private float _sensibility;
+    private float _aimSensibility;
+    
+    
     private void OnEnable()
     {
-        float savedSensibility = PlayerPrefs.GetFloat(_sensibilityKey, 1f);
-        float savedAimSensibility = PlayerPrefs.GetFloat(_aimSensibilityKey, 1f);
+        _sensibility = PlayerPrefs.GetFloat(_sensibilityKey, 1f);
+        _aimSensibility = PlayerPrefs.GetFloat(_aimSensibilityKey, 1f);
         
-        sensibilitySlider.value = savedSensibility;
-        aimSensibilitySlider.value = savedAimSensibility;
+        sensibilitySlider.value = _sensibility;
+        aimSensibilitySlider.value = _aimSensibility;
         
-        UpdateSensibilityText(sensibilityValueText, savedSensibility);
-        UpdateSensibilityText(aimSensibilityValueText, savedAimSensibility);
+        UpdateSensibilityText(sensibilityValueText, _sensibility);
+        UpdateSensibilityText(aimSensibilityValueText, _aimSensibility);
         
-        SensibilitySlider_OnSensibilityChanged(savedSensibility);
-        AimSensibilitySlider_OnSensibilityChanged(savedAimSensibility);
+        SensibilitySlider_OnSensibilityChanged(_sensibility);
+        AimSensibilitySlider_OnSensibilityChanged(_aimSensibility);
     }
 
     public void SensibilitySlider_OnSensibilityChanged(float sensibilityValue)
