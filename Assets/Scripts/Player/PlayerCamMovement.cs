@@ -31,6 +31,8 @@ public class PlayerCamMovement : NetworkBehaviour
     private const string _sensibilityKey = "MouseSensibility";
     private const string _aimSensibilityKey = "AimMouseSensibility";
     
+    private const float _sensibilityMultiplier = 0.5f;
+    
     public override void OnNetworkSpawn()
     {
         if (!IsOwner) return;
@@ -83,13 +85,13 @@ public class PlayerCamMovement : NetworkBehaviour
         {
             if (aimCamera.IsAiming)
             {
-                _yaw += _camMovementInput.x * _aimSensitivityX;
-                _pitch -= _camMovementInput.y * _aimSensitivityY;
+                _yaw += _camMovementInput.x * _aimSensitivityX * _sensibilityMultiplier;
+                _pitch -= _camMovementInput.y * _aimSensitivityY * _sensibilityMultiplier;
             }
             else
             {
-                _yaw += _camMovementInput.x * _sensitivityX;
-                _pitch -= _camMovementInput.y * _sensitivityY;
+                _yaw += _camMovementInput.x * _sensitivityX * _sensibilityMultiplier;
+                _pitch -= _camMovementInput.y * _sensitivityY * _sensibilityMultiplier;
             }
         }
         
