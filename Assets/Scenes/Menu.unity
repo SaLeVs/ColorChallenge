@@ -19973,17 +19973,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 303082545}
   m_CullTransparentMesh: 1
---- !u!114 &303334596 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 4871582928924839005, guid: 8617134faeeb649178be9a5135649f84, type: 3}
-  m_PrefabInstance: {fileID: 58155013}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1001 &303774220
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -32207,7 +32196,7 @@ MonoBehaviour:
   m_ActiveFontFeatures: 6e72656b
   m_enableExtraPadding: 1
   checkPaddingRequired: 0
-  m_isRichText: 1
+  m_isRichText: 0
   m_EmojiFallbackSupport: 1
   m_parseCtrlCharacters: 1
   m_isOrthographic: 1
@@ -40619,7 +40608,6 @@ GameObject:
   - component: {fileID: 605033848}
   - component: {fileID: 605033847}
   - component: {fileID: 605033846}
-  - component: {fileID: 605033850}
   - component: {fileID: 605033851}
   m_Layer: 5
   m_Name: MenusCanvas
@@ -40715,18 +40703,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
---- !u!114 &605033850
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 605033845}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c609affe5b0a826419e644848b279a90, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::MenuSessionController
 --- !u!114 &605033851
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -40739,10 +40715,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a9b75c440244aba4bab38085feb1c4d0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MainMenu
-  onlineButton: {fileID: 2002333799}
-  lanButton: {fileID: 1999200329}
-  optionsButton: {fileID: 1649006523}
-  creditsButton: {fileID: 303334596}
   mainMenu: {fileID: 1217879685}
   onlineMenu: {fileID: 1727414105}
   lanMenu: {fileID: 2067653246}
@@ -47342,9 +47314,9 @@ MonoBehaviour:
   JoiningSession:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 605033850}
-        m_TargetAssemblyTypeName: MenuSessionController, Assembly-CSharp
-        m_MethodName: OnSessionStart
+      - m_Target: {fileID: 1727414109}
+        m_TargetAssemblyTypeName: OnlineMenu, Assembly-CSharp
+        m_MethodName: CreateSession
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -111567,17 +111539,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 63012788670634449, guid: 1f5f0205c74747e4b9a1ec4e80778b5b, type: 3}
   m_PrefabInstance: {fileID: 1648804550}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1649006523 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 4871582928924839005, guid: 8617134faeeb649178be9a5135649f84, type: 3}
-  m_PrefabInstance: {fileID: 1555083805}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1001 &1651441384
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -116463,6 +116424,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1727414106}
   - component: {fileID: 1727414108}
+  - component: {fileID: 1727414109}
   m_Layer: 5
   m_Name: OnlineSytem
   m_TagString: Untagged
@@ -116502,6 +116464,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1727414105}
   m_CullTransparentMesh: 1
+--- !u!114 &1727414109
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1727414105}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e80db85d4b01c334d9829afed90aa6b4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::OnlineMenu
 --- !u!1001 &1728030394
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -121701,14 +121675,14 @@ MonoBehaviour:
   m_VerticalScrollbarEventHandler: {fileID: 0}
   m_LayoutGroup: {fileID: 0}
   m_ScrollSensitivity: 1
-  m_ContentType: 0
+  m_ContentType: 4
   m_InputType: 0
   m_AsteriskChar: 42
-  m_KeyboardType: 0
+  m_KeyboardType: 1
   m_LineType: 0
   m_HideMobileInput: 0
   m_HideSoftKeyboard: 0
-  m_CharacterValidation: 0
+  m_CharacterValidation: 4
   m_RegexValue: 
   m_GlobalPointSize: 14
   m_CharacterLimit: 0
@@ -121743,7 +121717,7 @@ MonoBehaviour:
   m_CaretBlinkRate: 0.85
   m_CaretWidth: 1
   m_ReadOnly: 0
-  m_RichText: 1
+  m_RichText: 0
   m_GlobalFontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_OnFocusSelectAll: 1
   m_ResetOnDeActivation: 1
@@ -137497,17 +137471,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5538112328456404598, guid: 9d4510337c088de45a9007734d5bd7e9, type: 3}
   m_PrefabInstance: {fileID: 1999181213}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1999200329 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 4871582928924839005, guid: 8617134faeeb649178be9a5135649f84, type: 3}
-  m_PrefabInstance: {fileID: 65362097}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1001 &2000329328
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -138051,17 +138014,6 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 7474141742100322980, guid: 6cf43647e4797452ca8e8cc5521e6bec, type: 3}
   m_PrefabInstance: {fileID: 2001610650}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &2002333799 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 4871582928924839005, guid: 8617134faeeb649178be9a5135649f84, type: 3}
-  m_PrefabInstance: {fileID: 84800948}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1001 &2002986239
 PrefabInstance:
   m_ObjectHideFlags: 0

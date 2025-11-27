@@ -4,11 +4,6 @@ using UnityEngine.UI;
 
 public class MainMenu : MonoBehaviour
 {
-    [SerializeField] private Button onlineButton;
-    [SerializeField] private Button lanButton;
-    [SerializeField] private Button optionsButton;
-    [SerializeField] private Button creditsButton;
-    
     [SerializeField] private GameObject mainMenu;
     [SerializeField] private GameObject onlineMenu;
     [SerializeField] private GameObject lanMenu;

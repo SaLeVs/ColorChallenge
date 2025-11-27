@@ -2,15 +2,13 @@ using UnityEngine;
 
 public class OnlineMenu : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    public async void CreateSession()
     {
-        
+        await HostSingleton.Instance.GameManager.StartHostAsync();
     }
 
-    // Update is called once per frame
-    void Update()
+    public async void OnSessionJoin()
     {
-        
+        await ClientSingleton.Instance.GameManager.StartClientAsync();
     }
 }
