@@ -9,12 +9,12 @@ public class GameManager : NetworkBehaviour
     public override void OnNetworkSpawn()
     {
         if (!IsServer) return;
-        
-        NetworkManager.Singleton.OnClientConnectedCallback += OnClientConnected;
-        
+
+        HostSingleton.Instance.GameManager.NetworkServer.OnPlayerSpawned += OnClientConnected;
+
     }
 
-    private void OnClientConnected(ulong clientId)
+    private void OnClientConnected()
     {
         if (!IsServer) return;
 
@@ -36,7 +36,7 @@ public class GameManager : NetworkBehaviour
     public override void OnNetworkDespawn()
     {
         if (NetworkManager.Singleton != null)
-            NetworkManager.Singleton.OnClientConnectedCallback -= OnClientConnected;
+            HostSingleton.Instance.GameManager.NetworkServer.OnPlayerSpawned -= OnClientConnected;
     }
     
 }

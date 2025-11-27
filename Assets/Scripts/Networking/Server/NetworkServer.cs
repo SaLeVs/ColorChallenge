@@ -13,7 +13,8 @@ public class NetworkServer : IDisposable
 
     public Action<UserData> OnUserJoined;
     public Action<UserData> OnUserLeft;
-
+    
+    public Action OnPlayerSpawned;
     public event Action<string> OnClientLeft;
 
     private Dictionary<ulong, string> clientIdToAuth = new Dictionary<ulong, string>();
@@ -80,7 +81,7 @@ public class NetworkServer : IDisposable
         
         _networkManager.SceneManager.OnLoadComplete += SceneManager_OnLoadComplete;
         
-        SceneManager.LoadScene(GameSceneName, LoadSceneMode.Single);
+        _networkManager.SceneManager.LoadScene(GameSceneName, LoadSceneMode.Single);
     }
 
     private void SceneManager_OnLoadComplete(ulong clientId, string sceneName, LoadSceneMode loadSceneMode)
@@ -88,7 +89,7 @@ public class NetworkServer : IDisposable
         Debug.Log($"Init spawn player for client {clientId} in scene {sceneName}");
         if (sceneName != "Game") return;
         
-        Debug.Log("Spawn player");
+        OnPlayerSpawned?.Invoke();
         _ = SpawnPlayerDelayed(clientId);
     }
 

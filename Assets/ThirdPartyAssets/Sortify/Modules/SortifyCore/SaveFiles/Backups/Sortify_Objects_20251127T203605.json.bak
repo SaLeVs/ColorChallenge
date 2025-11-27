@@ -314,30 +314,6 @@
         {
             "colors": [
                 {
-                    "objID": "Bootstrap_CANVASES_3",
-                    "colorValue": "BFBF40FF"
-                },
-                {
-                    "objID": "Bootstrap_SYSTEMS_0",
-                    "colorValue": "BF4040FF"
-                }
-            ],
-            "styles": [
-                {
-                    "objID": "Bootstrap_CANVASES_3",
-                    "styleType": 1
-                },
-                {
-                    "objID": "Bootstrap_SYSTEMS_0",
-                    "styleType": 1
-                }
-            ],
-            "showComponents": [],
-            "sceneName": "Bootstrap"
-        },
-        {
-            "colors": [
-                {
                     "objID": "NetBootstrap_CANVASES_3",
                     "colorValue": "BFBF40FF"
                 },
@@ -358,6 +334,30 @@
             ],
             "showComponents": [],
             "sceneName": "NetBootstrap"
+        },
+        {
+            "colors": [
+                {
+                    "objID": "Bootstrap_CANVASES_3",
+                    "colorValue": "BFBF40FF"
+                },
+                {
+                    "objID": "Bootstrap_SYSTEMS_0",
+                    "colorValue": "BF4040FF"
+                }
+            ],
+            "styles": [
+                {
+                    "objID": "Bootstrap_CANVASES_3",
+                    "styleType": 1
+                },
+                {
+                    "objID": "Bootstrap_SYSTEMS_0",
+                    "styleType": 1
+                }
+            ],
+            "showComponents": [],
+            "sceneName": "Bootstrap"
         }
     ]
 }
