@@ -68,5 +68,22 @@ namespace Unity.Multiplayer.Widgets
                 WidgetConfiguration = WidgetConfiguration,
             };
         }
+        
+        public async void OnEnterSessionButtonClicked()
+        {
+            if (m_SelectedSessionInfo == null) return;
+            
+            try
+            {
+                m_EnterSessionButton.interactable = false;
+                var data = GetSessionData();
+                await SessionManager.Instance.EnterSession(data);
+            }
+            catch (Exception e)
+            {
+                Debug.LogError(e);
+                m_EnterSessionButton.interactable = true;
+            }
+        }
     }
 }
