@@ -30,7 +30,7 @@ public class ClientGameManager : IDisposable
         return false;
     }
     
-    public async Task StartClientAsync()
+    public Task StartClientAsync()
     {
         UserData userData = new UserData
         {
@@ -42,6 +42,7 @@ public class ClientGameManager : IDisposable
         byte[] payLoadBytes = Encoding.UTF8.GetBytes(payLoad);
         
         NetworkManager.Singleton.NetworkConfig.ConnectionData = payLoadBytes;
+        return Task.CompletedTask;
     }
     
     public void GoToMenu()

@@ -11,9 +11,15 @@ public class HostGameManager : IDisposable
     private const string GameSceneName = "Game";
     public NetworkServer NetworkServer { get; private set; }
     
-    public async Task StartHostAsync()
+    private NetworkObject _playerPrefab;
+
+    public HostGameManager(NetworkObject playerPrefab)
     {
-        NetworkServer = new NetworkServer(NetworkManager.Singleton);
+        _playerPrefab = playerPrefab;
+    }
+    public Task StartHostAsync()
+    {
+        NetworkServer = new NetworkServer(NetworkManager.Singleton, _playerPrefab);
         
         UserData userData = new UserData
         {
@@ -27,6 +33,7 @@ public class HostGameManager : IDisposable
         NetworkManager.Singleton.NetworkConfig.ConnectionData = payLoadBytes;
         
         SceneManager.LoadScene(GameSceneName, LoadSceneMode.Single);
+        return Task.CompletedTask;
     }
 
     public void Dispose()

@@ -452,7 +452,7 @@ MonoBehaviour:
   NetworkConfig:
     ProtocolVersion: 0
     NetworkTransport: {fileID: 889529406}
-    PlayerPrefab: {fileID: 1544591811524114930, guid: addee310286752e4ab25d6077d9834ed, type: 3}
+    PlayerPrefab: {fileID: 0}
     Prefabs:
       NetworkPrefabsLists:
       - {fileID: 11400000, guid: 1c26e3bca3f53674c894d2941ae320bd, type: 2}
@@ -540,6 +540,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ApplicationController
   clientPrefab: {fileID: 451340472223838872, guid: f03096f294ca8974c9cddf39474cad24, type: 3}
   hostPrefab: {fileID: 5220991009121553134, guid: 204cc71133bace94888cc52e2d3b7eb6, type: 3}
+  playerPrefab: {fileID: 6173768451066608851, guid: addee310286752e4ab25d6077d9834ed, type: 3}
 --- !u!1 &1532373655
 GameObject:
   m_ObjectHideFlags: 0

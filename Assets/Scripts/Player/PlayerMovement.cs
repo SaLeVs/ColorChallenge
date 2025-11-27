@@ -22,7 +22,7 @@ public class PlayerMovement : NetworkBehaviour
     
     private bool _canMove;
     private bool _lastGroundedState;
-    private PlayerStateData _playerStateData;
+    private PlayerStateData _playerStateData;   
     private PlayerContext _playerContext;
     
 

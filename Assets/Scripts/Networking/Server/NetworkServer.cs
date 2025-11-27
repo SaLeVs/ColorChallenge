@@ -8,6 +8,7 @@ using UnityEngine;
 public class NetworkServer : IDisposable
 {
     private NetworkManager _networkManager;
+    private NetworkObject _playerPrefab;
 
     public Action<UserData> OnUserJoined;
     public Action<UserData> OnUserLeft;
@@ -18,9 +19,10 @@ public class NetworkServer : IDisposable
     private Dictionary<string, UserData> authIdToUserData = new Dictionary<string, UserData>();
     private Dictionary<string, int> playerIdToColorIndex = new Dictionary<string, int>();
 
-    public NetworkServer(NetworkManager networkManager)
+    public NetworkServer(NetworkManager networkManager, NetworkObject playerPrefab)
     {
         _networkManager = networkManager;
+        _playerPrefab = playerPrefab;
         networkManager.ConnectionApprovalCallback += NetworkManager_ApprovalCheck;
         networkManager.OnServerStarted += NetworkManager_OnServerStarted;
     }
@@ -51,17 +53,20 @@ public class NetworkServer : IDisposable
         OnUserJoined?.Invoke(userData);
         
         response.Approved = true;
-        response.Position = SpawnPoint.GetRandomSpawnPos();
-        response.Rotation = Quaternion.identity;
-        response.CreatePlayerObject = true;
+        response.CreatePlayerObject = false;
+        _ = SpawnPlayerDelayed(request.ClientNetworkId);
     }
 
-    // private async Task SpawnPlayerDelayed(ulong clientId)
-    // {
-    //     await Task.Delay(1000);
-    //     NetworkObject playerInstance = GameObject.Instantiate(_playerPrefab, SpawnPoint.GetRandomSpawnPos(), Quaternion.identity);
-    //     playerInstance.SpawnAsPlayerObject(clientId);
-    // }
+     private async Task SpawnPlayerDelayed(ulong clientId)
+     {
+         await Task.Delay(100);
+
+         var position = SpawnPoint.GetRandomSpawnPos();
+         var rotation = Quaternion.identity;
+
+         NetworkObject playerInstance = GameObject.Instantiate(_playerPrefab, position, rotation);
+         playerInstance.SpawnAsPlayerObject(clientId);
+     }
 
     private void NetworkManager_OnServerStarted()
     {
