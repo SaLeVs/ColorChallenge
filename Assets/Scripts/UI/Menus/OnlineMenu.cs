@@ -8,7 +8,6 @@ public class OnlineMenu : MonoBehaviour
     
     public async void CreateSession()
     {
-        await SessionManager.Instance.CreateSession(SessionAction.Host);
         await HostSingleton.Instance.GameManager.StartHostAsync();
     }
 

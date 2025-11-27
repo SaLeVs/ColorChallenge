@@ -8,7 +8,7 @@ using UnityEngine.SceneManagement;
 
 public class HostGameManager : IDisposable
 {
-    private const string GameSceneName = "Game";
+    
     public NetworkServer NetworkServer { get; private set; }
     
     private NetworkObject _playerPrefab;
@@ -32,7 +32,6 @@ public class HostGameManager : IDisposable
         
         NetworkManager.Singleton.NetworkConfig.ConnectionData = payLoadBytes;
         
-        SceneManager.LoadScene(GameSceneName, LoadSceneMode.Single);
         return Task.CompletedTask;
     }
 

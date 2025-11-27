@@ -4,6 +4,7 @@ using System.Threading.Tasks;
 using Unity.Netcode;
 using Unity.Netcode.Transports.UTP;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class NetworkServer : IDisposable
 {
@@ -19,8 +20,11 @@ public class NetworkServer : IDisposable
     private Dictionary<string, UserData> authIdToUserData = new Dictionary<string, UserData>();
     private Dictionary<string, int> playerIdToColorIndex = new Dictionary<string, int>();
 
+    private const string GameSceneName = "Game";
+    
     public NetworkServer(NetworkManager networkManager, NetworkObject playerPrefab)
     {
+        Debug.Log("Constructor network manager");
         _networkManager = networkManager;
         _playerPrefab = playerPrefab;
         networkManager.ConnectionApprovalCallback += NetworkManager_ApprovalCheck;
@@ -52,26 +56,40 @@ public class NetworkServer : IDisposable
         
         OnUserJoined?.Invoke(userData);
         
-        response.Approved = true;
         response.CreatePlayerObject = false;
-        _ = SpawnPlayerDelayed(request.ClientNetworkId);
+        response.Approved = true;
     }
 
      private async Task SpawnPlayerDelayed(ulong clientId)
      {
          await Task.Delay(100);
 
-         var position = SpawnPoint.GetRandomSpawnPos();
-         var rotation = Quaternion.identity;
+         Vector3 position = SpawnPoint.GetRandomSpawnPos();
 
-         NetworkObject playerInstance = GameObject.Instantiate(_playerPrefab, position, rotation);
+         NetworkObject playerInstance = GameObject.Instantiate(_playerPrefab, position, Quaternion.identity);
          playerInstance.SpawnAsPlayerObject(clientId);
      }
 
     private void NetworkManager_OnServerStarted()
     {
-        _networkManager.OnClientDisconnectCallback += NetworkManager_OnClientDisconnectCallback; 
+        Debug.Log("Server started");
+        _networkManager.OnClientDisconnectCallback += NetworkManager_OnClientDisconnectCallback;
         
+        _networkManager.SceneManager.VerifySceneBeforeLoading = VerifySceneBeforeLoading;
+        _networkManager.SceneManager.SetClientSynchronizationMode(LoadSceneMode.Single);
+        
+        _networkManager.SceneManager.OnLoadComplete += SceneManager_OnLoadComplete;
+        
+        SceneManager.LoadScene(GameSceneName, LoadSceneMode.Single);
+    }
+
+    private void SceneManager_OnLoadComplete(ulong clientId, string sceneName, LoadSceneMode loadSceneMode)
+    {
+        Debug.Log($"Init spawn player for client {clientId} in scene {sceneName}");
+        if (sceneName != "Game") return;
+        
+        Debug.Log("Spawn player");
+        _ = SpawnPlayerDelayed(clientId);
     }
 
     private void NetworkManager_OnClientDisconnectCallback(ulong clientId)
@@ -98,18 +116,32 @@ public class NetworkServer : IDisposable
         }
         return null;
      }
+     
+     private bool VerifySceneBeforeLoading(int sceneIndex, string sceneName, LoadSceneMode loadSceneMode)
+     {
+         if (loadSceneMode == LoadSceneMode.Additive)
+             return false;
+
+         return true;
+     }
 
     public void Dispose()
     {
-        if(_networkManager != null) { return; }
+        if(_networkManager == null) { return; }
 
         _networkManager.ConnectionApprovalCallback -= NetworkManager_ApprovalCheck;
         _networkManager.OnClientDisconnectCallback -= NetworkManager_OnClientDisconnectCallback;
         _networkManager.OnServerStarted -= NetworkManager_OnServerStarted;
         
+        if(_networkManager.SceneManager != null)
+            _networkManager.SceneManager.OnLoadComplete -= SceneManager_OnLoadComplete;
+        
+        
+        
         if(_networkManager.IsListening)
         {
             _networkManager.Shutdown();
+            _networkManager = null;
         }
     }
 }
