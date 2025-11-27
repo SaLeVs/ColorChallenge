@@ -236,6 +236,26 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 800353462639021072, guid: 27b7614c7e5f44043ad92b216d442299, type: 3}
+      propertyPath: m_RichText
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 800353462639021072, guid: 27b7614c7e5f44043ad92b216d442299, type: 3}
+      propertyPath: m_CaretWidth
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 800353462639021072, guid: 27b7614c7e5f44043ad92b216d442299, type: 3}
+      propertyPath: m_ContentType
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 800353462639021072, guid: 27b7614c7e5f44043ad92b216d442299, type: 3}
+      propertyPath: m_KeyboardType
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 800353462639021072, guid: 27b7614c7e5f44043ad92b216d442299, type: 3}
+      propertyPath: m_CharacterValidation
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 800353462639021072, guid: 27b7614c7e5f44043ad92b216d442299, type: 3}
       propertyPath: m_OnValueChanged.m_PersistentCalls.m_Calls.Array.size
       value: 1
       objectReference: {fileID: 0}
