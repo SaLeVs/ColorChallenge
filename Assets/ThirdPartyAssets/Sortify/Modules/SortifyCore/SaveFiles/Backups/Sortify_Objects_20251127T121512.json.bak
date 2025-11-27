@@ -330,7 +330,7 @@
         {
             "colors": [
                 {
-                    "objID": "Menu_CANVASES_4",
+                    "objID": "Menu_CANVASES_5",
                     "colorValue": "BFBF40FF"
                 },
                 {
@@ -338,13 +338,13 @@
                     "colorValue": "BF4040FF"
                 },
                 {
-                    "objID": "Menu_ENVORIMENT_7",
+                    "objID": "Menu_ENVORIMENT_8",
                     "colorValue": "40BF40FF"
                 }
             ],
             "styles": [
                 {
-                    "objID": "Menu_CANVASES_4",
+                    "objID": "Menu_CANVASES_5",
                     "styleType": 1
                 },
                 {
@@ -352,7 +352,7 @@
                     "styleType": 1
                 },
                 {
-                    "objID": "Menu_ENVORIMENT_7",
+                    "objID": "Menu_ENVORIMENT_8",
                     "styleType": 1
                 }
             ],
