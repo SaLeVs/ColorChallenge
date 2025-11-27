@@ -9,6 +9,8 @@ public class MainMenu : MonoBehaviour
     [SerializeField] private GameObject lanMenu;
     [SerializeField] private GameObject optionsMenu;
     [SerializeField] private GameObject creditsMenu;
+    
+    [SerializeField] private GameObject optionsButton;
 
 
     public void Awake()
@@ -34,8 +36,14 @@ public class MainMenu : MonoBehaviour
     
     public void ShowOptionsMenu()
     {
-        mainMenu.SetActive(false);
         optionsMenu.SetActive(true);
+        optionsButton.SetActive(false);
+    }
+    
+    public void HideOptionsMenu()
+    {
+        optionsButton.SetActive(true);
+        optionsMenu.SetActive(false);   
     }
     
     public void ShowCreditsMenu()
