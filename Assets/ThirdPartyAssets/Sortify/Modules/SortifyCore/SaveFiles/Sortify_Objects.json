@@ -282,38 +282,6 @@
         {
             "colors": [
                 {
-                    "objID": "Menu_CANVASES_5",
-                    "colorValue": "BFBF40FF"
-                },
-                {
-                    "objID": "Menu_MANAGERS_0",
-                    "colorValue": "BF4040FF"
-                },
-                {
-                    "objID": "Menu_ENVORIMENT_8",
-                    "colorValue": "40BF40FF"
-                }
-            ],
-            "styles": [
-                {
-                    "objID": "Menu_CANVASES_5",
-                    "styleType": 1
-                },
-                {
-                    "objID": "Menu_MANAGERS_0",
-                    "styleType": 1
-                },
-                {
-                    "objID": "Menu_ENVORIMENT_8",
-                    "styleType": 1
-                }
-            ],
-            "showComponents": [],
-            "sceneName": "Menu"
-        },
-        {
-            "colors": [
-                {
                     "objID": "NetBootstrap_CANVASES_3",
                     "colorValue": "BFBF40FF"
                 },
@@ -358,6 +326,38 @@
             ],
             "showComponents": [],
             "sceneName": "Bootstrap"
+        },
+        {
+            "colors": [
+                {
+                    "objID": "Menu_CANVASES_5",
+                    "colorValue": "BFBF40FF"
+                },
+                {
+                    "objID": "Menu_MANAGERS_0",
+                    "colorValue": "BF4040FF"
+                },
+                {
+                    "objID": "Menu_ENVORIMENT_8",
+                    "colorValue": "40BF40FF"
+                }
+            ],
+            "styles": [
+                {
+                    "objID": "Menu_CANVASES_5",
+                    "styleType": 1
+                },
+                {
+                    "objID": "Menu_MANAGERS_0",
+                    "styleType": 1
+                },
+                {
+                    "objID": "Menu_ENVORIMENT_8",
+                    "styleType": 1
+                }
+            ],
+            "showComponents": [],
+            "sceneName": "Menu"
         }
     ]
 }
