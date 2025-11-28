@@ -71,6 +71,7 @@ public class LanMenu : MonoBehaviour
         transport.SetConnectionData(_ip, port);
                     
         ClientSingleton.Instance.GameManager.StartClientAsync();
+        NetworkManager.Singleton.StartClient();
         ShowLoadingPanel();
     }
     
