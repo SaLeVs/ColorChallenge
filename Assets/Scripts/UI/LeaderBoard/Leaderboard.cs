@@ -13,15 +13,16 @@ public class Leaderboard : NetworkBehaviour
     [SerializeField] private int victoryScore = 50;
     
     [SerializeField] private GameObject victoryScreen;
-    [SerializeField] private TextMeshProUGUI winnerNameText;
+    [SerializeField] private TextMeshProUGUI winnerText;
     [SerializeField] private TextMeshProUGUI winnerScoreText;
     
     
     private bool _victoryDeclared;
+    private const string TextAnimator = "<incr>";
     
     private NetworkList<LeaderboardEntityState> _leaderboardEntities;
     private List<LeaderboardEntity> _entityDisplays;
-
+    
     private void Awake()
     {
         _leaderboardEntities = new NetworkList<LeaderboardEntityState>();
@@ -185,8 +186,7 @@ public class Leaderboard : NetworkBehaviour
     private void ShowVictoryScreenClientRpc(string winnerName, int score)
     {
         victoryScreen.SetActive(true);
-        winnerNameText.text = winnerName;
-        winnerScoreText.text = score.ToString();
+        winnerText.SetText($" {TextAnimator} {winnerName} wins with {score} points! {TextAnimator}");
     }
     
     public override void OnNetworkDespawn()
