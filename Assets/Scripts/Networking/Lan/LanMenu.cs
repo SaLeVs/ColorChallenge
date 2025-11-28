@@ -1,0 +1,61 @@
+using System;
+using TMPro;
+using Unity.Netcode;
+using Unity.Netcode.Transports.UTP;
+using UnityEngine;
+
+public class LanMenu : MonoBehaviour
+{
+    [SerializeField] private TMP_InputField ipInput;
+    [SerializeField] private TMP_InputField portInput;
+    [SerializeField] private GameObject loadingPanel;
+    [SerializeField] private ushort port;
+    
+    private string _ip;
+    private string _port;
+
+    
+    public void OnChangeIpInputField(string ip)
+    {
+        _ip = ip;
+        Debug.Log($"ip changed to {ip}");
+    }
+
+    public void OnChangePortInputField(string port)
+    {
+        _port = port;
+        Debug.Log($"port changed to {port}");
+    }
+
+    public void StartSessionLan()
+    {
+        UnityTransport transport = NetworkManager.Singleton.GetComponent<UnityTransport>();
+        
+        transport.SetConnectionData("0.0.0.0", port);
+                    
+        HostSingleton.Instance.GameManager.StartHostAsync();
+        NetworkManager.Singleton.StartHost();
+        ShowLoadingPanel();
+    }
+    
+    public void JoinSessionLan()
+    {
+        if (!ushort.TryParse(_port, out ushort portNumber))
+        {
+            Debug.LogError("Port number is not valid!");
+            return;
+        }
+        
+        UnityTransport transport = NetworkManager.Singleton.GetComponent<UnityTransport>();
+        
+        transport.SetConnectionData(_ip, portNumber);
+                    
+        ClientSingleton.Instance.GameManager.StartClientAsync();
+        ShowLoadingPanel();
+    }
+    
+    public void ShowLoadingPanel()
+    {
+        loadingPanel.SetActive(true);
+    }
+}

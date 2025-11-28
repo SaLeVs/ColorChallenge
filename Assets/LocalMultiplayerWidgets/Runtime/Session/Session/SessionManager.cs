@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
+using Unity.Netcode;
+using Unity.Netcode.Transports.UTP;
 using Unity.Services.Multiplayer;
 using UnityEngine;
 
@@ -21,7 +23,7 @@ namespace Unity.Multiplayer.Widgets
         WidgetEventDispatcher m_WidgetEventDispatcher;
 
         ISession m_ActiveSession;
-
+        
         internal ISession ActiveSession
         {
             get => m_ActiveSession;
@@ -105,7 +107,7 @@ namespace Unity.Multiplayer.Widgets
                     // if (WidgetConfigurationManager.Instance.CurrentConfiguration.ListenIpAddress == "")
                     // {
                     //     //Creating
-                    //     UnityTransport transport = NetworkManager.Singleton.GetComponent<UnityTransport>();
+                    //     
                     //     
                     //     Debug.Log($"Creating Connection to: 0.0.0.0:{WidgetConfigurationManager.Instance.CurrentConfiguration.Port}");
                     //     transport.SetConnectionData("0.0.0.0",(ushort)WidgetConfigurationManager.Instance.CurrentConfiguration.Port);
@@ -126,7 +128,7 @@ namespace Unity.Multiplayer.Widgets
                     //     ClientSingleton.Instance.StartClient();
                     //     Loader.LoadClient();
                     // }
-                    // return;
+                    // 
                 }
                 
                 if (enterSessionData.WidgetConfiguration.ConnectionType != ConnectionType.None && enterSessionData.WidgetConfiguration.NetworkHandler != null)
