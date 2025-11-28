@@ -60,11 +60,11 @@ public class LanMenu : MonoBehaviour
     
     public void JoinSessionLan()
     {
-        if (!ushort.TryParse(_port, out ushort portNumber))
-        {
-            Debug.LogError("Port number is not valid!");
-            return;
-        }
+        // if (!ushort.TryParse(_port, out ushort portNumber))
+        // {
+        //     Debug.LogError("Port number is not valid!");
+        //     return;
+        // }
         
         UnityTransport transport = NetworkManager.Singleton.GetComponent<UnityTransport>();
         
