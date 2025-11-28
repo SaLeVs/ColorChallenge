@@ -1,8 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
-using Unity.Netcode;
-using Unity.Netcode.Transports.UTP;
 using Unity.Services.Multiplayer;
 using UnityEngine;
 
@@ -101,35 +99,6 @@ namespace Unity.Multiplayer.Widgets
                 };
                 
                 SetConnection(ref sessionOptions, enterSessionData.WidgetConfiguration);
-                
-                if (enterSessionData.WidgetConfiguration.ConnectionType == ConnectionType.Direct)
-                {
-                    // if (WidgetConfigurationManager.Instance.CurrentConfiguration.ListenIpAddress == "")
-                    // {
-                    //     //Creating
-                    //     
-                    //     
-                    //     Debug.Log($"Creating Connection to: 0.0.0.0:{WidgetConfigurationManager.Instance.CurrentConfiguration.Port}");
-                    //     transport.SetConnectionData("0.0.0.0",(ushort)WidgetConfigurationManager.Instance.CurrentConfiguration.Port);
-                    //
-                    //     HostSingleton.Instance.StartHost();
-                    //     ClientSingleton.Instance.StartClient();
-                    //     NetworkManager.Singleton.StartHost();
-                    // }
-                    // else
-                    // {
-                    //     //Joining
-                    //     string ipv4 = WidgetConfigurationManager.Instance.CurrentConfiguration.ListenIpAddress;
-                    //     UnityTransport transport = NetworkManager.Singleton.GetComponent<UnityTransport>();
-                    //
-                    //     Debug.Log($"Joining: {ipv4}:{WidgetConfigurationManager.Instance.CurrentConfiguration.Port}");
-                    //     transport.SetConnectionData(ipv4, (ushort)WidgetConfigurationManager.Instance.CurrentConfiguration.Port);
-                    //     
-                    //     ClientSingleton.Instance.StartClient();
-                    //     Loader.LoadClient();
-                    // }
-                    // 
-                }
                 
                 if (enterSessionData.WidgetConfiguration.ConnectionType != ConnectionType.None && enterSessionData.WidgetConfiguration.NetworkHandler != null)
                 {
