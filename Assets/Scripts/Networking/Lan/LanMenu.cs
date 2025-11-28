@@ -44,7 +44,7 @@ public class LanMenu : MonoBehaviour
     public void OnChangePortInputField(string portCode)
     {
         _port = portCode;
-        Debug.Log($"port changed to {port}");
+        Debug.Log($"port changed to {_port}");
     }
     
     public void StartSessionLan()
@@ -68,7 +68,7 @@ public class LanMenu : MonoBehaviour
         
         UnityTransport transport = NetworkManager.Singleton.GetComponent<UnityTransport>();
         
-        transport.SetConnectionData(_ip, portNumber);
+        transport.SetConnectionData(_ip, port);
                     
         ClientSingleton.Instance.GameManager.StartClientAsync();
         ShowLoadingPanel();
