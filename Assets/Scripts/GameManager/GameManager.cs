@@ -35,6 +35,8 @@ public class GameManager : NetworkBehaviour
     
     public override void OnNetworkDespawn()
     {
+        if (!IsServer) return;
+        
         if (NetworkManager.Singleton != null)
             HostSingleton.Instance.GameManager.NetworkServer.OnPlayerSpawned -= OnClientConnected;
     }

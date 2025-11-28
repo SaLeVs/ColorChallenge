@@ -52,7 +52,8 @@ public class LanMenu : MonoBehaviour
         UnityTransport transport = NetworkManager.Singleton.GetComponent<UnityTransport>();
         
         transport.SetConnectionData("0.0.0.0", port);
-                    
+        
+        Debug.Log($"Set connection data: port - {_ip}, ip - {port}");
         HostSingleton.Instance.GameManager.StartHostAsync();
         NetworkManager.Singleton.StartHost();
         ShowLoadingPanel();
@@ -69,13 +70,14 @@ public class LanMenu : MonoBehaviour
         UnityTransport transport = NetworkManager.Singleton.GetComponent<UnityTransport>();
         
         transport.SetConnectionData(_ip, port);
-                    
+        Debug.Log($"Set connection data: port - {_ip}, ip - {port}");
+            
         ClientSingleton.Instance.GameManager.StartClientAsync();
         NetworkManager.Singleton.StartClient();
         ShowLoadingPanel();
     }
     
-    public void ShowLoadingPanel()
+    private void ShowLoadingPanel()
     {
         loadingPanel.SetActive(true);
     }
