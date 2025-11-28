@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using TMPro;
 using Unity.Netcode;
 using UnityEngine;
 
@@ -9,6 +10,14 @@ public class Leaderboard : NetworkBehaviour
     [SerializeField] private Transform leaderboardEmptyHolder;
     [SerializeField] private LeaderboardEntity leaderboardEntity;
     [SerializeField] private int entitiesToDisplay = 9;
+    [SerializeField] private int victoryScore = 50;
+    
+    [SerializeField] private GameObject victoryScreen;
+    [SerializeField] private TextMeshProUGUI winnerNameText;
+    [SerializeField] private TextMeshProUGUI winnerScoreText;
+    
+    
+    private bool _victoryDeclared;
     
     private NetworkList<LeaderboardEntityState> _leaderboardEntities;
     private List<LeaderboardEntity> _entityDisplays;
@@ -131,6 +140,11 @@ public class Leaderboard : NetworkBehaviour
             
             return;
         }
+
+        if (newValue >= victoryScore)
+        {
+            DeclareVictoryClientRpc(clientId);
+        }
     }
 
     private void PlayerStateDriver_OnPlayerDespawned(PlayerStateDriver player)
@@ -148,10 +162,35 @@ public class Leaderboard : NetworkBehaviour
         player.collectableWallet.totalCollectables.OnValueChanged -= (oldCoins, newCoins) => 
             PlayerCollectableWallet_OnValueChanged(player.OwnerClientId, newCoins);
     }
+    
+    [Rpc(SendTo.ClientsAndHost)]
+    private void DeclareVictoryClientRpc(ulong clientId)
+    {
+        if (_victoryDeclared) return;
+        
+        _victoryDeclared = true;
+        
+        if (_leaderboardEntities == null || _leaderboardEntities.Count == 0) return;
 
+        foreach (var entry in _leaderboardEntities)
+        {
+            if (entry.ClientId != clientId) continue;
+            
+            ShowVictoryScreenClientRpc(entry.PlayerName.ToString(), entry.Score);
+            return;
+        }
+    }
+    
+    [Rpc(SendTo.ClientsAndHost)]
+    private void ShowVictoryScreenClientRpc(string winnerName, int score)
+    {
+        victoryScreen.SetActive(true);
+        winnerNameText.text = winnerName;
+        winnerScoreText.text = score.ToString();
+    }
+    
     public override void OnNetworkDespawn()
     {
-        
         if (IsClient)
         {
             _leaderboardEntities.OnListChanged -= LeaderBoard_OnLeaderboardEntitiesChanged;
