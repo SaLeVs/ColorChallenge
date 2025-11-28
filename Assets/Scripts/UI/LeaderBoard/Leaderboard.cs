@@ -14,8 +14,6 @@ public class Leaderboard : NetworkBehaviour
     
     [SerializeField] private GameObject victoryScreen;
     [SerializeField] private TextMeshProUGUI winnerText;
-    [SerializeField] private TextMeshProUGUI winnerScoreText;
-    
     
     private bool _victoryDeclared;
     private const string TextAnimator = "<incr>";
@@ -139,13 +137,15 @@ public class Leaderboard : NetworkBehaviour
                 Score = newValue
             };
             
+            if (_leaderboardEntities[i].Score >= victoryScore)
+            {
+                DeclareVictoryClientRpc(clientId);
+            }
+            
             return;
         }
 
-        if (newValue >= victoryScore)
-        {
-            DeclareVictoryClientRpc(clientId);
-        }
+        
     }
 
     private void PlayerStateDriver_OnPlayerDespawned(PlayerStateDriver player)
@@ -177,16 +177,16 @@ public class Leaderboard : NetworkBehaviour
         {
             if (entry.ClientId != clientId) continue;
             
-            ShowVictoryScreenClientRpc(entry.PlayerName.ToString(), entry.Score);
+            ShowVictoryScreenClientRpc(entry.PlayerName.ToString());
             return;
         }
     }
     
     [Rpc(SendTo.ClientsAndHost)]
-    private void ShowVictoryScreenClientRpc(string winnerName, int score)
+    private void ShowVictoryScreenClientRpc(string winnerName)
     {
         victoryScreen.SetActive(true);
-        winnerText.SetText($" {TextAnimator} {winnerName} wins with {score} points! {TextAnimator}");
+        winnerText.SetText($"{TextAnimator} {winnerName} wins with {victoryScore} points! {TextAnimator}");
     }
     
     public override void OnNetworkDespawn()

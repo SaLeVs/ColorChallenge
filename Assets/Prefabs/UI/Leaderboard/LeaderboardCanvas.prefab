@@ -1353,7 +1353,7 @@ Canvas:
   m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 100
   m_TargetDisplay: 0
 --- !u!114 &6611782825362596725
 MonoBehaviour:
@@ -1489,10 +1489,9 @@ MonoBehaviour:
   leaderboardEmptyHolder: {fileID: 495237913741712509}
   leaderboardEntity: {fileID: 3061756451811848562, guid: 160b6bea6df15814195f6fdb39aa825e, type: 3}
   entitiesToDisplay: 9
-  victoryScore: 50
+  victoryScore: 100
   victoryScreen: {fileID: 2821967159615136032}
-  winnerNameText: {fileID: 5638392750674155127}
-  winnerScoreText: {fileID: 0}
+  winnerText: {fileID: 5638392750674155127}
 --- !u!114 &4709692697199577943
 MonoBehaviour:
   m_ObjectHideFlags: 0
