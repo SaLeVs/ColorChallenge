@@ -15,18 +15,38 @@ public class LanMenu : MonoBehaviour
     private string _port;
 
     
+    public void ValidateIP(string text)
+    {
+        string filtered = "";
+
+        foreach (char c in text)
+        {
+            if (char.IsDigit(c))
+            {
+                filtered += c;
+            }
+            else if (c == '.')
+            {
+                filtered += c;
+            }
+        }
+        
+        if (filtered != text)
+            ipInput.text = filtered;
+    }
+    
     public void OnChangeIpInputField(string ip)
     {
         _ip = ip;
         Debug.Log($"ip changed to {ip}");
     }
 
-    public void OnChangePortInputField(string port)
+    public void OnChangePortInputField(string portCode)
     {
-        _port = port;
+        _port = portCode;
         Debug.Log($"port changed to {port}");
     }
-
+    
     public void StartSessionLan()
     {
         UnityTransport transport = NetworkManager.Singleton.GetComponent<UnityTransport>();
