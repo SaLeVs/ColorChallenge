@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: ShakeBehavior
   m_EditorClassIdentifier: 
   tagID: shake
-  baseAmplitude: 1.13
-  baseDelay: 0.1
-  baseWaveSize: 0.45
+  baseAmplitude: 0.51
+  baseDelay: 0.3
+  baseWaveSize: 0.87
