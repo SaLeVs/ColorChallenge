@@ -49,11 +49,16 @@ public class LanMenu : MonoBehaviour
     
     public void StartSessionLan()
     {
+        if (!ushort.TryParse(_port, out ushort portNumber))
+        {
+            Debug.LogError("Port number is not valid!");
+            return;
+        }
+        
         UnityTransport transport = NetworkManager.Singleton.GetComponent<UnityTransport>();
+        transport.SetConnectionData("0.0.0.0", portNumber);
         
-        transport.SetConnectionData("0.0.0.0", port);
-        
-        Debug.Log($"Set connection data: port - 0.0.0.0, ip - {_ip}");
+        Debug.Log($"Set connection data: port - {portNumber}, ip - {_ip}");
         HostSingleton.Instance.GameManager.StartHostAsync();
         NetworkManager.Singleton.StartHost();
         ShowLoadingPanel();
@@ -61,16 +66,16 @@ public class LanMenu : MonoBehaviour
     
     public void JoinSessionLan()
     {
-        // if (!ushort.TryParse(_port, out ushort portNumber))
-        // {
-        //     Debug.LogError("Port number is not valid!");
-        //     return;
-        // }
+        if (!ushort.TryParse(_port, out ushort portNumber))
+        {
+            Debug.LogError("Port number is not valid!");
+            return;
+        }
         
         UnityTransport transport = NetworkManager.Singleton.GetComponent<UnityTransport>();
-        transport.SetConnectionData(_ip, port);
+        transport.SetConnectionData(_ip, portNumber);
         
-        Debug.Log($"Set connection data: port - {port}, ip - {_ip}");
+        Debug.Log($"Set connection data: port - {port}, ip - {portNumber}");
             
         ClientSingleton.Instance.GameManager.StartClientAsync();
         NetworkManager.Singleton.StartClient();
