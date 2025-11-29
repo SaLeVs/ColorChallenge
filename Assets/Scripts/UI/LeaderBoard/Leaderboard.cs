@@ -7,6 +7,8 @@ using UnityEngine;
 
 public class Leaderboard : NetworkBehaviour
 {
+    public static event Action OnWinnerDeclared;
+    
     [SerializeField] private Transform leaderboardEmptyHolder;
     [SerializeField] private LeaderboardEntity leaderboardEntity;
     [SerializeField] private int entitiesToDisplay = 9;
@@ -170,6 +172,7 @@ public class Leaderboard : NetworkBehaviour
         if (_victoryDeclared) return;
         
         _victoryDeclared = true;
+        OnWinnerDeclared?.Invoke();
         
         if (_leaderboardEntities == null || _leaderboardEntities.Count == 0) return;
 

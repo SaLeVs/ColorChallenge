@@ -11,7 +11,7 @@ public class GameManager : NetworkBehaviour
         if (!IsServer) return;
 
         HostSingleton.Instance.GameManager.NetworkServer.OnPlayerSpawned += OnClientConnected;
-
+        Leaderboard.OnWinnerDeclared += Leaderboard_OnWinnerDeclared;
     }
 
     private void OnClientConnected()
@@ -26,7 +26,30 @@ public class GameManager : NetworkBehaviour
         }
         
     }
+    
+    private void StopGame()
+    {
+        if (!IsServer) return;
+        
+        PlayerStateDriver[] players = FindObjectsByType<PlayerStateDriver>(FindObjectsSortMode.None);
+        foreach (var player in players)
+        {
+            if (player == null || player.NetworkObject == null) continue;
 
+            if (player.NetworkObject.IsSpawned)
+            {
+                player.NetworkObject.Despawn(true);
+            }
+            
+            Destroy(player.gameObject);
+        }
+    }
+    
+    private void Leaderboard_OnWinnerDeclared()
+    {
+        StopGame();
+    }
+    
     private void StartGame()
     {
         OnGameStart?.Invoke();
@@ -39,6 +62,8 @@ public class GameManager : NetworkBehaviour
         
         if (NetworkManager.Singleton != null)
             HostSingleton.Instance.GameManager.NetworkServer.OnPlayerSpawned -= OnClientConnected;
+        
+        Leaderboard.OnWinnerDeclared -= Leaderboard_OnWinnerDeclared;
     }
     
 }
