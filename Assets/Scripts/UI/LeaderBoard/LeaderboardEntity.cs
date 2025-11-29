@@ -29,7 +29,7 @@ public class LeaderboardEntity : MonoBehaviour
         } */
        
         UpdateScore(Score);
-        
+        ApplyColor();
     }
     
     public void SetColor(Color color)

@@ -15,6 +15,8 @@ public class PlayerInventoryUI : NetworkBehaviour
     [SerializeField] private Slider dashStaminaSlider;
     [SerializeField] private Image dashStaminaImage;
     
+    [SerializeField] private GameObject ScreenCanvas;
+    
     private BaseWeapons _currentWeapon;
     private Color _playerColor;
     
@@ -23,7 +25,11 @@ public class PlayerInventoryUI : NetworkBehaviour
     {
         bulletsText.enabled = false;
         
-        if (!IsOwner) return;
+        if (!IsOwner)
+        {
+            ScreenCanvas.SetActive(false);
+            return;
+        }
         
         bulletsText.SetText(string.Empty);
         playerInventory.OnWeaponChanged += PlayerInventory_OnWeaponChanged;
