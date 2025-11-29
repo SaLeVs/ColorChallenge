@@ -172,7 +172,7 @@ public class Leaderboard : NetworkBehaviour
         if (_victoryDeclared) return;
         
         _victoryDeclared = true;
-        OnWinnerDeclared?.Invoke();
+        
         
         if (_leaderboardEntities == null || _leaderboardEntities.Count == 0) return;
 
@@ -188,6 +188,7 @@ public class Leaderboard : NetworkBehaviour
     [Rpc(SendTo.ClientsAndHost)]
     private void ShowVictoryScreenClientRpc(string winnerName)
     {
+        OnWinnerDeclared?.Invoke();
         victoryScreen.SetActive(true);
         winnerText.SetText($"{TextAnimator} {winnerName} wins with {victoryScore} points! {TextAnimator}");
     }
