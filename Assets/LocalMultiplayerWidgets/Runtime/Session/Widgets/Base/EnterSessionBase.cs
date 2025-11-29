@@ -33,11 +33,13 @@ namespace Unity.Multiplayer.Widgets
             m_EnterSessionButton ??= GetComponentInChildren<Button>();
             m_EnterSessionButton.onClick.AddListener(EnterSession);
             m_EnterSessionButton.interactable = false;
+            Debug.Log("BUTTON CREATE - Interactable set to false on Awake");
         }
 
         public override void OnServicesInitialized()
         {
             m_EnterSessionButton.interactable = true;
+            Debug.Log("BUTTON CREATE - Interactable set to true on OnServicesInitialized");
         }
 
         protected virtual void OnDestroy()
@@ -49,23 +51,27 @@ namespace Unity.Multiplayer.Widgets
         {
             JoiningSession?.Invoke();
             m_EnterSessionButton.interactable = false;
+            Debug.Log("BUTTON CREATE - Interactable set to false on OnSessionJoining");
         }
 
         public void OnSessionFailedToJoin(SessionException sessionException)
         {
             FailedToJoinSession?.Invoke(sessionException);
             m_EnterSessionButton.interactable = true;
+            Debug.Log("BUTTON CREATE - Interactable set to true on OnSessionFailedToJoin");
         }
 
         public void OnSessionJoined()
         {
             JoinedSession?.Invoke(Session);
             m_EnterSessionButton.interactable = Session == null;
+            Debug.Log($"BUTTON CREATE - Interactable set to {m_EnterSessionButton.interactable} on OnSessionJoined, Session is {(Session == null ? "null" : "not null")}");
         }
 
         public void OnSessionLeft()
         {
             m_EnterSessionButton.interactable = true;
+            Debug.Log("BUTTON CREATE - Interactable set to true on OnSessionLeft");
         }
 
         protected virtual EnterSessionData GetSessionData()

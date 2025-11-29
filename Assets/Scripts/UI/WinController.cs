@@ -13,13 +13,13 @@ public class WinController : NetworkBehaviour
     {
         if (leaveOnlineButton.interactable)
         {
-            leaveOnlineButton.gameObject.SetActive(false);
-            leaveLanButton.gameObject.SetActive(true);
+            leaveOnlineButton.gameObject.SetActive(true);
+            leaveLanButton.gameObject.SetActive(false);
         }
         else
         {
-            leaveLanButton.gameObject.SetActive(false);
-            leaveOnlineButton.gameObject.SetActive(true);
+            leaveLanButton.gameObject.SetActive(true);
+            leaveOnlineButton.gameObject.SetActive(false);
         }
         
         Cursor.lockState = CursorLockMode.None;
@@ -30,7 +30,17 @@ public class WinController : NetworkBehaviour
     {
         if (NetworkManager.Singleton == null) return;
         
+        HostSingleton.Instance.GameManager.NetworkServer.Dispose();
+        ClientSingleton.Instance.GameManager.Dispose();
+        
         NetworkManager.Singleton.Shutdown();
+        
+    }
+    
+    public void LeaveOnlineGame()
+    {
+        HostSingleton.Instance.GameManager.NetworkServer.Dispose();
+        ClientSingleton.Instance.GameManager.Dispose();
     }
     
 }
