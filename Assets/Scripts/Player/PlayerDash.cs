@@ -49,21 +49,33 @@ public class PlayerDash : NetworkBehaviour
         if (_dashCoroutine == null)
             _dashCoroutine = StartCoroutine(ServerDashCoroutine(_dashDirection));
     }
-    
+
     private IEnumerator ServerDashCoroutine(Vector3 dashDirection)
     {
         float timer = 0f;
-        
+        OnDashCooldownChanged?.Invoke(0f);
+
         while (timer < dashDuration)
         {
             timer += Time.fixedDeltaTime;
             _playerContext.rb.AddForce(dashDirection * dashForce, ForceMode.VelocityChange);
             yield return _waitForFixedDeltaTime;
         }
-        
+
         _playerStateData.velocityController.SetMaxSpeed(_originalMaxSpeed);
-        OnDashCooldownChanged?.Invoke(timer);
-        yield return _dashCooldownTimer;
+
+        float t = 0f;
+        
+        while (t < dashCooldown)
+        {
+            t += Time.deltaTime;
+            float normalized = Mathf.Clamp01(t / dashCooldown);
+            OnDashCooldownChanged?.Invoke(normalized);
+            yield return null;
+        }
+
+        OnDashCooldownChanged?.Invoke(1f);
+
         _isCooldownActive = false;
         _dashCoroutine = null;
     }
