@@ -1,9 +1,12 @@
+using System;
 using System.Collections;
 using Unity.Netcode;
 using UnityEngine;
 
 public class PlayerDash : NetworkBehaviour
 {
+    
+    public event Action<float> OnDashCooldownChanged;
     [SerializeField] private float dashForce;
     [SerializeField] private float dashCooldown;
     [SerializeField] private float dashDuration;
@@ -33,7 +36,6 @@ public class PlayerDash : NetworkBehaviour
         if (_isCooldownActive) return;
 
         _originalMaxSpeed = _playerStateData.velocityController.GetMaxSpeed();
-        
         _dashDirection = _playerContext.orientation.forward * movementInput.y + _playerContext.orientation.right * movementInput.x;
         
         
@@ -51,7 +53,7 @@ public class PlayerDash : NetworkBehaviour
     private IEnumerator ServerDashCoroutine(Vector3 dashDirection)
     {
         float timer = 0f;
-
+        
         while (timer < dashDuration)
         {
             timer += Time.fixedDeltaTime;
@@ -60,7 +62,7 @@ public class PlayerDash : NetworkBehaviour
         }
         
         _playerStateData.velocityController.SetMaxSpeed(_originalMaxSpeed);
-
+        OnDashCooldownChanged?.Invoke(timer);
         yield return _dashCooldownTimer;
         _isCooldownActive = false;
         _dashCoroutine = null;
