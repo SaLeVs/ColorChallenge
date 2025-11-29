@@ -38,6 +38,7 @@ public class AssaultWeapon : BaseWeapons
     private void PlayerAimCamera_OnWorldAimOriginChanged(ulong clientId, Vector3 worldOrigin)
     {
         if (clientId != OwnerClientId) return;
+        if (firePoint == null) return;
 
         _aimDirection = (worldOrigin - firePoint.position).normalized;
         UpdateAimServerRpc(_aimDirection); 
@@ -142,15 +143,15 @@ public class AssaultWeapon : BaseWeapons
     
     public override void Uninitialize()
     {
-        if (!IsOwner) return;
-        
         inputReader.OnShootEvent -= InputReader_OnShootEvent;
         PlayerAimCamera.OnWorldAimOriginChanged -= PlayerAimCamera_OnWorldAimOriginChanged;
+        
         _currentColorIndex = 0;
 
-        if (_shootRoutine == null) return;
-        
-        StopCoroutine(_shootRoutine);
-        _shootRoutine = null;
+        if (_shootRoutine != null)
+        {
+            StopCoroutine(_shootRoutine);
+            _shootRoutine = null;
+        }
     }
 }
