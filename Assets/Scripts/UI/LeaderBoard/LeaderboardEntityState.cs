@@ -7,18 +7,21 @@ public struct LeaderboardEntityState : INetworkSerializable, IEquatable<Leaderbo
     public ulong ClientId;
     public FixedString32Bytes PlayerName;
     public int Score;
+    public int ColorIndex;
     
     public void NetworkSerialize<T>(BufferSerializer<T> serializer) where T : IReaderWriter
     {
         serializer.SerializeValue(ref ClientId);
         serializer.SerializeValue(ref PlayerName);
         serializer.SerializeValue(ref Score);
+        serializer.SerializeValue(ref ColorIndex);
     }
 
     public bool Equals(LeaderboardEntityState other)
     {
         return ClientId == other.ClientId && 
                PlayerName.Equals(other.PlayerName) &&
-               Score == other.Score;
+               Score == other.Score &&
+               ColorIndex == other.ColorIndex;
     }
 }

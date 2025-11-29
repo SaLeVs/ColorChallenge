@@ -737,6 +737,7 @@ MonoBehaviour:
   victoryScore: 100
   victoryScreen: {fileID: 0}
   winnerText: {fileID: 0}
+  playerColorLookUp: {fileID: 11400000, guid: 21cecee86a2fdf84b8a732311f4534a1, type: 2}
 --- !u!114 &4709692697199577943
 MonoBehaviour:
   m_ObjectHideFlags: 0

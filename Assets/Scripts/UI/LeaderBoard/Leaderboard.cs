@@ -17,6 +17,8 @@ public class Leaderboard : NetworkBehaviour
     [SerializeField] private GameObject victoryScreen;
     [SerializeField] private TextMeshProUGUI winnerText;
     
+    [SerializeField] private PlayerColorLookUp playerColorLookUp;
+    
     private bool _victoryDeclared;
     private const string TextAnimator = "<incr>";
     
@@ -67,7 +69,8 @@ public class Leaderboard : NetworkBehaviour
                 if (!_entityDisplays.Any(x => x.ClientId == changeEvent.Value.ClientId))
                 {
                     LeaderboardEntity newEntity = Instantiate(leaderboardEntity, leaderboardEmptyHolder);
-                    newEntity.Initialize(changeEvent.Value.ClientId, changeEvent.Value.PlayerName, changeEvent.Value.Score);
+                    Color color = playerColorLookUp != null ? playerColorLookUp.GetColorByIndex(changeEvent.Value.ColorIndex) : Color.white;
+                    newEntity.Initialize(changeEvent.Value.ClientId, changeEvent.Value.PlayerName, changeEvent.Value.Score, color);
                     _entityDisplays.Add(newEntity);
                 }
                 break;
@@ -85,6 +88,12 @@ public class Leaderboard : NetworkBehaviour
                 if (displayToUpdate != null)
                 {
                     displayToUpdate.UpdateScore(changeEvent.Value.Score);
+                    
+                    if (playerColorLookUp != null)
+                    {
+                        var newColor = playerColorLookUp.GetColorByIndex(changeEvent.Value.ColorIndex);
+                        displayToUpdate.SetColor(newColor);
+                    }
                 }
                 break;
                 
@@ -119,7 +128,8 @@ public class Leaderboard : NetworkBehaviour
         {
             ClientId = player.OwnerClientId,
             PlayerName = player.playerName.Value,
-            Score = 0
+            Score = 0,
+            ColorIndex = player.colorIndex.Value
         });
         
         player.collectableWallet.totalCollectables.OnValueChanged += (oldCoins, newCoins) => 
@@ -131,12 +141,13 @@ public class Leaderboard : NetworkBehaviour
         for (int i = 0; i < _leaderboardEntities.Count; i++)
         {
             if (_leaderboardEntities[i].ClientId != clientId) continue;
-
+            
             _leaderboardEntities[i] = new LeaderboardEntityState()
             {
                 ClientId = _leaderboardEntities[i].ClientId,
                 PlayerName = _leaderboardEntities[i].PlayerName,
-                Score = newValue
+                Score = newValue,
+                ColorIndex = _leaderboardEntities[i].ColorIndex
             };
             
             if (_leaderboardEntities[i].Score >= victoryScore)

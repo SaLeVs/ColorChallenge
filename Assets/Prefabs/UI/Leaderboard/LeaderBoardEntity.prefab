@@ -226,3 +226,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LeaderboardEntity
   leaderBoardText: {fileID: 460339721588368940}
+  backgroundImage: {fileID: 5317848616240296726}

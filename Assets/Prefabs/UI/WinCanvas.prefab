@@ -1086,7 +1086,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 4146404477
+  GlobalObjectIdHash: 492960124
   InScenePlacedSourceGlobalObjectIdHash: 0
   DeferredDespawnTick: 0
   Ownership: 1
@@ -1112,8 +1112,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WinController
   ShowTopMostFoldoutHeaderGroup: 1
-  leaveOnlineButton: {fileID: 4466577472085310625}
-  leaveLanButton: {fileID: 7264619206626258105}
+  leaveOnlineButton: {fileID: 4466577472085310627}
+  leaveLanButton: {fileID: 7264619206626258107}
 --- !u!1001 &2831157165805019366
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1248,23 +1248,27 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4871582928924839005, guid: 8617134faeeb649178be9a5135649f84, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4871582928924839005, guid: 8617134faeeb649178be9a5135649f84, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4871582928924839005, guid: 8617134faeeb649178be9a5135649f84, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 135850657396297835}
+    - target: {fileID: 4871582928924839005, guid: 8617134faeeb649178be9a5135649f84, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 4871582928924839005, guid: 8617134faeeb649178be9a5135649f84, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: ShowOnlineMenu
+      value: LeaveLocalPlayer
       objectReference: {fileID: 0}
     - target: {fileID: 4871582928924839005, guid: 8617134faeeb649178be9a5135649f84, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: MainMenu, Assembly-CSharp
+      value: WinController, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 4871582928924839005, guid: 8617134faeeb649178be9a5135649f84, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
@@ -1283,16 +1287,22 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 8617134faeeb649178be9a5135649f84, type: 3}
---- !u!1 &7264619206626258105 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 4871582928924839007, guid: 8617134faeeb649178be9a5135649f84, type: 3}
-  m_PrefabInstance: {fileID: 2831157165805019366}
-  m_PrefabAsset: {fileID: 0}
 --- !u!224 &7264619206626258106 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 4871582928924839004, guid: 8617134faeeb649178be9a5135649f84, type: 3}
   m_PrefabInstance: {fileID: 2831157165805019366}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &7264619206626258107 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4871582928924839005, guid: 8617134faeeb649178be9a5135649f84, type: 3}
+  m_PrefabInstance: {fileID: 2831157165805019366}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &9108299723466617086
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1490,3 +1500,14 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 4871582928924839004, guid: 8617134faeeb649178be9a5135649f84, type: 3}
   m_PrefabInstance: {fileID: 9108299723466617086}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &4466577472085310627 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4871582928924839005, guid: 8617134faeeb649178be9a5135649f84, type: 3}
+  m_PrefabInstance: {fileID: 9108299723466617086}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4466577472085310625}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
