@@ -143,6 +143,8 @@ public class AssaultWeapon : BaseWeapons
     
     public override void Uninitialize()
     {
+        if (!IsOwner) return;
+        
         inputReader.OnShootEvent -= InputReader_OnShootEvent;
         PlayerAimCamera.OnWorldAimOriginChanged -= PlayerAimCamera_OnWorldAimOriginChanged;
         
