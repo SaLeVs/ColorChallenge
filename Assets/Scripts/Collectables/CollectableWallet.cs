@@ -15,4 +15,9 @@ public class CollectableWallet : NetworkBehaviour
         
         totalCollectables.Value += collectedValue;
     }
+    
+    public void SpendCoins(int coins)
+    {
+        totalCollectables.Value -= coins;
+    }
 }
