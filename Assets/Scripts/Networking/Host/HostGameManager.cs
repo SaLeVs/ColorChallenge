@@ -37,6 +37,13 @@ public class HostGameManager : IDisposable
 
     public void Dispose()
     {
+        Shutdown();
+        
+    }
+    
+    
+    private void Shutdown()
+    {
         NetworkServer?.Dispose();
     }
 }

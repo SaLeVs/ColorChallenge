@@ -57,8 +57,9 @@ public class NetworkServer : IDisposable
         
         OnUserJoined?.Invoke(userData);
         
-        response.CreatePlayerObject = false;
         response.Approved = true;
+        response.CreatePlayerObject = false;
+        
     }
 
      private async Task SpawnPlayerDelayed(ulong clientId)
@@ -138,11 +139,9 @@ public class NetworkServer : IDisposable
             _networkManager.SceneManager.OnLoadComplete -= SceneManager_OnLoadComplete;
         
         
-        
         if(_networkManager.IsListening)
         {
             _networkManager.Shutdown();
-            _networkManager = null;
         }
     }
 }

@@ -38,9 +38,5 @@ public class HostSingleton : MonoBehaviour
     {
         GameManager?.Dispose();
     }
-
-    public void StartHost()
-    {
-        throw new System.NotImplementedException();
-    }
+    
 }
