@@ -100,6 +100,8 @@ public class PlayerInventory : NetworkBehaviour
     }
     private void UninitializeWeapon(GameObject currentWeapon)
     {
+        if (currentWeapon == null) return;
+        
         if (currentWeapon.TryGetComponent(out FollowTransform followTransform))
         {
             followTransform.SetTarget(null);
@@ -114,5 +116,25 @@ public class PlayerInventory : NetworkBehaviour
         _currentWeapon = null;
         OnWeaponChanged?.Invoke(null);
     }
+
+
+    public override void OnNetworkDespawn()
+    {
+        if (_currentWeapon != null)
+        {
+            UninitializeWeapon(_currentWeapon); 
+            
+            if (IsServer)
+            {
+                if (_currentWeapon.TryGetComponent(out NetworkObject weaponNetworkObject) && weaponNetworkObject.IsSpawned)
+                {
+                    weaponNetworkObject.Despawn(); 
+                }
+            }
+        }
     
+        _currentWeapon = null;
+        _currentWeaponData = null;
+        
+    }
 }

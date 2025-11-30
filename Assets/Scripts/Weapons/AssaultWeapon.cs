@@ -38,7 +38,6 @@ public class AssaultWeapon : BaseWeapons
     private void PlayerAimCamera_OnWorldAimOriginChanged(ulong clientId, Vector3 worldOrigin)
     {
         if (clientId != OwnerClientId) return;
-        if (firePoint == null) return;
 
         _aimDirection = (worldOrigin - firePoint.position).normalized;
         UpdateAimServerRpc(_aimDirection); 
