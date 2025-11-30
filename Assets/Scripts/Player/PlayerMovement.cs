@@ -30,7 +30,6 @@ public class PlayerMovement : NetworkBehaviour
     public void SetPlayerContext(PlayerContext context) => _playerContext = context;
     
     
-    
     private void FixedUpdate()
     {
         if(!IsOwner) return;

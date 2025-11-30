@@ -6,8 +6,8 @@ using UnityEngine;
 
 public class PlayerStateDriver : NetworkBehaviour
 {
-    public PlayerStateData _playerStateData = new PlayerStateData();
-    private PlayerContext _playerContext = new PlayerContext();
+    public PlayerStateData _playerStateData;
+    private PlayerContext _playerContext;
     
     public static event Action<PlayerStateDriver> OnPlayerSpawned;
     public static event Action<PlayerStateDriver> OnPlayerDespawned;
@@ -52,7 +52,10 @@ public class PlayerStateDriver : NetworkBehaviour
         }
         
         if (!IsSpawned) return;
-
+    
+        _playerContext = new PlayerContext();
+        _playerStateData = new PlayerStateData();
+        
         InitializePlayerContext();
         playerVelocityController.SetPlayerContext(_playerContext);
         
@@ -133,7 +136,7 @@ public class PlayerStateDriver : NetworkBehaviour
         _playerContext.orientation = orientation;
         
         
-        if (!IsOwner) return;
+        if (!IsOwner || _stateMachine == null) return;
         
         _stateMachine.Tick(Time.deltaTime);
         
@@ -147,7 +150,7 @@ public class PlayerStateDriver : NetworkBehaviour
     
      private void FixedUpdate()
     {
-        if (!IsOwner) return;
+        if (!IsSpawned || !IsOwner || _stateMachine == null) return;
         
         _stateMachine.FixedTick(Time.fixedDeltaTime);
         
@@ -166,33 +169,17 @@ public class PlayerStateDriver : NetworkBehaviour
 
     public override void OnNetworkDespawn()
     {
-        Debug.Log("Call OnNetworkDespawn on PlayerStateDriver");
         if (IsServer)
-        {
             OnPlayerDespawned?.Invoke(this);
+
+        if (IsOwner)
+        {
+            inputReader.OnMoveEvent -= PlayerControls_OnMoveEvent;
+            inputReader.OnSprintEvent -= PlayerControls_OnSprintEvent;
+            inputReader.OnJumpEvent -= PlayerControls_OnJumpEvent;
+            inputReader.OnDashEvent -= PlayerControls_OnDashEvent;
+            inputReader.OnAimEvent -= PlayerControls_OnAimEvent;
         }
-        
-        
-        _stateMachine = null;
-        _rootState = null;
-        _lastPath = null;
-        
-        playerMovement.SetStateData(null);
-        playerMovement.SetPlayerContext(null);
-        playerDash.SetPlayerContext(null);
-        playerDash.SetStateData(null);
-        
-        _playerContext = null;
-        _playerStateData = null;
-        Debug.Log("Clean state machine references");
-        
-        if (!IsOwner) return;
-        
-        inputReader.OnMoveEvent -= PlayerControls_OnMoveEvent;
-        inputReader.OnSprintEvent -= PlayerControls_OnSprintEvent;
-        inputReader.OnJumpEvent -= PlayerControls_OnJumpEvent;
-        inputReader.OnDashEvent -= PlayerControls_OnDashEvent;
-        inputReader.OnAimEvent -= PlayerControls_OnAimEvent;
     }
 }
 
