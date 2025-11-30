@@ -1,4 +1,4 @@
-using System;
+using UnityEngine.AI;
 using System.Collections.Generic;
 using Unity.Netcode;
 using UnityEngine;
@@ -6,6 +6,9 @@ using UnityEngine.UI;
 
 public class HealingDrone : NetworkBehaviour
 {
+    [SerializeField] private NavMeshAgent agent;
+    [SerializeField] private Transform[] points;
+    
     [SerializeField] private Image healPowerBar;
     
     [SerializeField] private int maxHealPower = 100;
@@ -13,13 +16,13 @@ public class HealingDrone : NetworkBehaviour
     [SerializeField] private float healRate = 1f;
     [SerializeField] private int coinsPerTick = 1;
     [SerializeField] private int healthPerTick = 5;
-
+    
     private List<PlayerStateDriver> playersInZone = new List<PlayerStateDriver>();
     private NetworkVariable<int> HealPower = new NetworkVariable<int>();
 
     private float _remainingCooldown;
     private float _tickTimer;
-    
+    private int _currentIndexPoint;
     
 
     public override void OnNetworkSpawn()
@@ -34,6 +37,16 @@ public class HealingDrone : NetworkBehaviour
         {
             HealPower.Value = maxHealPower;
         }
+        else
+        {
+            agent.enabled = false;
+            return;
+        }
+
+        if (points.Length == 0)
+            return;
+        
+        SetNewDestination();
     }
 
     
@@ -42,6 +55,23 @@ public class HealingDrone : NetworkBehaviour
         healPowerBar.fillAmount = (float)newHealPower / maxHealPower;
     }
     
+    private void SetNewDestination()
+    {
+        _currentIndexPoint = Random.Range(0, points.Length);
+        agent.SetDestination(points[_currentIndexPoint].position);
+    }
+    
+    private void StopMovement()
+    {
+        agent.isStopped = true;
+    }
+
+    private void ResumeMovement()
+    {
+        agent.isStopped = false;
+    }
+    
+    
     private void OnTriggerEnter(Collider other)
     {
         if(!IsServer) return;
@@ -49,6 +79,11 @@ public class HealingDrone : NetworkBehaviour
         if (!other.attachedRigidbody.TryGetComponent<PlayerStateDriver>(out PlayerStateDriver player)) return;
         
         playersInZone.Add(player);
+        
+        if (playersInZone.Count == 1)
+        {
+            StopMovement();
+        }
         
     }
 
@@ -59,14 +94,25 @@ public class HealingDrone : NetworkBehaviour
         if (!other.attachedRigidbody.TryGetComponent<PlayerStateDriver>(out PlayerStateDriver player)) return;
         
         playersInZone.Remove(player);
-
+        
+        if (playersInZone.Count == 0)
+        {
+            ResumeMovement();
+        }
     }
 
 
     private void Update()
     {
         if(!IsServer) return;
+        
+        if (points.Length == 0) return;
 
+        if (!agent.pathPending && agent.remainingDistance <= agent.stoppingDistance)
+        {
+            SetNewDestination();
+        }
+        
         if (_remainingCooldown > 0f)
         {
             _remainingCooldown -= Time.deltaTime;

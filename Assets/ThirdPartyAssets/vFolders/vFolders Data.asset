@@ -71,6 +71,7 @@ MonoBehaviour:
     - e1993ddb09b34604ca45c92f7736e795
     - 51ebd10f20145d141ac055ce47de7ef1
     - 103d4f1c9b97ff844838c2cec7dc2c2b
+    - fc49e125787a91b4699f14ae87c1ccfd
     values:
     - iconNameOrGuid: Settings Icon
       colorIndex: 1
@@ -294,6 +295,10 @@ MonoBehaviour:
       isColorRecursive: 0
     - iconNameOrGuid: Camera Icon
       colorIndex: 2
+      isIconRecursive: 0
+      isColorRecursive: 0
+    - iconNameOrGuid: 
+      colorIndex: 10
       isIconRecursive: 0
       isColorRecursive: 0
     - iconNameOrGuid: 

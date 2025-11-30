@@ -87,7 +87,6 @@ GameObject:
   - component: {fileID: 939433977675759559}
   - component: {fileID: 7365602251291548060}
   - component: {fileID: 1912478911714095939}
-  - component: {fileID: 6708810441822907348}
   - component: {fileID: 9089765760083935143}
   m_Layer: 12
   m_Name: HealingDrone
@@ -125,7 +124,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 4262400361
+  GlobalObjectIdHash: 1502838964
   InScenePlacedSourceGlobalObjectIdHash: 0
   DeferredDespawnTick: 0
   Ownership: 1
@@ -172,27 +171,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HealingDrone
   ShowTopMostFoldoutHeaderGroup: 1
+  agent: {fileID: 9089765760083935143}
+  points: []
   healPowerBar: {fileID: 5787337237285006844}
   maxHealPower: 50
   healCooldown: 60
   healRate: 1
   coinsPerTick: 1
   healthPerTick: 30
---- !u!114 &6708810441822907348
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5589588577433286391}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f45431b2cbd251047957fb67fed4c812, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::MovingDrone
-  ShowTopMostFoldoutHeaderGroup: 1
-  agent: {fileID: 9089765760083935143}
-  points: []
 --- !u!195 &9089765760083935143
 NavMeshAgent:
   m_ObjectHideFlags: 0

@@ -342,7 +342,7 @@
                     "colorValue": "BF4040FF"
                 },
                 {
-                    "objID": "Game_ENEMYS_28",
+                    "objID": "Game_ENEMYS_22",
                     "colorValue": "4040BFFF"
                 }
             ],
@@ -360,7 +360,7 @@
                     "styleType": 1
                 },
                 {
-                    "objID": "Game_ENEMYS_28",
+                    "objID": "Game_ENEMYS_22",
                     "styleType": 1
                 }
             ],
