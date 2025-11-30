@@ -25,9 +25,15 @@ public class NetworkServer : IDisposable
     
     public NetworkServer(NetworkManager networkManager, NetworkObject playerPrefab)
     {
-        Debug.Log("Constructor network manager");
+        if (NetworkManager.Singleton != null)
+        {
+            NetworkManager.Singleton.ConnectionApprovalCallback = null;
+            NetworkManager.Singleton.OnClientDisconnectCallback -= NetworkManager_OnClientDisconnectCallback;
+        }
+        
         _networkManager = networkManager;
         _playerPrefab = playerPrefab;
+        
         networkManager.ConnectionApprovalCallback += NetworkManager_ApprovalCheck;
         networkManager.OnServerStarted += NetworkManager_OnServerStarted;
     }
@@ -53,6 +59,7 @@ public class NetworkServer : IDisposable
             existingColorIndex = playerIdToColorIndex.Count;
             playerIdToColorIndex.Add(userData.userAuthId, existingColorIndex);
         }
+        
         userData.colorIndex = existingColorIndex;
         
         OnUserJoined?.Invoke(userData);
@@ -74,7 +81,6 @@ public class NetworkServer : IDisposable
 
     private void NetworkManager_OnServerStarted()
     {
-        Debug.Log("Server started");
         _networkManager.OnClientDisconnectCallback += NetworkManager_OnClientDisconnectCallback;
         
         _networkManager.SceneManager.VerifySceneBeforeLoading = VerifySceneBeforeLoading;
@@ -87,7 +93,6 @@ public class NetworkServer : IDisposable
 
     private void SceneManager_OnLoadComplete(ulong clientId, string sceneName, LoadSceneMode loadSceneMode)
     {
-        Debug.Log($"Init spawn player for client {clientId} in scene {sceneName}");
         if (sceneName != "Game") return;
         
         OnPlayerSpawned?.Invoke();
@@ -138,10 +143,16 @@ public class NetworkServer : IDisposable
         if(_networkManager.SceneManager != null)
             _networkManager.SceneManager.OnLoadComplete -= SceneManager_OnLoadComplete;
         
+        clientIdToAuth.Clear();
+        authIdToUserData.Clear();
+        playerIdToColorIndex.Clear();
+        
         
         if(_networkManager.IsListening)
         {
             _networkManager.Shutdown();
         }
+        
+        _networkManager = null;
     }
 }

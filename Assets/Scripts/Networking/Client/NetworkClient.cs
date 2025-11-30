@@ -40,6 +40,7 @@ public class NetworkClient : IDisposable
         if(networkManager != null)
         {
             networkManager.OnClientDisconnectCallback -= NetworkManager_OnClientDisconnectCallback;
+            networkManager = null;
         }
         
     }
