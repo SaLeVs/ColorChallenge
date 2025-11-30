@@ -79,4 +79,13 @@ public class PlayerDash : NetworkBehaviour
         _isCooldownActive = false;
         _dashCoroutine = null;
     }
+
+    public override void OnNetworkDespawn()
+    {
+        if (_dashCoroutine != null)
+        {
+            StopCoroutine(_dashCoroutine);
+            _dashCoroutine = null;
+        }
+    }
 }

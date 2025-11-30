@@ -43,7 +43,6 @@ public class NetworkClient : IDisposable
         {
             Debug.Log("Dispose was called on NetworkClient");
             networkManager.OnClientDisconnectCallback -= NetworkManager_OnClientDisconnectCallback;
-            networkManager = null;
         }
         
     }
