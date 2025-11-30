@@ -177,11 +177,15 @@ public class PlayerStateDriver : NetworkBehaviour
         
         if (!IsOwner) return;
         
-        inputReader.OnMoveEvent += PlayerControls_OnMoveEvent;
-        inputReader.OnSprintEvent += PlayerControls_OnSprintEvent;
-        inputReader.OnJumpEvent += PlayerControls_OnJumpEvent;
-        inputReader.OnDashEvent += PlayerControls_OnDashEvent;
+        inputReader.OnMoveEvent -= PlayerControls_OnMoveEvent;
+        inputReader.OnSprintEvent -= PlayerControls_OnSprintEvent;
+        inputReader.OnJumpEvent -= PlayerControls_OnJumpEvent;
+        inputReader.OnDashEvent -= PlayerControls_OnDashEvent;
         inputReader.OnAimEvent -= PlayerControls_OnAimEvent;
+        
+        _stateMachine = null;
+        _rootState = null;
+        _lastPath = null;
     }
 }
 

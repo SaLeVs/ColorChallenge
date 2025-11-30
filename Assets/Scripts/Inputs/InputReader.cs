@@ -26,6 +26,7 @@ public class InputReader : ScriptableObject, IPlayerActions
             playerControls.Player.SetCallbacks(this);
         }
         
+        
         playerControls.Player.Enable();
     }
 
@@ -109,7 +110,6 @@ public class InputReader : ScriptableObject, IPlayerActions
         if (playerControls != null)
         {
             playerControls.Player.Disable();
-            playerControls.Player.SetCallbacks(null);
         }
     }
 }
