@@ -23,12 +23,11 @@ public class Leaderboard : NetworkBehaviour
     private const string TextAnimator = "<incr>";
     
     private NetworkList<LeaderboardEntityState> _leaderboardEntities;
-    private List<LeaderboardEntity> _entityDisplays;
+    private List<LeaderboardEntity> _entityDisplays = new List<LeaderboardEntity>();
     
     private void Awake()
     {
         _leaderboardEntities = new NetworkList<LeaderboardEntityState>();
-        _entityDisplays = new List<LeaderboardEntity>();
     }
 
     public override void OnNetworkSpawn()
@@ -210,9 +209,14 @@ public class Leaderboard : NetworkBehaviour
         {
             _leaderboardEntities.OnListChanged -= LeaderBoard_OnLeaderboardEntitiesChanged;
         }
-
-        if (!IsServer) return;
         
+        PlayerStateDriver.OnPlayerSpawned -= PlayerStateDriver_OnPlayerSpawned; 
+        PlayerStateDriver.OnPlayerDespawned -= PlayerStateDriver_OnPlayerDespawned;
+    }
+
+    public override void OnDestroy()
+    {
+        _leaderboardEntities.OnListChanged -= LeaderBoard_OnLeaderboardEntitiesChanged;
         PlayerStateDriver.OnPlayerSpawned -= PlayerStateDriver_OnPlayerSpawned; 
         PlayerStateDriver.OnPlayerDespawned -= PlayerStateDriver_OnPlayerDespawned;
     }

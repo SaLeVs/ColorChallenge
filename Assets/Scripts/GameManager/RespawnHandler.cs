@@ -40,8 +40,6 @@ public class RespawnHandler : NetworkBehaviour
     
     private void PlayerStateDriver_OnPlayerDie(PlayerStateDriver player)
     {
-        if (_gameFinished) return;
-        
         if (player.TryGetComponent(out PlayerInventory inventory))
         {
             inventory.RequestRemoveWeaponServerRpc();
@@ -56,21 +54,15 @@ public class RespawnHandler : NetworkBehaviour
         SpawnExplosionClientRpc(player.transform.position, player.colorIndex.Value);
         yield return new WaitForEndOfFrame();
         
-        if (_gameFinished) yield break;
-        
         int keptCoins = (int)(player.collectableWallet.totalCollectables.Value * (keptCoinPercentage / 100f));
         Destroy(player.gameObject);
-        
-        if (_gameFinished) yield break;
         
         StartCoroutine(RespawnPlayer(player.OwnerClientId, keptCoins));
     }
     
     private IEnumerator RespawnPlayer(ulong ownerClientId, int keptCoins)
     {
-        yield return new WaitForSeconds(2f);
-        
-        if (_gameFinished) yield break;
+        yield return new WaitForSeconds(1f);
         
         PlayerStateDriver playerInstance = Instantiate(playerPrefab, SpawnPoint.GetRandomSpawnPos(), Quaternion.identity);
         
@@ -103,5 +95,6 @@ public class RespawnHandler : NetworkBehaviour
         
         PlayerStateDriver.OnPlayerSpawned -= PlayerStateDriver_OnPlayerSpawned;
         PlayerStateDriver.OnPlayerDespawned -= PlayerStateDriver_OnPlayerDespawned;
+        Leaderboard.OnWinnerDeclared -= Leaderboard_OnWinnerDeclared;
     }
 }

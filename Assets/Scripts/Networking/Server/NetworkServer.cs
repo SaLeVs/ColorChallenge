@@ -83,11 +83,7 @@ public class NetworkServer : IDisposable
     {
         _networkManager.OnClientDisconnectCallback += NetworkManager_OnClientDisconnectCallback;
         
-        _networkManager.SceneManager.VerifySceneBeforeLoading = VerifySceneBeforeLoading;
-        _networkManager.SceneManager.SetClientSynchronizationMode(LoadSceneMode.Single);
-        
         _networkManager.SceneManager.OnLoadComplete += SceneManager_OnLoadComplete;
-        
         _networkManager.SceneManager.LoadScene(GameSceneName, LoadSceneMode.Single);
     }
 
@@ -95,8 +91,8 @@ public class NetworkServer : IDisposable
     {
         if (sceneName != "Game") return;
         
-        OnPlayerSpawned?.Invoke();
         _ = SpawnPlayerDelayed(clientId);
+        OnPlayerSpawned?.Invoke();
         Debug.Log("Scene manager reported load complete for Game scene");
     }
 
@@ -125,13 +121,6 @@ public class NetworkServer : IDisposable
         return null;
      }
      
-     private bool VerifySceneBeforeLoading(int sceneIndex, string sceneName, LoadSceneMode loadSceneMode)
-     {
-         if (loadSceneMode == LoadSceneMode.Additive)
-             return false;
-
-         return true;
-     }
 
     public void Dispose()
     {
@@ -153,6 +142,5 @@ public class NetworkServer : IDisposable
             _networkManager.Shutdown();
         }
         
-        _networkManager = null;
     }
 }

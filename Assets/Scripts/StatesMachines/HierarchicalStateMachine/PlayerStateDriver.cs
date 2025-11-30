@@ -43,15 +43,22 @@ public class PlayerStateDriver : NetworkBehaviour
     
     public override void OnNetworkSpawn()
     {
+        Debug.Log($"OnNetworkSpawn invoked for OwnerClientId={OwnerClientId} IsOwner={IsOwner} IsServer={IsServer}");
+        
         if (IsServer)
         {
             UserData userData = HostSingleton.Instance.GameManager.NetworkServer.GetUserDataByClientId(OwnerClientId);
             playerName.Value = userData.userName;
             colorIndex.Value = userData.colorIndex;
             OnPlayerSpawned?.Invoke(this);
+            Debug.Log("Is server OnNetworkSpawn invoked");
         }
+
+        Debug.Log($"Is not owner return {IsOwner}");
         
         if (!IsOwner) return;
+        
+        Debug.Log($"Is owner {IsOwner}");
         
         _playerContext = new PlayerContext();
         _playerStateData = new PlayerStateData();
@@ -100,10 +107,10 @@ public class PlayerStateDriver : NetworkBehaviour
     
     private void UninitializePlayerContext(PlayerContext context)
     {
-        _playerContext.rb = null;
-        _playerContext.orientation = null;
-        _playerContext.groundCheck = null;
-        _playerContext.gfx = null;
+        context.rb = null;
+        context.orientation = null;
+        context.groundCheck = null;
+        context.gfx = null;
     }
     
     
