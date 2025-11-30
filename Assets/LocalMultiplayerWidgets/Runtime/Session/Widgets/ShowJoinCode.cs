@@ -37,12 +37,14 @@ namespace Unity.Multiplayer.Widgets
         {
             m_Text.text = Session?.Code ?? k_NoCode;
             m_CopyCodeButton.interactable = true;
+            Debug.Log($"On Session Joined, join code: {m_Text.text}");
         }
 
         public void OnSessionLeft()
         {
             m_Text.text = k_NoCode;
             m_CopyCodeButton.interactable = false;
+            Debug.Log("On Session Left, cleared join code.");
         }
 
         void CopySessionCodeToClipboard()
