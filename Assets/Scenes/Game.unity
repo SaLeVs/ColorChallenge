@@ -91532,6 +91532,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 495237913741712509, guid: a08c9d28c3de91d4f9d77d991168d9de, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4709692697199577943, guid: a08c9d28c3de91d4f9d77d991168d9de, type: 3}
       propertyPath: GlobalObjectIdHash
       value: 2332124342

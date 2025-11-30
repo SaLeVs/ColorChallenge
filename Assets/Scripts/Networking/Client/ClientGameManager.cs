@@ -54,6 +54,7 @@ public class ClientGameManager : IDisposable
     public void Disconnected()
     {
         _networkClient.Disconnect();
+        Dispose();
     }
     
     public void Dispose()

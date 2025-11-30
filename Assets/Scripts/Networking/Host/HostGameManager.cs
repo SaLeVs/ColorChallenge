@@ -4,6 +4,7 @@ using System.Threading.Tasks;
 using Unity.Netcode;
 using Unity.Services.Authentication;
 using UnityEngine;
+using UnityEngine.Rendering.Universal;
 using UnityEngine.SceneManagement;
 
 public class HostGameManager : IDisposable
@@ -37,13 +38,7 @@ public class HostGameManager : IDisposable
 
     public void Dispose()
     {
-        Shutdown();
-        
-    }
-    
-    
-    private void Shutdown()
-    {
         NetworkServer?.Dispose();
+        Debug.Log("Dipose was called on HostGameManager");
     }
 }

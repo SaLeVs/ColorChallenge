@@ -64,9 +64,8 @@ public class NetworkServer : IDisposable
         
         OnUserJoined?.Invoke(userData);
         
-        response.Approved = true;
         response.CreatePlayerObject = false;
-        
+        response.Approved = true;
     }
 
      private async Task SpawnPlayerDelayed(ulong clientId)
@@ -77,6 +76,7 @@ public class NetworkServer : IDisposable
 
          NetworkObject playerInstance = GameObject.Instantiate(_playerPrefab, position, Quaternion.identity);
          playerInstance.SpawnAsPlayerObject(clientId);
+         Debug.Log($"Player spawned at {position}");
      }
 
     private void NetworkManager_OnServerStarted()
@@ -97,6 +97,7 @@ public class NetworkServer : IDisposable
         
         OnPlayerSpawned?.Invoke();
         _ = SpawnPlayerDelayed(clientId);
+        Debug.Log("Scene manager reported load complete for Game scene");
     }
 
     private void NetworkManager_OnClientDisconnectCallback(ulong clientId)
@@ -134,19 +135,18 @@ public class NetworkServer : IDisposable
 
     public void Dispose()
     {
+        Debug.Log("network manager was null");
+        
         if(_networkManager == null) { return; }
 
+        Debug.Log("Dispose was called on NetworkServer");
+        
         _networkManager.ConnectionApprovalCallback -= NetworkManager_ApprovalCheck;
         _networkManager.OnClientDisconnectCallback -= NetworkManager_OnClientDisconnectCallback;
         _networkManager.OnServerStarted -= NetworkManager_OnServerStarted;
         
         if(_networkManager.SceneManager != null)
             _networkManager.SceneManager.OnLoadComplete -= SceneManager_OnLoadComplete;
-        
-        clientIdToAuth.Clear();
-        authIdToUserData.Clear();
-        playerIdToColorIndex.Clear();
-        
         
         if(_networkManager.IsListening)
         {
