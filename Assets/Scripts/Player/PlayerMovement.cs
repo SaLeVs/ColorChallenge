@@ -32,7 +32,8 @@ public class PlayerMovement : NetworkBehaviour
     
     private void FixedUpdate()
     {
-        if(!IsOwner) return;
+        if(!IsOwner || !IsSpawned) return;
+        if (_playerContext == null || _playerContext.rb == null) return;
         
         Movement(Time.deltaTime);
     }

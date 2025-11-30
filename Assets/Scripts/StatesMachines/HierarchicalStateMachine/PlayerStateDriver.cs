@@ -51,42 +51,62 @@ public class PlayerStateDriver : NetworkBehaviour
             OnPlayerSpawned?.Invoke(this);
         }
         
-        if (!IsSpawned) return;
-    
+        if (!IsOwner) return;
+        
         _playerContext = new PlayerContext();
         _playerStateData = new PlayerStateData();
         
-        InitializePlayerContext();
+        Debug.Log($"[PlayerStateDriver] Created PlayerContext/PlayerStateData for OwnerClientId={OwnerClientId} IsOwner={IsOwner} IsSpawned={IsSpawned}");
+        
+        InitializePlayerContext(_playerContext);
         playerVelocityController.SetPlayerContext(_playerContext);
         
-        InitializePlayerData();
+        InitializePlayerData(_playerStateData);
         playerMovement.SetStateData(_playerStateData);
         playerMovement.SetPlayerContext(_playerContext);
         playerDash.SetPlayerContext(_playerContext);
         playerDash.SetStateData(_playerStateData);
         
-        if (!IsOwner) return;
-
         InitializePlayerStateMachine();
         InitializeInputs();
     }
 
-    private void InitializePlayerData()
+    private void InitializePlayerData(PlayerStateData playerData)
     {
-        _playerStateData.playerMovement = playerMovement;
-        _playerStateData.playerDash = playerDash;
-        _playerStateData.playerJump = playerJump;
-        _playerStateData.groundCheck = groundCheck;
-        _playerStateData.velocityController = playerVelocityController;
+        playerData.playerMovement = playerMovement;
+        playerData.playerDash = playerDash;
+        playerData.playerJump = playerJump;
+        playerData.groundCheck = groundCheck;
+        playerData.velocityController = playerVelocityController;
     }
+    
+    private void UninitializePlayerData(PlayerStateData playerData)
+    {
+        playerData.playerMovement = null;
+        playerData.playerDash = null;
+        playerData.playerJump = null;
+        playerData.groundCheck = null;
+        playerData.velocityController = null;
+    }
+    
 
-    private void InitializePlayerContext()
+    private void InitializePlayerContext(PlayerContext context)
     {
-        _playerContext.rb = rb;
-        _playerContext.orientation = orientation;
-        _playerContext.groundCheck = groundCheck;
-        _playerContext.gfx = gfx;
+        context.rb = rb;
+        context.orientation = orientation;
+        context.groundCheck = groundCheck;
+        context.gfx = gfx;
     }
+    
+    private void UninitializePlayerContext(PlayerContext context)
+    {
+        _playerContext.rb = null;
+        _playerContext.orientation = null;
+        _playerContext.groundCheck = null;
+        _playerContext.gfx = null;
+    }
+    
+    
 
     private void InitializeInputs()
     {
@@ -131,12 +151,9 @@ public class PlayerStateDriver : NetworkBehaviour
     
     private void Update()
     {
-        if (!IsSpawned) return;
+        if (!IsOwner || !IsSpawned ||  _stateMachine == null) return;
         
         _playerContext.orientation = orientation;
-        
-        
-        if (!IsOwner || _stateMachine == null) return;
         
         _stateMachine.Tick(Time.deltaTime);
         
@@ -172,14 +189,20 @@ public class PlayerStateDriver : NetworkBehaviour
         if (IsServer)
             OnPlayerDespawned?.Invoke(this);
 
-        if (IsOwner)
-        {
-            inputReader.OnMoveEvent -= PlayerControls_OnMoveEvent;
-            inputReader.OnSprintEvent -= PlayerControls_OnSprintEvent;
-            inputReader.OnJumpEvent -= PlayerControls_OnJumpEvent;
-            inputReader.OnDashEvent -= PlayerControls_OnDashEvent;
-            inputReader.OnAimEvent -= PlayerControls_OnAimEvent;
-        }
+        if (!IsOwner) return;
+        
+        inputReader.OnMoveEvent -= PlayerControls_OnMoveEvent;
+        inputReader.OnSprintEvent -= PlayerControls_OnSprintEvent;
+        inputReader.OnJumpEvent -= PlayerControls_OnJumpEvent;
+        inputReader.OnDashEvent -= PlayerControls_OnDashEvent;
+        inputReader.OnAimEvent -= PlayerControls_OnAimEvent;
+            
+        UninitializePlayerContext(_playerContext);
+        UninitializePlayerData(_playerStateData);
+        
+        _stateMachine = null;
+        _rootState = null;
+        _lastPath = null;
     }
 }
 
