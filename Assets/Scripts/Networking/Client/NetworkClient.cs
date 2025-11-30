@@ -1,5 +1,6 @@
 using System;
 using Unity.Netcode;
+using UnityEngine;
 using UnityEngine.SceneManagement;
 
 public class NetworkClient : IDisposable
@@ -32,6 +33,7 @@ public class NetworkClient : IDisposable
         if (networkManager.IsConnectedClient)
         {
             networkManager.Shutdown();
+            Debug.Log("Call shutdown on network manager");
         }
     }
 
@@ -39,6 +41,7 @@ public class NetworkClient : IDisposable
     {
         if(networkManager != null)
         {
+            Debug.Log("Dispose was called on NetworkClient");
             networkManager.OnClientDisconnectCallback -= NetworkManager_OnClientDisconnectCallback;
             networkManager = null;
         }

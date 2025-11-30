@@ -53,6 +53,7 @@ public class ClientGameManager : IDisposable
 
     public void Disconnected()
     {
+        Debug.Log("Disconnected");
         _networkClient.Disconnect();
         Dispose();
     }

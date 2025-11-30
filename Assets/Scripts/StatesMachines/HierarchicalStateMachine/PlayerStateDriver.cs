@@ -6,7 +6,7 @@ using UnityEngine;
 
 public class PlayerStateDriver : NetworkBehaviour
 {
-    public PlayerStateData playerStateData = new PlayerStateData();
+    public PlayerStateData _playerStateData = new PlayerStateData();
     private PlayerContext _playerContext = new PlayerContext();
     
     public static event Action<PlayerStateDriver> OnPlayerSpawned;
@@ -48,9 +48,7 @@ public class PlayerStateDriver : NetworkBehaviour
             UserData userData = HostSingleton.Instance.GameManager.NetworkServer.GetUserDataByClientId(OwnerClientId);
             playerName.Value = userData.userName;
             colorIndex.Value = userData.colorIndex;
-            
             OnPlayerSpawned?.Invoke(this);
-            
         }
         
         if (!IsSpawned) return;
@@ -59,10 +57,10 @@ public class PlayerStateDriver : NetworkBehaviour
         playerVelocityController.SetPlayerContext(_playerContext);
         
         InitializePlayerData();
-        playerMovement.SetStateData(playerStateData);
+        playerMovement.SetStateData(_playerStateData);
         playerMovement.SetPlayerContext(_playerContext);
         playerDash.SetPlayerContext(_playerContext);
-        playerDash.SetStateData(playerStateData);
+        playerDash.SetStateData(_playerStateData);
         
         if (!IsOwner) return;
 
@@ -72,11 +70,11 @@ public class PlayerStateDriver : NetworkBehaviour
 
     private void InitializePlayerData()
     {
-        playerStateData.playerMovement = playerMovement;
-        playerStateData.playerDash = playerDash;
-        playerStateData.playerJump = playerJump;
-        playerStateData.groundCheck = groundCheck;
-        playerStateData.velocityController = playerVelocityController;
+        _playerStateData.playerMovement = playerMovement;
+        _playerStateData.playerDash = playerDash;
+        _playerStateData.playerJump = playerJump;
+        _playerStateData.groundCheck = groundCheck;
+        _playerStateData.velocityController = playerVelocityController;
     }
 
     private void InitializePlayerContext()
@@ -95,39 +93,37 @@ public class PlayerStateDriver : NetworkBehaviour
         inputReader.OnDashEvent += PlayerControls_OnDashEvent;
         inputReader.OnAimEvent += PlayerControls_OnAimEvent;
     }
-
     
-
     private void InitializePlayerStateMachine()
     {
-        _rootState = new PlayerRoot(null, playerStateData);
+        _rootState = new PlayerRoot(null, _playerStateData);
         var stateMachineBuilder = new StateMachineBuilder(_rootState);
         _stateMachine = stateMachineBuilder.Build();
     }
     
     private void PlayerControls_OnDashEvent(bool isDashing)
     {
-        playerStateData.isDashing = isDashing; 
+        _playerStateData.isDashing = isDashing; 
     }
 
     private void PlayerControls_OnMoveEvent(Vector2 movementInput)
     {
-        playerStateData.moveInput = movementInput;
+        _playerStateData.moveInput = movementInput;
     }
     
     private void PlayerControls_OnSprintEvent(bool isSprinting)
     {
-        playerStateData.isSprinting = isSprinting;
+        _playerStateData.isSprinting = isSprinting;
     }
     
     private void PlayerControls_OnJumpEvent(bool isJumping)
     {
-        playerStateData.isJumping = isJumping;
+        _playerStateData.isJumping = isJumping;
     }
     
     private void PlayerControls_OnAimEvent(bool isAiming)
     {
-        playerStateData.isAiming = isAiming;
+        _playerStateData.isAiming = isAiming;
     }
     
     private void Update()
@@ -170,10 +166,25 @@ public class PlayerStateDriver : NetworkBehaviour
 
     public override void OnNetworkDespawn()
     {
+        Debug.Log("Call OnNetworkDespawn on PlayerStateDriver");
         if (IsServer)
         {
             OnPlayerDespawned?.Invoke(this);
         }
+        
+        
+        _stateMachine = null;
+        _rootState = null;
+        _lastPath = null;
+        
+        playerMovement.SetStateData(null);
+        playerMovement.SetPlayerContext(null);
+        playerDash.SetPlayerContext(null);
+        playerDash.SetStateData(null);
+        
+        _playerContext = null;
+        _playerStateData = null;
+        Debug.Log("Clean state machine references");
         
         if (!IsOwner) return;
         
@@ -182,10 +193,6 @@ public class PlayerStateDriver : NetworkBehaviour
         inputReader.OnJumpEvent -= PlayerControls_OnJumpEvent;
         inputReader.OnDashEvent -= PlayerControls_OnDashEvent;
         inputReader.OnAimEvent -= PlayerControls_OnAimEvent;
-        
-        _stateMachine = null;
-        _rootState = null;
-        _lastPath = null;
     }
 }
 
