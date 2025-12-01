@@ -72,6 +72,7 @@ MonoBehaviour:
     - 51ebd10f20145d141ac055ce47de7ef1
     - 103d4f1c9b97ff844838c2cec7dc2c2b
     - fc49e125787a91b4699f14ae87c1ccfd
+    - 681e9688be534e646b6636e2af5e447d
     values:
     - iconNameOrGuid: Settings Icon
       colorIndex: 1
@@ -303,6 +304,10 @@ MonoBehaviour:
       isColorRecursive: 0
     - iconNameOrGuid: 
       colorIndex: 10
+      isIconRecursive: 0
+      isColorRecursive: 0
+    - iconNameOrGuid: 
+      colorIndex: 4
       isIconRecursive: 0
       isColorRecursive: 0
   bookmarks:
