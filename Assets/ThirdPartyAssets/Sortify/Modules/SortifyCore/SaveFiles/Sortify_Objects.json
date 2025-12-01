@@ -274,62 +274,6 @@
         {
             "colors": [
                 {
-                    "objID": "Menu_CANVASES_5",
-                    "colorValue": "BFBF40FF"
-                },
-                {
-                    "objID": "Menu_MANAGERS_0",
-                    "colorValue": "BF4040FF"
-                },
-                {
-                    "objID": "Menu_ENVORIMENT_8",
-                    "colorValue": "40BF40FF"
-                }
-            ],
-            "styles": [
-                {
-                    "objID": "Menu_CANVASES_5",
-                    "styleType": 1
-                },
-                {
-                    "objID": "Menu_MANAGERS_0",
-                    "styleType": 1
-                },
-                {
-                    "objID": "Menu_ENVORIMENT_8",
-                    "styleType": 1
-                }
-            ],
-            "showComponents": [],
-            "sceneName": "Menu"
-        },
-        {
-            "colors": [
-                {
-                    "objID": "Bootstrap_CANVASES_3",
-                    "colorValue": "BFBF40FF"
-                },
-                {
-                    "objID": "Bootstrap_SYSTEMS_0",
-                    "colorValue": "BF4040FF"
-                }
-            ],
-            "styles": [
-                {
-                    "objID": "Bootstrap_CANVASES_3",
-                    "styleType": 1
-                },
-                {
-                    "objID": "Bootstrap_SYSTEMS_0",
-                    "styleType": 1
-                }
-            ],
-            "showComponents": [],
-            "sceneName": "Bootstrap"
-        },
-        {
-            "colors": [
-                {
                     "objID": "Game_CANVASES_18",
                     "colorValue": "BFBF40FF"
                 },
@@ -366,6 +310,62 @@
             ],
             "showComponents": [],
             "sceneName": "Game"
+        },
+        {
+            "colors": [
+                {
+                    "objID": "Bootstrap_CANVASES_3",
+                    "colorValue": "BFBF40FF"
+                },
+                {
+                    "objID": "Bootstrap_SYSTEMS_0",
+                    "colorValue": "BF4040FF"
+                }
+            ],
+            "styles": [
+                {
+                    "objID": "Bootstrap_CANVASES_3",
+                    "styleType": 1
+                },
+                {
+                    "objID": "Bootstrap_SYSTEMS_0",
+                    "styleType": 1
+                }
+            ],
+            "showComponents": [],
+            "sceneName": "Bootstrap"
+        },
+        {
+            "colors": [
+                {
+                    "objID": "Menu_CANVASES_5",
+                    "colorValue": "BFBF40FF"
+                },
+                {
+                    "objID": "Menu_MANAGERS_0",
+                    "colorValue": "BF4040FF"
+                },
+                {
+                    "objID": "Menu_ENVORIMENT_8",
+                    "colorValue": "40BF40FF"
+                }
+            ],
+            "styles": [
+                {
+                    "objID": "Menu_CANVASES_5",
+                    "styleType": 1
+                },
+                {
+                    "objID": "Menu_MANAGERS_0",
+                    "styleType": 1
+                },
+                {
+                    "objID": "Menu_ENVORIMENT_8",
+                    "styleType": 1
+                }
+            ],
+            "showComponents": [],
+            "sceneName": "Menu"
         }
     ]
 }

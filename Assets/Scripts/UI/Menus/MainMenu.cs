@@ -9,6 +9,7 @@ public class MainMenu : MonoBehaviour
     [SerializeField] private GameObject lanMenu;
     [SerializeField] private GameObject optionsMenu;
     [SerializeField] private GameObject creditsMenu;
+    [SerializeField] private GameObject menuButton;
     
     [SerializeField] private GameObject optionsButton;
 
@@ -20,18 +21,21 @@ public class MainMenu : MonoBehaviour
         optionsMenu.SetActive(false);
         creditsMenu.SetActive(false);
         mainMenu.SetActive(true);
+        menuButton.SetActive(false);
     }
     
     public void ShowOnlineMenu()
     {
         mainMenu.SetActive(false);
         onlineMenu.SetActive(true);
+        menuButton.SetActive(true);
     }
     
     public void ShowLanMenu()
     {
         mainMenu.SetActive(false);
         lanMenu.SetActive(true);
+        menuButton.SetActive(true);
     }
     
     public void ShowOptionsMenu()
@@ -52,5 +56,13 @@ public class MainMenu : MonoBehaviour
         creditsMenu.SetActive(true);
     }
     
+    public void BackToMainMenu()
+    {
+        onlineMenu.SetActive(false);
+        lanMenu.SetActive(false);
+        creditsMenu.SetActive(false);
+        mainMenu.SetActive(true);
+        menuButton.SetActive(false);
+    }
     
 }
