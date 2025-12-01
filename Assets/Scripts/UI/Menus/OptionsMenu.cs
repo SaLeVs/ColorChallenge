@@ -13,6 +13,9 @@ public class OptionsMenu : MonoBehaviour
     
     [SerializeField] private TextMeshProUGUI sensibilityValueText;
     [SerializeField] private TextMeshProUGUI aimSensibilityValueText;
+
+    [SerializeField] private GameObject rebindMenu;
+    [SerializeField] private GameObject closeMenuButton;
     
     private const string _sensibilityKey = "MouseSensibility";
     private const string _aimSensibilityKey = "AimMouseSensibility";
@@ -58,5 +61,17 @@ public class OptionsMenu : MonoBehaviour
     public void CloseOptionsMenu()
     {
         gameObject.SetActive(false);
+    }
+    
+    public void OpenRebindMenu()
+    {
+        rebindMenu.SetActive(true);
+        closeMenuButton.SetActive(false);
+    }
+    
+    public void CloseRebindMenu()
+    {
+        closeMenuButton.SetActive(true);
+        rebindMenu.SetActive(false);
     }
 }
