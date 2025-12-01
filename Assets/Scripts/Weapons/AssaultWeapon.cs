@@ -29,6 +29,8 @@ public class AssaultWeapon : BaseWeapons
         
         if (!IsOwner) return;
         
+        inputReader = RebindManager.Instance.GetInputReader();
+        
         PlayerAimCamera.OnWorldAimOriginChanged += PlayerAimCamera_OnWorldAimOriginChanged;
         inputReader.OnShootEvent += InputReader_OnShootEvent;
         inputReader.OnAimEvent += InputReader_OnAimEvent;

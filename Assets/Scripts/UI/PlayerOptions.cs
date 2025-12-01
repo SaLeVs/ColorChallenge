@@ -3,14 +3,15 @@ using System.Collections;
 using UnityEngine;
 
 public class PlayerOptions : MonoBehaviour
-{
-      [SerializeField] private InputReader inputReader;
+{ 
       [SerializeField] private GameObject optionsMenuUI;
       
       private bool _isMenuActive;
+      private InputReader inputReader;
 
       private void Start()
       {
+          inputReader = RebindManager.Instance.GetInputReader();
           inputReader.OnOptionsEvent += InputReader_OnOptionsEvent;
       }
 

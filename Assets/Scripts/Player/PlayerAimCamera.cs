@@ -10,7 +10,7 @@ public class PlayerAimCamera : NetworkBehaviour
     
     [SerializeField] private CinemachineVirtualCameraBase cinemachineCamera;
     [SerializeField] private int ownerCameraPriority;
-    [SerializeField] private InputReader inputReader;
+    
     [SerializeField] private LayerMask aimColliderMask;
     [SerializeField] private Transform orientation;
     [SerializeField] private Image croshairImage;
@@ -23,37 +23,37 @@ public class PlayerAimCamera : NetworkBehaviour
     private Vector3 _worldAimOrigin;
     private bool _isAiming;
     
-    
+    private InputReader inputReader;
     public override void OnNetworkSpawn()
     {
         if (!IsOwner) return;
         
-        cinemachineCamera.Priority = 0;
+        cinemachineCamera.Priority = ownerCameraPriority;
+        inputReader = RebindManager.Instance.GetInputReader();
         inputReader.OnAimEvent += InputReader_OnAimEvent;
         _screenCenterPoint = new Vector2(Screen.width / 2f, Screen.height / 2f);
-        _mainCamera = Camera.main;
     }
 
     private void InputReader_OnAimEvent(bool isAiming)
     {
         _isAiming = isAiming;
-        cinemachineCamera.Priority = isAiming ? ownerCameraPriority : 0;
+        cinemachineCamera.gameObject.SetActive(isAiming);
         croshairImage.enabled = isAiming;
     }
 
     private void Update()
     {
-        if (!IsOwner || !_isAiming) return;
+        if (!IsOwner) return;
         
         CalculateAimRay();
-        SetAimDirection(true);
+        SetAimDirection(_isAiming);
     }
     
     private void CalculateAimRay()
     {
         _worldAimOrigin = Vector3.zero;
         
-        _aimRay = _mainCamera.ScreenPointToRay(_screenCenterPoint);
+        _aimRay = Camera.main.ScreenPointToRay(_screenCenterPoint);
         
         if (Physics.Raycast(_aimRay, out RaycastHit hit, 1000, aimColliderMask))
         {

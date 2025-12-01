@@ -9,7 +9,7 @@ public abstract class BaseWeapons : NetworkBehaviour
     
     [BetterHeader("References")]
     [SerializeField] protected WeaponDataSO weaponData;
-    [SerializeField] protected InputReader inputReader;
+    protected InputReader inputReader;
     [SerializeField] protected Transform firePoint;
 
     public WeaponDataSO WeaponData => weaponData;

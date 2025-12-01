@@ -270,7 +270,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SubmachineWeapon
   ShowTopMostFoldoutHeaderGroup: 1
   weaponData: {fileID: 11400000, guid: 933411738527c844589e68dffdad4d6f, type: 2}
-  inputReader: {fileID: 11400000, guid: 9c5f180e0f0ea33459be3ea5021ce389, type: 2}
   firePoint: {fileID: 911958915184757510}
   muzzleFlash: {fileID: 3932661561260948568}
   muzzleFlashDuration: 0.4

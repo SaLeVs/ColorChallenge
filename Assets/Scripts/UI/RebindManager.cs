@@ -5,8 +5,9 @@ using UnityEngine.InputSystem;
 
 public class RebindManager : MonoBehaviour
 {
-    [SerializeField] private InputReader inputReader;
-
+   [SerializeField] private InputReader inputReader;
+    private InputReader _runtimeInputReader;
+    
     public event Action rebindComplete;
     public event Action rebindCanceled;
     public event Action<InputAction, int> rebindStarted;
@@ -15,14 +16,31 @@ public class RebindManager : MonoBehaviour
 
     private void Awake()
     {
+        if (Instance != null && Instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
         Instance = this;
+        DontDestroyOnLoad(gameObject);
+
+        if (inputReader != null)
+        {
+            _runtimeInputReader = Instantiate(inputReader);
+            _runtimeInputReader.Init();
+        }
+        else
+        {
+            Debug.LogWarning("RebindManager: inputReader asset não atribuído.");
+        }
     }
 
-    private void Start()
-    {
-        DontDestroyOnLoad(gameObject);
-    }
     
+    public InputReader GetInputReader()
+    {
+        return _runtimeInputReader ?? inputReader;
+    }
     
     public void StartRebind(InputAction action, int bindingIndex, TextMeshProUGUI statusText, bool excludeMouse)
     {
@@ -155,6 +173,11 @@ public class RebindManager : MonoBehaviour
     
     public InputAction GetRuntimeAction(InputActionReference reference)
     {
-        return inputReader.Controls.asset.FindAction(reference.action.id);
+        if (reference == null || reference.action == null) return null;
+        var reader = GetInputReader();
+        if (reader == null || reader.Controls == null) return reference.action;
+        var asset = reader.Controls.asset;
+        if (asset == null) return reference.action;
+        return asset.FindAction(reference.action.id) ?? reference.action;
     }
 }

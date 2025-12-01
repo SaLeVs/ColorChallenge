@@ -194,7 +194,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: aaad4102382deec4c8d4418af052f8f8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerOptions
-  inputReader: {fileID: 11400000, guid: 9c5f180e0f0ea33459be3ea5021ce389, type: 2}
   optionsMenuUI: {fileID: 9214638792169783267}
 --- !u!1 &544501742616340478
 GameObject:
@@ -668,7 +667,6 @@ MonoBehaviour:
   orientation: {fileID: 6581002943434912402}
   rb: {fileID: 5000765923488125753}
   animator: {fileID: 6632841647919455764}
-  inputReader: {fileID: 11400000, guid: 9c5f180e0f0ea33459be3ea5021ce389, type: 2}
   gfx: {fileID: 5921608377242026768}
   playerMovement: {fileID: 8271954838195923065}
   playerDash: {fileID: 179112678543541392}
@@ -1521,7 +1519,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerCamMovement
   ShowTopMostFoldoutHeaderGroup: 1
   aimCamera: {fileID: 4079326482517071507}
-  inputReader: {fileID: 11400000, guid: 9c5f180e0f0ea33459be3ea5021ce389, type: 2}
   cinemachineCamera: {fileID: 5146335835670086228}
   orientation: {fileID: 6581002943434912402}
   ownerCameraPriority: 15
@@ -1545,7 +1542,6 @@ MonoBehaviour:
   ShowTopMostFoldoutHeaderGroup: 1
   cinemachineCamera: {fileID: 2346526384328157802}
   ownerCameraPriority: 20
-  inputReader: {fileID: 11400000, guid: 9c5f180e0f0ea33459be3ea5021ce389, type: 2}
   aimColliderMask:
     serializedVersion: 2
     m_Bits: 960
@@ -2279,7 +2275,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &4028985870386993131
 Transform:
   m_ObjectHideFlags: 0

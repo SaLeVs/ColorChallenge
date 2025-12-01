@@ -20,16 +20,19 @@ public class InputReader : ScriptableObject, IPlayerActions
     
     private PlayerControls _playerControls;
     
-    private void OnEnable()
+    public void Init()
     {
         if (_playerControls == null)
         {
             _playerControls = new PlayerControls();
             _playerControls.Player.SetCallbacks(this);
         }
-        
-        
+
         _playerControls.Player.Enable();
+    }
+    private void OnEnable()
+    {
+        Init();
     }
 
     public void OnMove(InputAction.CallbackContext context)

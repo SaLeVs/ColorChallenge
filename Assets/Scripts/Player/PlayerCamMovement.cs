@@ -5,7 +5,6 @@ using UnityEngine;
 public class PlayerCamMovement : NetworkBehaviour
 {
     [SerializeField] private PlayerAimCamera aimCamera;
-    [SerializeField] private InputReader inputReader;
     [SerializeField] private CinemachineVirtualCameraBase cinemachineCamera;
     [SerializeField] private Transform orientation;
     [SerializeField] private int ownerCameraPriority;
@@ -15,7 +14,9 @@ public class PlayerCamMovement : NetworkBehaviour
     [SerializeField] private float bottomClamp = -30.0f;
     [SerializeField] private bool lockCameraPosition;
     [SerializeField] private float cameraThreshold;
-
+    
+    private InputReader inputReader;
+    
     private float _sensitivityY = 0.5f;
     private float _sensitivityX = 0.5f;
     
@@ -36,6 +37,8 @@ public class PlayerCamMovement : NetworkBehaviour
     public override void OnNetworkSpawn()
     {
         if (!IsOwner) return;
+        
+        inputReader = RebindManager.Instance.GetInputReader();
         
         ResetSensitivity();
         inputReader.OnCamMovementEvent += InputReader_OnCamMovementEvent;

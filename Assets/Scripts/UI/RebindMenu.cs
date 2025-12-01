@@ -36,7 +36,7 @@
             if(inputActionReference != null)
             {
                 _runtimeAction = RebindManager.Instance.GetRuntimeAction(inputActionReference);
-                RebindManager.Instance.LoadBindingOverride(inputActionReference.action);
+                RebindManager.Instance.LoadBindingOverride(_runtimeAction ?? inputActionReference.action);
                 
                 GetBindingInfo();
                 UpdateUI();

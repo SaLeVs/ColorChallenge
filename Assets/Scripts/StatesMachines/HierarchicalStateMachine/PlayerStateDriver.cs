@@ -21,7 +21,6 @@ public class PlayerStateDriver : NetworkBehaviour
     [SerializeField] private Transform orientation;
     [SerializeField] private Rigidbody rb;
     [SerializeField] private Animator animator;
-    [SerializeField] private InputReader inputReader;
     [SerializeField] private Transform gfx;
     
     
@@ -40,30 +39,24 @@ public class PlayerStateDriver : NetworkBehaviour
     private Vector2 _lastMoveInput;
     private bool _lastSprintState;
     
+    private InputReader inputReader;
     
     public override void OnNetworkSpawn()
     {
-        Debug.Log($"OnNetworkSpawn invoked for OwnerClientId={OwnerClientId} IsOwner={IsOwner} IsServer={IsServer}");
-        
         if (IsServer)
         {
             UserData userData = HostSingleton.Instance.GameManager.NetworkServer.GetUserDataByClientId(OwnerClientId);
             playerName.Value = userData.userName;
             colorIndex.Value = userData.colorIndex;
             OnPlayerSpawned?.Invoke(this);
-            Debug.Log("Is server OnNetworkSpawn invoked");
         }
-
-        Debug.Log($"Is not owner return {IsOwner}");
+        
         
         if (!IsOwner) return;
         
-        Debug.Log($"Is owner {IsOwner}");
-        
         _playerContext = new PlayerContext();
         _playerStateData = new PlayerStateData();
-        
-        Debug.Log($"[PlayerStateDriver] Created PlayerContext/PlayerStateData for OwnerClientId={OwnerClientId} IsOwner={IsOwner} IsSpawned={IsSpawned}");
+        inputReader = RebindManager.Instance.GetInputReader();
         
         InitializePlayerContext(_playerContext);
         playerVelocityController.SetPlayerContext(_playerContext);
