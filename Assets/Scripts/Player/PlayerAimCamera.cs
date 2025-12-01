@@ -2,6 +2,7 @@ using System;
 using Unity.Cinemachine;
 using Unity.Netcode;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class PlayerAimCamera : NetworkBehaviour
 {
@@ -12,9 +13,11 @@ public class PlayerAimCamera : NetworkBehaviour
     [SerializeField] private InputReader inputReader;
     [SerializeField] private LayerMask aimColliderMask;
     [SerializeField] private Transform orientation;
+    [SerializeField] private Image croshairImage;
     
     public bool IsAiming => _isAiming;
     
+    private Camera _mainCamera;
     private Vector2 _screenCenterPoint;
     private Ray _aimRay;
     private Vector3 _worldAimOrigin;
@@ -25,30 +28,32 @@ public class PlayerAimCamera : NetworkBehaviour
     {
         if (!IsOwner) return;
         
-        cinemachineCamera.Priority = ownerCameraPriority;
+        cinemachineCamera.Priority = 0;
         inputReader.OnAimEvent += InputReader_OnAimEvent;
         _screenCenterPoint = new Vector2(Screen.width / 2f, Screen.height / 2f);
+        _mainCamera = Camera.main;
     }
 
     private void InputReader_OnAimEvent(bool isAiming)
     {
         _isAiming = isAiming;
-        cinemachineCamera.gameObject.SetActive(isAiming);
+        cinemachineCamera.Priority = isAiming ? ownerCameraPriority : 0;
+        croshairImage.enabled = isAiming;
     }
 
     private void Update()
     {
-        if (!IsOwner) return;
+        if (!IsOwner || !_isAiming) return;
         
         CalculateAimRay();
-        SetAimDirection(_isAiming);
+        SetAimDirection(true);
     }
     
     private void CalculateAimRay()
     {
         _worldAimOrigin = Vector3.zero;
         
-        _aimRay = Camera.main.ScreenPointToRay(_screenCenterPoint);
+        _aimRay = _mainCamera.ScreenPointToRay(_screenCenterPoint);
         
         if (Physics.Raycast(_aimRay, out RaycastHit hit, 1000, aimColliderMask))
         {
