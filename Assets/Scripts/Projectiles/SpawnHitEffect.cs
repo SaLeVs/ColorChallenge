@@ -11,10 +11,20 @@ public class SpawnHitEffect : MonoBehaviour
     private void OnEnable()
     {
         collisionController.OnCollisionEvent += BaseCollisionController_OnCollisionEvent;
-        
+        collisionController.OnTriggerEvent += BaseCollisionController_OnCollisionEvent;
     }
 
     private void BaseCollisionController_OnCollisionEvent(Collision other)
+    {
+        GameObject effectInstance = ObjectPoolManager.SpawnObject(projectileData.hitEffectPrefab, transform.position, hitEffectSpawnPoint.rotation);
+        
+        if (effectInstance.TryGetComponent(out PlayerParticlesColor particlesColor))
+        {
+            particlesColor.SetParticlesColorByIndex(playerParticlesColor.CurrentColorIndex);
+        }
+    }
+    
+    private void BaseCollisionController_OnCollisionEvent(Collider other)
     {
         GameObject effectInstance = ObjectPoolManager.SpawnObject(projectileData.hitEffectPrefab, transform.position, hitEffectSpawnPoint.rotation);
         
@@ -27,7 +37,7 @@ public class SpawnHitEffect : MonoBehaviour
     private void OnDisable()
     {
         collisionController.OnCollisionEvent -= BaseCollisionController_OnCollisionEvent;
-        
+        collisionController.OnTriggerEvent -= BaseCollisionController_OnCollisionEvent;
     }
     
 }

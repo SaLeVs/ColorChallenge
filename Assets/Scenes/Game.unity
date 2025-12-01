@@ -91318,6 +91318,10 @@ PrefabInstance:
       propertyPath: m_AnchorMax.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7365602251291548060, guid: ed02e40733f3c3542a9c2a69561e6a83, type: 3}
+      propertyPath: m_ExcludeLayers.m_Bits
+      value: 3072
+      objectReference: {fileID: 0}
     - target: {fileID: 7580576645899203933, guid: ed02e40733f3c3542a9c2a69561e6a83, type: 3}
       propertyPath: m_LocalPosition.x
       value: 39.3
