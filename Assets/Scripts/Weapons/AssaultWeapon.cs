@@ -19,7 +19,7 @@ public class AssaultWeapon : BaseWeapons
     private bool _serverIsShooting;
     private Vector3 _aimDirection;
     private int _currentColorIndex;
-    
+    private bool _isAiming;
     
     public override void Initialize()
     {
@@ -31,6 +31,7 @@ public class AssaultWeapon : BaseWeapons
         
         PlayerAimCamera.OnWorldAimOriginChanged += PlayerAimCamera_OnWorldAimOriginChanged;
         inputReader.OnShootEvent += InputReader_OnShootEvent;
+        inputReader.OnAimEvent += InputReader_OnAimEvent;
         ApplyMuzzleColor();
     }
     
@@ -38,7 +39,8 @@ public class AssaultWeapon : BaseWeapons
     private void PlayerAimCamera_OnWorldAimOriginChanged(ulong clientId, Vector3 worldOrigin)
     {
         if (clientId != OwnerClientId) return;
-
+        if (firePoint == null) return;
+        
         _aimDirection = (worldOrigin - firePoint.position).normalized;
         UpdateAimServerRpc(_aimDirection); 
     }
@@ -51,9 +53,16 @@ public class AssaultWeapon : BaseWeapons
     
     private void InputReader_OnShootEvent(bool isShooting)
     {
-        RequestShootToServerRpc(isShooting, _aimDirection);
+        if (_isAiming)
+        {
+            RequestShootToServerRpc(isShooting, _aimDirection);
+        }
     }
     
+    private void InputReader_OnAimEvent(bool isAiming)
+    {
+        _isAiming = isAiming;
+    }
     public override void SetColorIndex(int colorIndex)
     {
         _currentColorIndex = colorIndex;
@@ -120,7 +129,6 @@ public class AssaultWeapon : BaseWeapons
 
         if (projectileInstance.TryGetComponent(out PlayerParticlesColor projectileColor))
         {
-            projectileColor.SetColorIndex(_currentColorIndex);
             projectileColor.SetParticlesColorByIndex(_currentColorIndex);
         }
     }
@@ -146,13 +154,11 @@ public class AssaultWeapon : BaseWeapons
         
         inputReader.OnShootEvent -= InputReader_OnShootEvent;
         PlayerAimCamera.OnWorldAimOriginChanged -= PlayerAimCamera_OnWorldAimOriginChanged;
-        
         _currentColorIndex = 0;
 
-        if (_shootRoutine != null)
-        {
-            StopCoroutine(_shootRoutine);
-            _shootRoutine = null;
-        }
+        if (_shootRoutine == null) return;
+        
+        StopCoroutine(_shootRoutine);
+        _shootRoutine = null;
     }
 }

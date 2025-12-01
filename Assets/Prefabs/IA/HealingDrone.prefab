@@ -397,13 +397,57 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 8811803747308620110, guid: c9e55352f2b5e4a419e7d70df8d36f01, type: 3}
       insertIndex: 0
       addedObject: {fileID: 8147196342347327074}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 995819236487107879, guid: c9e55352f2b5e4a419e7d70df8d36f01, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8281532136943276132}
+    - targetCorrespondingSourceObject: {fileID: 7382147098970351107, guid: c9e55352f2b5e4a419e7d70df8d36f01, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1541431277926871426}
   m_SourcePrefab: {fileID: 100100000, guid: c9e55352f2b5e4a419e7d70df8d36f01, type: 3}
+--- !u!1 &100375553319846652 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7382147098970351107, guid: c9e55352f2b5e4a419e7d70df8d36f01, type: 3}
+  m_PrefabInstance: {fileID: 7428191311373378815}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1541431277926871426
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 100375553319846652}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a84a6c6322e9876498f71830c10fecfb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ithappy.RotationScript
+  rotationAxis: 1
+  rotationSpeed: 150
 --- !u!4 &2116670341618396593 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8811803747308620110, guid: c9e55352f2b5e4a419e7d70df8d36f01, type: 3}
   m_PrefabInstance: {fileID: 7428191311373378815}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &7694365835508134360 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 995819236487107879, guid: c9e55352f2b5e4a419e7d70df8d36f01, type: 3}
+  m_PrefabInstance: {fileID: 7428191311373378815}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &8281532136943276132
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7694365835508134360}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a84a6c6322e9876498f71830c10fecfb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ithappy.RotationScript
+  rotationAxis: 1
+  rotationSpeed: 150
 --- !u!1001 &8546176868762780041
 PrefabInstance:
   m_ObjectHideFlags: 0

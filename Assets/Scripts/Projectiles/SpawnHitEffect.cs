@@ -6,14 +6,12 @@ public class SpawnHitEffect : MonoBehaviour
     [SerializeField] private ProjectileDataSO projectileData;
     [SerializeField] private Transform hitEffectSpawnPoint;
     [SerializeField] private PlayerParticlesColor playerParticlesColor;
-
-    private int _currentColorIndex;
     
     
     private void OnEnable()
     {
         collisionController.OnCollisionEvent += BaseCollisionController_OnCollisionEvent;
-        _currentColorIndex = playerParticlesColor.CurrentColorIndex;
+        
     }
 
     private void BaseCollisionController_OnCollisionEvent(Collision other)
@@ -22,7 +20,7 @@ public class SpawnHitEffect : MonoBehaviour
         
         if (effectInstance.TryGetComponent(out PlayerParticlesColor particlesColor))
         {
-            particlesColor.SetParticlesColorByIndex(_currentColorIndex);
+            particlesColor.SetParticlesColorByIndex(playerParticlesColor.CurrentColorIndex);
         }
     }
 

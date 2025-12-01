@@ -10,7 +10,7 @@ public class SubmachineWeapon : BaseWeapons
     [BetterHeader("Settings")]
     [SerializeField] private float muzzleFlashDuration;
     
-   private Coroutine _shootRoutine;
+    private Coroutine _shootRoutine;
     private Coroutine _muzzleFlashRoutine;
     private WaitForSeconds _timeBetweenShoots;
     private WaitForSeconds _muzzleFlashTime;
@@ -19,7 +19,7 @@ public class SubmachineWeapon : BaseWeapons
     private bool _serverIsShooting;
     private Vector3 _aimDirection;
     private int _currentColorIndex;
-    
+    private bool _isAiming;
     
     public override void Initialize()
     {
@@ -31,6 +31,7 @@ public class SubmachineWeapon : BaseWeapons
         
         PlayerAimCamera.OnWorldAimOriginChanged += PlayerAimCamera_OnWorldAimOriginChanged;
         inputReader.OnShootEvent += InputReader_OnShootEvent;
+        inputReader.OnAimEvent += InputReader_OnAimEvent;
         ApplyMuzzleColor();
     }
     
@@ -39,7 +40,7 @@ public class SubmachineWeapon : BaseWeapons
     {
         if (clientId != OwnerClientId) return;
         if (firePoint == null) return;
-
+        
         _aimDirection = (worldOrigin - firePoint.position).normalized;
         UpdateAimServerRpc(_aimDirection); 
     }
@@ -52,9 +53,16 @@ public class SubmachineWeapon : BaseWeapons
     
     private void InputReader_OnShootEvent(bool isShooting)
     {
-        RequestShootToServerRpc(isShooting, _aimDirection);
+        if (_isAiming)
+        {
+            RequestShootToServerRpc(isShooting, _aimDirection);
+        }
     }
     
+    private void InputReader_OnAimEvent(bool isAiming)
+    {
+        _isAiming = isAiming;
+    }
     public override void SetColorIndex(int colorIndex)
     {
         _currentColorIndex = colorIndex;
@@ -121,7 +129,6 @@ public class SubmachineWeapon : BaseWeapons
 
         if (projectileInstance.TryGetComponent(out PlayerParticlesColor projectileColor))
         {
-            projectileColor.SetColorIndex(_currentColorIndex);
             projectileColor.SetParticlesColorByIndex(_currentColorIndex);
         }
     }

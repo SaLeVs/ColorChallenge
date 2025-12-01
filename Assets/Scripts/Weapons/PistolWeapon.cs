@@ -19,7 +19,7 @@ public class PistolWeapon : BaseWeapons
     private bool _serverIsShooting;
     private Vector3 _aimDirection;
     private int _currentColorIndex;
-    
+    private bool _isAiming;
     
     public override void Initialize()
     {
@@ -31,6 +31,7 @@ public class PistolWeapon : BaseWeapons
         
         PlayerAimCamera.OnWorldAimOriginChanged += PlayerAimCamera_OnWorldAimOriginChanged;
         inputReader.OnShootEvent += InputReader_OnShootEvent;
+        inputReader.OnAimEvent += InputReader_OnAimEvent;
         ApplyMuzzleColor();
     }
     
@@ -52,9 +53,16 @@ public class PistolWeapon : BaseWeapons
     
     private void InputReader_OnShootEvent(bool isShooting)
     {
-        RequestShootToServerRpc(isShooting, _aimDirection);
+        if (_isAiming)
+        {
+            RequestShootToServerRpc(isShooting, _aimDirection);
+        }
     }
     
+    private void InputReader_OnAimEvent(bool isAiming)
+    {
+        _isAiming = isAiming;
+    }
     public override void SetColorIndex(int colorIndex)
     {
         _currentColorIndex = colorIndex;
@@ -121,7 +129,6 @@ public class PistolWeapon : BaseWeapons
 
         if (projectileInstance.TryGetComponent(out PlayerParticlesColor projectileColor))
         {
-            projectileColor.SetColorIndex(_currentColorIndex);
             projectileColor.SetParticlesColorByIndex(_currentColorIndex);
         }
     }
