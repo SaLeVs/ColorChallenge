@@ -480,6 +480,10 @@ PrefabInstance:
       value: SPACEBAR
       objectReference: {fileID: 0}
     - target: {fileID: 776979155288657857, guid: 62cad46b3d162490783e0965dba3e0a4, type: 3}
+      propertyPath: m_fontSizeMin
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 776979155288657857, guid: 62cad46b3d162490783e0965dba3e0a4, type: 3}
       propertyPath: m_textAlignment
       value: 65535
       objectReference: {fileID: 0}
