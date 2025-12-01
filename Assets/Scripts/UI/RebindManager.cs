@@ -6,13 +6,13 @@ using UnityEngine.InputSystem;
 public class RebindManager : MonoBehaviour
 {
     [SerializeField] private InputReader inputReader;
-    
+
     public event Action rebindComplete;
     public event Action rebindCanceled;
     public event Action<InputAction, int> rebindStarted;
-    
+
     public static RebindManager Instance { get; private set; }
-    
+
     private void Awake()
     {
         Instance = this;
@@ -23,6 +23,7 @@ public class RebindManager : MonoBehaviour
         DontDestroyOnLoad(gameObject);
     }
     
+    
     public void StartRebind(InputAction action, int bindingIndex, TextMeshProUGUI statusText, bool excludeMouse)
     {
         if (action == null || action.bindings.Count <= bindingIndex)
@@ -30,38 +31,53 @@ public class RebindManager : MonoBehaviour
             Debug.Log("Couldn't find action or binding");
             return;
         }
-
+        
         if (action.bindings[bindingIndex].isComposite)
         {
-            var firstPartIndex = bindingIndex + 1;
-            if (firstPartIndex < action.bindings.Count && action.bindings[firstPartIndex].isComposite)
-                DoRebind(action, bindingIndex, statusText, true, excludeMouse);
+            int firstPartIndex = bindingIndex + 1;
+
+            if (firstPartIndex < action.bindings.Count &&
+                action.bindings[firstPartIndex].isPartOfComposite)
+            {
+                DoRebind(action, firstPartIndex, statusText, true, excludeMouse);
+            }
+            return;
         }
-        else
-            DoRebind(action, bindingIndex, statusText, false, excludeMouse);
+        
+        DoRebind(action, bindingIndex, statusText, false, excludeMouse);
     }
     
-    private void DoRebind(InputAction actionToRebind, int bindingIndex, TextMeshProUGUI statusText, bool allCompositeParts, bool excludeMouse)
+    private void DoRebind(InputAction actionToRebind, int bindingIndex,
+                          TextMeshProUGUI statusText, bool allCompositeParts,
+                          bool excludeMouse)
     {
         if (actionToRebind == null || bindingIndex < 0)
             return;
 
-        statusText.text = $"Press a {actionToRebind.expectedControlType}";
+        var binding = actionToRebind.bindings[bindingIndex];
+        string bindingName = string.IsNullOrEmpty(binding.name) ? actionToRebind.name : binding.name;
+
+        statusText.text = $"Press a key for: {bindingName}";
 
         actionToRebind.Disable();
 
         var rebind = actionToRebind.PerformInteractiveRebinding(bindingIndex);
-
+        
         rebind.OnComplete(operation =>
         {
             actionToRebind.Enable();
             operation.Dispose();
 
-            if(allCompositeParts)
+            if (allCompositeParts)
             {
-                var nextBindingIndex = bindingIndex + 1;
-                if (nextBindingIndex < actionToRebind.bindings.Count && actionToRebind.bindings[nextBindingIndex].isComposite)
-                    DoRebind(actionToRebind, nextBindingIndex, statusText, allCompositeParts, excludeMouse);
+                int nextBindingIndex = bindingIndex + 1;
+                
+                if (nextBindingIndex < actionToRebind.bindings.Count &&
+                    actionToRebind.bindings[nextBindingIndex].isPartOfComposite)
+                {
+                    DoRebind(actionToRebind, nextBindingIndex, statusText, true, excludeMouse);
+                    return;
+                }
             }
 
             SaveBindingOverride(actionToRebind);
@@ -72,25 +88,23 @@ public class RebindManager : MonoBehaviour
         {
             actionToRebind.Enable();
             operation.Dispose();
-
             rebindCanceled?.Invoke();
         });
-
-        rebind.WithCancelingThrough("<Keyboard>/escape");
 
         if (excludeMouse)
             rebind.WithControlsExcluding("Mouse");
 
         rebindStarted?.Invoke(actionToRebind, bindingIndex);
-        rebind.Start(); 
-            
+        rebind.Start();
     }
+
     
     public string GetBindingName(InputAction action, int index)
     {
         return action.GetBindingDisplayString(index);
     }
 
+    
     private void SaveBindingOverride(InputAction action)
     {
         for (int i = 0; i < action.bindings.Count; i++)
@@ -103,29 +117,41 @@ public class RebindManager : MonoBehaviour
     {
         for (int i = 0; i < action.bindings.Count; i++)
         {
-            if (!string.IsNullOrEmpty(PlayerPrefs.GetString(action.actionMap + action.name + i)))
-                action.ApplyBindingOverride(i, PlayerPrefs.GetString(action.actionMap + action.name + i));
+            string overridePath = PlayerPrefs.GetString(action.actionMap + action.name + i);
+
+            if (!string.IsNullOrEmpty(overridePath))
+                action.ApplyBindingOverride(i, overridePath);
         }
     }
 
+    
     public void ResetBinding(InputAction action, int bindingIndex)
     {
-        if(action == null || action.bindings.Count <= bindingIndex)
+        if (action == null || action.bindings.Count <= bindingIndex)
         {
             Debug.Log("Could not find action or binding");
             return;
         }
-
+        
         if (action.bindings[bindingIndex].isComposite)
         {
-            for (int i = bindingIndex; i < action.bindings.Count && action.bindings[i].isComposite; i++)
-                action.RemoveBindingOverride(i);
-        }
-        else
             action.RemoveBindingOverride(bindingIndex);
+            
+            for (int i = bindingIndex + 1;
+                 i < action.bindings.Count && action.bindings[i].isPartOfComposite;
+                 i++)
+            {
+                action.RemoveBindingOverride(i);
+            }
 
+            SaveBindingOverride(action);
+            return;
+        }
+        
+        action.RemoveBindingOverride(bindingIndex);
         SaveBindingOverride(action);
     }
+
     
     public InputAction GetRuntimeAction(InputActionReference reference)
     {
