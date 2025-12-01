@@ -5,7 +5,6 @@ using UnityEngine.UI;
 
 public class OptionsMenu : MonoBehaviour
 {
-    
     public static event Action<float> OnSensibilityChanged;
     public static event Action<float> OnAimSensibilityChanged;
     
@@ -24,8 +23,8 @@ public class OptionsMenu : MonoBehaviour
     
     private void OnEnable()
     {
-        _sensibility = PlayerPrefs.GetFloat(_sensibilityKey, 1f);
-        _aimSensibility = PlayerPrefs.GetFloat(_aimSensibilityKey, 1f);
+        _sensibility = PlayerPrefs.GetFloat(_sensibilityKey, 0.5f);
+        _aimSensibility = PlayerPrefs.GetFloat(_aimSensibilityKey, 0.5f);
         
         sensibilitySlider.value = _sensibility;
         aimSensibilitySlider.value = _aimSensibility;
@@ -56,5 +55,8 @@ public class OptionsMenu : MonoBehaviour
         sensibilityText.SetText(savedSensibility.ToString("F2"));
     }
     
-    
+    public void CloseOptionsMenu()
+    {
+        gameObject.SetActive(false);
+    }
 }

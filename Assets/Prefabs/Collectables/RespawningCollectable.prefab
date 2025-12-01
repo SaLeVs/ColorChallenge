@@ -12,6 +12,10 @@ PrefabInstance:
       propertyPath: rotationSpeed
       value: 100
       objectReference: {fileID: 0}
+    - target: {fileID: 4473082650908411423, guid: a291e1c61ae229244a882d25e07d6ee5, type: 3}
+      propertyPath: m_ExcludeLayers.m_Bits
+      value: 3072
+      objectReference: {fileID: 0}
     - target: {fileID: 5475625144425611035, guid: a291e1c61ae229244a882d25e07d6ee5, type: 3}
       propertyPath: m_Name
       value: RespawningCollectable

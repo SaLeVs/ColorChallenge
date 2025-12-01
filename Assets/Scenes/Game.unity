@@ -14427,7 +14427,7 @@ Camera:
     height: 1
   near clip plane: 0.1
   far clip plane: 5000
-  field of view: 45
+  field of view: 30
   orthographic: 0
   orthographic size: 10
   m_Depth: -1
@@ -14453,8 +14453,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 330585543}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: -0.011379161, z: 0, w: -0.99993527}
-  m_LocalPosition: {x: -34.95966, y: 5.5, z: 14.569953}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 1.4000003, y: 2.5, z: -2.4912632}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -39911,6 +39911,7 @@ MonoBehaviour:
   collectablePrefab: {fileID: 8514391690056462399, guid: 89115ebbe107a4f4584042867b16b5ff, type: 3}
   maxCollectables: 100
   collectableValue: 10
+  collisionOffset: 4
   xSpawnRange: {x: -65, y: 65}
   zSpawnRange: {x: -3, y: 130}
   ySpawnRange: {x: 2, y: 2}

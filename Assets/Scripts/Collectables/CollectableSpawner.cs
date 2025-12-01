@@ -6,6 +6,7 @@ public class CollectableSpawner : NetworkBehaviour
     [SerializeField] private RespawningCollectable collectablePrefab;
     [SerializeField] private int maxCollectables = 50;
     [SerializeField] private int collectableValue = 10;
+    [SerializeField] private float collisionOffset = 2f;
     
     [SerializeField] private Vector2 xSpawnRange;
     [SerializeField] private Vector2 zSpawnRange;
@@ -23,7 +24,7 @@ public class CollectableSpawner : NetworkBehaviour
 
         if (collectablePrefab.TryGetComponent(out BoxCollider collider))
         {
-            _collectableHalfExtents = collider.bounds.extents;
+            _collectableHalfExtents = collider.bounds.extents * collisionOffset;
         }
         
         for (int i = 0; i < maxCollectables; i++)

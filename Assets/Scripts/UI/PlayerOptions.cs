@@ -7,27 +7,35 @@ public class PlayerOptions : MonoBehaviour
       [SerializeField] private InputReader inputReader;
       [SerializeField] private GameObject optionsMenuUI;
       
-      private bool _isMenuActive = false;
-      
+      private bool _isMenuActive;
+
       private void Start()
       {
           inputReader.OnOptionsEvent += InputReader_OnOptionsEvent;
       }
 
-      private void InputReader_OnOptionsEvent(bool isActive)
+      private void InputReader_OnOptionsEvent()
       {
           _isMenuActive = !_isMenuActive;
-          SetCursorState(_isMenuActive);
           optionsMenuUI.SetActive(_isMenuActive);
+
+          if (_isMenuActive)
+          {
+              Cursor.lockState = CursorLockMode.None;
+              Cursor.visible = true;
+          }
+          else
+          {
+              Cursor.lockState = CursorLockMode.Locked;
+              Cursor.visible = false;
+          }
       }
 
-      private void SetCursorState(bool menuActive)
+      public void CloseMenu()
       {
-          Cursor.lockState = menuActive ? CursorLockMode.None : CursorLockMode.Locked;
-          Cursor.visible = menuActive;
+          InputReader_OnOptionsEvent();
       }
       
-
       private void OnDisable()
       {
           if (inputReader != null)

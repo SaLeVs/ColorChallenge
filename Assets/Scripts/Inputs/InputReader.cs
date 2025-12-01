@@ -14,7 +14,7 @@ public class InputReader : ScriptableObject, IPlayerActions
     public event Action<Vector2> OnCamMovementEvent;
     
     public event Action<bool> OnAimEvent;
-    public event Action<bool> OnOptionsEvent;
+    public event Action OnOptionsEvent;
     
     private PlayerControls playerControls;
     
@@ -102,7 +102,7 @@ public class InputReader : ScriptableObject, IPlayerActions
 
     public void OnOptions(InputAction.CallbackContext context)
     {
-        OnOptionsEvent?.Invoke(true);
+        OnOptionsEvent?.Invoke();
     }
 
     private void OnDisable()

@@ -1432,7 +1432,7 @@ Transform:
   m_GameObject: {fileID: 5217964138106473134}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 1.4000003, y: 2.5, z: -7}
+  m_LocalPosition: {x: 1.4000003, y: 2.5, z: -2.491263}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2289,7 +2289,7 @@ Transform:
   m_GameObject: {fileID: 8652580575840737328}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 1.4000003, y: 2.5, z: -2.5}
+  m_LocalPosition: {x: 1.4000003, y: 2.5, z: -2.4912632}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2471,6 +2471,30 @@ PrefabInstance:
     - target: {fileID: 5904958765772834618, guid: 023676bf6ef791e44b6e535869f1e52f, type: 3}
       propertyPath: 'm_ActiveFontFeatures.Array.data[0]'
       value: 1801810542
+      objectReference: {fileID: 0}
+    - target: {fileID: 5904958766906445186, guid: 023676bf6ef791e44b6e535869f1e52f, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5904958766906445186, guid: 023676bf6ef791e44b6e535869f1e52f, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5904958766906445186, guid: 023676bf6ef791e44b6e535869f1e52f, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 4656421095078239929}
+    - target: {fileID: 5904958766906445186, guid: 023676bf6ef791e44b6e535869f1e52f, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: CloseMenu
+      objectReference: {fileID: 0}
+    - target: {fileID: 5904958766906445186, guid: 023676bf6ef791e44b6e535869f1e52f, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: PlayerOptions, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 5904958766906445186, guid: 023676bf6ef791e44b6e535869f1e52f, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 8802376569956536715, guid: 023676bf6ef791e44b6e535869f1e52f, type: 3}
       propertyPath: m_AnchorMax.y
