@@ -6,6 +6,8 @@ using static PlayerControls;
 [CreateAssetMenu(fileName = "InputReader", menuName = "ScriptableObjects/InputReader", order = 1)]
 public class InputReader : ScriptableObject, IPlayerActions 
 {
+    public PlayerControls Controls => _playerControls;
+    
     public event Action<bool> OnShootEvent;
     public event Action<Vector2> OnMoveEvent;
     public event Action<bool> OnJumpEvent;  
@@ -16,18 +18,18 @@ public class InputReader : ScriptableObject, IPlayerActions
     public event Action<bool> OnAimEvent;
     public event Action OnOptionsEvent;
     
-    private PlayerControls playerControls;
+    private PlayerControls _playerControls;
     
     private void OnEnable()
     {
-        if (playerControls == null)
+        if (_playerControls == null)
         {
-            playerControls = new PlayerControls();
-            playerControls.Player.SetCallbacks(this);
+            _playerControls = new PlayerControls();
+            _playerControls.Player.SetCallbacks(this);
         }
         
         
-        playerControls.Player.Enable();
+        _playerControls.Player.Enable();
     }
 
     public void OnMove(InputAction.CallbackContext context)
@@ -107,9 +109,9 @@ public class InputReader : ScriptableObject, IPlayerActions
 
     private void OnDisable()
     {
-        if (playerControls != null)
+        if (_playerControls != null)
         {
-            playerControls.Player.Disable();
+            _playerControls.Player.Disable();
         }
     }
 }
