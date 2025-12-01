@@ -1,4 +1,5 @@
-using System;
+using System.Collections;
+using Unity.Multiplayer.Widgets;
 using Unity.Netcode;
 using UnityEngine;
 using UnityEngine.UI;
@@ -11,19 +12,25 @@ public class WinController : NetworkBehaviour
     
     private void OnEnable()
     {
-        if (leaveOnlineButton.interactable)
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+
+        SetButtonsForLeave();
+
+    }
+
+    private void SetButtonsForLeave()
+    {
+        if(MultiplayerMode.IsOnline)
         {
             leaveOnlineButton.gameObject.SetActive(true);
             leaveLanButton.gameObject.SetActive(false);
         }
         else
         {
-            leaveLanButton.gameObject.SetActive(true);
             leaveOnlineButton.gameObject.SetActive(false);
+            leaveLanButton.gameObject.SetActive(true);
         }
-        
-        Cursor.lockState = CursorLockMode.None;
-        Cursor.visible = true;
     }
     
     public void LeaveLocalPlayer()

@@ -40,6 +40,7 @@ namespace Unity.Multiplayer.Widgets
         void SetButtonActive()
         {
             m_Button.interactable = Session != null;
+            Debug.Log("Set button active: " + m_Button.interactable);
         }
         
         async void Leave()

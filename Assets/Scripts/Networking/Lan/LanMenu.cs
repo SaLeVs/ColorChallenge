@@ -61,6 +61,7 @@ public class LanMenu : MonoBehaviour
         Debug.Log($"Set connection data: port - {portNumber}, ip - {_ip}");
         HostSingleton.Instance.GameManager.StartHostAsync();
         NetworkManager.Singleton.StartHost();
+        MultiplayerMode.SetLan();
         ShowLoadingPanel();
     }
     
@@ -79,6 +80,7 @@ public class LanMenu : MonoBehaviour
             
         ClientSingleton.Instance.GameManager.StartClientAsync();
         NetworkManager.Singleton.StartClient();
+        MultiplayerMode.SetLan();
         ShowLoadingPanel();
     }
     

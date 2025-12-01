@@ -9,11 +9,13 @@ public class OnlineMenu : MonoBehaviour
     public async void CreateSession()
     {
         await HostSingleton.Instance.GameManager.StartHostAsync();
+        MultiplayerMode.SetOnline();
     }
 
     public async void OnSessionJoin()
     {
         await ClientSingleton.Instance.GameManager.StartClientAsync();
+        MultiplayerMode.SetOnline();
     }
     
     public void ShowLobbiesList()
