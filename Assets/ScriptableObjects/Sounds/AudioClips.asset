@@ -1,0 +1,76 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c3ec6288c86c73f41825232a20e99424, type: 3}
+  m_Name: AudioClips
+  m_EditorClassIdentifier: Assembly-CSharp::AudioClipRefsSO
+  walk:
+  - {fileID: 8300000, guid: 147a0bea9f7859e42a5d28c674b10a72, type: 3}
+  - {fileID: 8300000, guid: 3749b4bbc918d5342bd2e4a442e49940, type: 3}
+  - {fileID: 8300000, guid: 4de9678b26b0cea4cb47c22039dc766d, type: 3}
+  - {fileID: 8300000, guid: 043ddbf2cff602a468fb781b828beca3, type: 3}
+  - {fileID: 8300000, guid: 14a16927309a9d242a515954065bc170, type: 3}
+  - {fileID: 8300000, guid: 650776732a515c14c8c7b35cf2f5b734, type: 3}
+  - {fileID: 8300000, guid: 0a43a9272d88d7a4fa378383d7420bb2, type: 3}
+  - {fileID: 8300000, guid: 640520c01a04dc14c8ab31e9102dcc44, type: 3}
+  dash:
+  - {fileID: 8300000, guid: b7ef92fb8e3b2424cb96d66938204b07, type: 3}
+  - {fileID: 8300000, guid: 2526d867b9230a14ab76889a50cb3897, type: 3}
+  - {fileID: 8300000, guid: 5055506515719814192433b416df97d9, type: 3}
+  jump:
+  - {fileID: 8300000, guid: 64362526c50baa64d91e0a6d2b8eb449, type: 3}
+  - {fileID: 8300000, guid: c0fda43e63bd125438d9f42661805748, type: 3}
+  gameEnd:
+  - {fileID: 8300000, guid: c940cc18cbe2ccc4ca217a6989b62a94, type: 3}
+  - {fileID: 8300000, guid: f943345359cab4f40a692ae276d0594b, type: 3}
+  - {fileID: 8300000, guid: 78ca08b5213b9034f8ea4529b899027d, type: 3}
+  - {fileID: 8300000, guid: 23b7398e0bb10134692d4496ac5d90d1, type: 3}
+  - {fileID: 8300000, guid: d4dc0a0886d15634b86b050176d27860, type: 3}
+  - {fileID: 8300000, guid: f9cdd500b57869b4ba79006e22d3c682, type: 3}
+  - {fileID: 8300000, guid: 5ed5d1733b58f9a4793546f4c9d58cbe, type: 3}
+  - {fileID: 8300000, guid: bc214e815c412d94aa1c8f853e169fda, type: 3}
+  - {fileID: 8300000, guid: aa5559d0a3920664eb6bf71605213155, type: 3}
+  - {fileID: 8300000, guid: c2a1ba4a044720c42bf7844adb0c24ed, type: 3}
+  shootPistol:
+  - {fileID: 8300000, guid: 82d699a03b2de334b82f781e0ca33e17, type: 3}
+  shootRifle:
+  - {fileID: 8300000, guid: 3ba1a47f216e8f74d8f4377044081ae8, type: 3}
+  shootSubmachine:
+  - {fileID: 8300000, guid: bbf687f9fddb8cf44ba304fbcda73d7a, type: 3}
+  aimGun:
+  - {fileID: 8300000, guid: 087292b23f70e584abf5c7bbe0bae4de, type: 3}
+  noAmmoInGun:
+  - {fileID: 8300000, guid: 3aeb2f3bf0b3273408920177a0893b5c, type: 3}
+  - {fileID: 8300000, guid: 0516c634753862c4d88183f75584df53, type: 3}
+  explosionSound:
+  - {fileID: 8300000, guid: bd05713257e3a8645801ea9ae165b641, type: 3}
+  - {fileID: 8300000, guid: 59f6fe9f4c977ba40b37fb80ac7eecfd, type: 3}
+  - {fileID: 8300000, guid: 4d2264b46477e0d46a9a7d686335afe9, type: 3}
+  pickupItem:
+  - {fileID: 8300000, guid: 06f7633ce91c0f04ab727539370ee633, type: 3}
+  - {fileID: 8300000, guid: aeafe443aaf72a54d80860e1a196765d, type: 3}
+  - {fileID: 8300000, guid: 3a68aa949cb4b204091172aa9263083a, type: 3}
+  pickupBox:
+  - {fileID: 8300000, guid: 5223e2b046725634d891524141f8d846, type: 3}
+  - {fileID: 8300000, guid: 2c83602aa60349648bbff80977ab0713, type: 3}
+  - {fileID: 8300000, guid: 665941a41ac30b84e98368265310365f, type: 3}
+  healSound:
+  - {fileID: 8300000, guid: c671257449f016946ab1bc3a2dfbb9fd, type: 3}
+  damageSound:
+  - {fileID: 8300000, guid: 81e36ef48f510844fbfed8fa8e26fdbd, type: 3}
+  - {fileID: 8300000, guid: 9aff2ce727fcbe2419d24cbc7716c59e, type: 3}
+  - {fileID: 8300000, guid: 753518a4b185c7a4c90f699e816cf96d, type: 3}
+  hitEnemySound:
+  - {fileID: 8300000, guid: d5aa0a1ea6cfb08479cc1800c1737c77, type: 3}
+  hitDestroySound:
+  - {fileID: 8300000, guid: bd2bcdd7a63774643bd4a8eccc81f788, type: 3}
+  - {fileID: 8300000, guid: 89ffe0e48feb241dd907ecb58c3a9861, type: 3}
+  - {fileID: 8300000, guid: 96a758e61a62041749d421b90bc0e640, type: 3}
