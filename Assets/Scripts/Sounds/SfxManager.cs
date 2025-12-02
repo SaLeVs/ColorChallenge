@@ -8,7 +8,6 @@ public class SfxManager : MonoBehaviour
 
     private void Start()
     {
-        PlayerMovement.OnMovementSound += PlayerMovement_OnMovementSound;
         PlayerDash.OnDashSound += PlayerDash_OnDashSound;
         PlayerJump.OnPlayerJumpSound += PlayerJump_OnPlayerJumpSound;
         
@@ -49,14 +48,9 @@ public class SfxManager : MonoBehaviour
         PlaySound(audioClipRefsSO.noAmmoInGun, position);
     }
     
-    private void PlayerMovement_OnMovementSound(Vector3 position)
+    private void PlayerDash_OnDashSound()
     {
-        PlaySound(audioClipRefsSO.walk, position);
-    }
-    
-    private void PlayerDash_OnDashSound(Vector3 position)
-    {
-        PlaySound(audioClipRefsSO.dash, position);
+        PlaySound(audioClipRefsSO.dash, mainCamera.position);
     }
     
     private void PlayerJump_OnPlayerJumpSound(Vector3 position)
@@ -123,6 +117,27 @@ public class SfxManager : MonoBehaviour
     private void OnDestroy()
     {
         
+        PlayerDash.OnDashSound -= PlayerDash_OnDashSound;
+        PlayerJump.OnPlayerJumpSound -= PlayerJump_OnPlayerJumpSound;
         
+        WinController.OnWinSound -= WinControllerOnOnWinSound;
+        
+        AssaultWeapon.OnAssaultSound -= AssaultWeapon_OnAssaultSound;
+        SubmachineWeapon.OnSubmachineSound -= SubmachineWeapon_OnSubmachineSound;
+        PistolWeapon.OnPistolSound -= PistolWeapon_OnPistolSound;
+        
+        PlayerAimCamera.OnPlayerAimSound -= PlayerAimCameraOnOnPlayerAimSound;
+        
+        AssaultWeapon.OnNoAmmoSound -= PlayerWeapons_NoAmmoSound;
+        PistolWeapon.OnNoAmmoSound -= PlayerWeapons_NoAmmoSound;
+        SubmachineWeapon.OnNoAmmoSound -= PlayerWeapons_NoAmmoSound;
+        
+        RespawnHandler.OnExplosionSound -= RespawnHandler_OnExplosionSound;
+        
+        ItemBox.OnItemBoxCollectedSound -= ItemBox_OnItemBoxCollectedSound;
+        CollectableSpawner.OnCollectableSound -= CollectableSpawner_OnCollectableSound;
+        
+        HealingDrone.OnDroneHealing -= HealingDrone_OnDroneHealing;
+        SpawnHitEffect.OnHitEffectSound -= SpawnHitEffect_OnHitEffectSound;
     }
 }

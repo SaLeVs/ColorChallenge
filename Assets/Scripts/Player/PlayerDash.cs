@@ -7,7 +7,7 @@ public class PlayerDash : NetworkBehaviour
 {
     
     public event Action<float> OnDashCooldownChanged;
-    public static event Action<Vector3> OnDashSound;
+    public static event Action OnDashSound;
     [SerializeField] private float dashForce;
     [SerializeField] private float dashCooldown;
     [SerializeField] private float dashDuration;
@@ -46,7 +46,7 @@ public class PlayerDash : NetworkBehaviour
         
         _isCooldownActive = true;
         _playerStateData.velocityController.SetMaxSpeed(dashForce);
-
+        OnDashSound?.Invoke();
         if (_dashCoroutine == null)
             _dashCoroutine = StartCoroutine(ServerDashCoroutine(_dashDirection));
     }
@@ -60,7 +60,6 @@ public class PlayerDash : NetworkBehaviour
         {
             timer += Time.fixedDeltaTime;
             _playerContext.rb.AddForce(dashDirection * dashForce, ForceMode.VelocityChange);
-            OnDashSound?.Invoke(transform.position);
             yield return _waitForFixedDeltaTime;
         }
 
