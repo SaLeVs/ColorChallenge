@@ -46,8 +46,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MusicManager
   musicSource: {fileID: 3327065996654118282}
-  menuTracks: []
-  gameTracks: []
+  menuTracks:
+  - {fileID: 8300000, guid: 1a1fceea16e1d3e43840d127a1fbd31b, type: 3}
+  - {fileID: 8300000, guid: e940f441d11132343bf07d58d9b9d4fe, type: 3}
+  - {fileID: 8300000, guid: be60197d9dcb16742afbe1df70928f9b, type: 3}
+  - {fileID: 8300000, guid: 88863a450fd80254ead439edf5ef5af9, type: 3}
+  - {fileID: 8300000, guid: 1f9ec523773323e45911e6fa1d5f612f, type: 3}
+  gameTracks:
+  - {fileID: 8300000, guid: 685e713210f34f344b1418510de7fcd9, type: 3}
 --- !u!82 &3327065996654118282
 AudioSource:
   m_ObjectHideFlags: 0

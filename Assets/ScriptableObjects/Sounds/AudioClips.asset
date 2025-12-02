@@ -71,6 +71,6 @@ MonoBehaviour:
   hitEnemySound:
   - {fileID: 8300000, guid: d5aa0a1ea6cfb08479cc1800c1737c77, type: 3}
   hitDestroySound:
-  - {fileID: 8300000, guid: bd2bcdd7a63774643bd4a8eccc81f788, type: 3}
-  - {fileID: 8300000, guid: 89ffe0e48feb241dd907ecb58c3a9861, type: 3}
-  - {fileID: 8300000, guid: 96a758e61a62041749d421b90bc0e640, type: 3}
+  - {fileID: 8300000, guid: e2612d5d5328be3449048946bf507a44, type: 3}
+  - {fileID: 8300000, guid: 049af3b351665e6478bf4777cb609e7c, type: 3}
+  - {fileID: 8300000, guid: 75a73fb061100364c9e08ee3e762f9b9, type: 3}
