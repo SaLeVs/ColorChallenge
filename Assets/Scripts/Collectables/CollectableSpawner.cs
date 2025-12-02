@@ -1,8 +1,12 @@
+using System;
 using Unity.Netcode;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 public class CollectableSpawner : NetworkBehaviour
 {
+    public static event Action<Vector3> OnCollectableSound;
+    
     [SerializeField] private RespawningCollectable collectablePrefab;
     [SerializeField] private int maxCollectables = 50;
     [SerializeField] private int collectableValue = 10;
@@ -45,6 +49,8 @@ public class CollectableSpawner : NetworkBehaviour
     
     private void RespawningCollectable_OnCollected(RespawningCollectable collectableInstance)
     {
+        OnCollectableSound?.Invoke(collectableInstance.transform.position);
+        
         collectableInstance.transform.position = GetRandomSpawnPosition();
         collectableInstance.Reset();
     }

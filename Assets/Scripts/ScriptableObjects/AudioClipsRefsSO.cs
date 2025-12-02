@@ -16,7 +16,5 @@ public class AudioClipRefsSO : ScriptableObject
     public AudioClip[] pickupItem;
     public AudioClip[] pickupBox;
     public AudioClip[] healSound;
-    public AudioClip[] damageSound;
-    public AudioClip[] hitEnemySound;
     public AudioClip[] hitDestroySound;
 }

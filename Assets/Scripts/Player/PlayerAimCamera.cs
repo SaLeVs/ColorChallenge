@@ -6,6 +6,7 @@ using UnityEngine.UI;
 
 public class PlayerAimCamera : NetworkBehaviour
 {
+    public static event Action<Vector3> OnPlayerAimSound;
     public static event Action<ulong, Vector3> OnWorldAimOriginChanged;
     
     [SerializeField] private CinemachineVirtualCameraBase cinemachineCamera;
@@ -78,7 +79,8 @@ public class PlayerAimCamera : NetworkBehaviour
         float targetY = Quaternion.LookRotation(aimDirection).eulerAngles.y;
         Vector3 currentEuler = orientation.eulerAngles;
         Quaternion targetRotation = Quaternion.Euler(currentEuler.x, targetY, currentEuler.z);
-
+        
+        OnPlayerAimSound?.Invoke(transform.position);
         orientation.rotation = Quaternion.Slerp(orientation.rotation, targetRotation, Time.deltaTime * 20f);
     }
     

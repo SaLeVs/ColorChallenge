@@ -1,9 +1,11 @@
+using System;
 using System.Collections;
 using Unity.Netcode;
 using UnityEngine;
 
 public class RespawnHandler : NetworkBehaviour
 {
+    public static event Action<Vector3> OnExplosionSound;
     [SerializeField] private PlayerStateDriver playerPrefab;
     [SerializeField] private GameObject explosionEffectPrefab;
     [SerializeField] private float keptCoinPercentage;
@@ -73,6 +75,8 @@ public class RespawnHandler : NetworkBehaviour
     [Rpc(SendTo.ClientsAndHost)]
     private void SpawnExplosionClientRpc(Vector3 position, int colorIndex)
     {
+        OnExplosionSound?.Invoke(position);
+        
         GameObject playerExplosionInstance = ObjectPoolManager.SpawnObject(
             explosionEffectPrefab, position, Quaternion.identity, ObjectPoolManager.PoolType.GameObjects);
         

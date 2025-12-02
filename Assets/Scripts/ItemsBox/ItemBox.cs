@@ -8,6 +8,7 @@ using Random = UnityEngine.Random;
 public class ItemBox : NetworkBehaviour
 {
     public event Action<ItemBox> OnBoxCollected;
+    public static event Action<Vector3> OnItemBoxCollectedSound;
     
     [BetterHeader("References")]
     [SerializeField] private BaseCollisionController collisionController;
@@ -62,6 +63,7 @@ public class ItemBox : NetworkBehaviour
         }
         
         OnBoxCollected?.Invoke(this);
+        OnItemBoxCollectedSound?.Invoke(transform.position);
     }
 
     public void ResetBox()
