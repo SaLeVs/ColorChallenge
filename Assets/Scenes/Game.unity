@@ -65621,6 +65621,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 727024762}
     - target: {fileID: 5589988473048901713, guid: a08c9d28c3de91d4f9d77d991168d9de, type: 3}
+      propertyPath: victoryScore
+      value: 10000
+      objectReference: {fileID: 0}
+    - target: {fileID: 5589988473048901713, guid: a08c9d28c3de91d4f9d77d991168d9de, type: 3}
       propertyPath: victoryScreen
       value: 
       objectReference: {fileID: 460888541}

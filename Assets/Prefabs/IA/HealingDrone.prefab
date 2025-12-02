@@ -125,7 +125,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 1502838964
+  GlobalObjectIdHash: 4262400361
   InScenePlacedSourceGlobalObjectIdHash: 0
   DeferredDespawnTick: 0
   Ownership: 1
@@ -306,7 +306,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.1254902, g: 0.7568628, b: 0.8705883, a: 1}
+  m_Color: {r: 0.18427375, g: 0.9528302, b: 0.4269758, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -323,6 +323,72 @@ MonoBehaviour:
   m_FillOrigin: 1
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!1001 &5531554316914149083
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 2116670341618396593}
+    m_Modifications:
+    - target: {fileID: 1174349325186019103, guid: bc9a18596a0960946ba26fc3cbe4fe7b, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1174349325186019103, guid: bc9a18596a0960946ba26fc3cbe4fe7b, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -6.34
+      objectReference: {fileID: 0}
+    - target: {fileID: 1174349325186019103, guid: bc9a18596a0960946ba26fc3cbe4fe7b, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1174349325186019103, guid: bc9a18596a0960946ba26fc3cbe4fe7b, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1174349325186019103, guid: bc9a18596a0960946ba26fc3cbe4fe7b, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1174349325186019103, guid: bc9a18596a0960946ba26fc3cbe4fe7b, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1174349325186019103, guid: bc9a18596a0960946ba26fc3cbe4fe7b, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1174349325186019103, guid: bc9a18596a0960946ba26fc3cbe4fe7b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1174349325186019103, guid: bc9a18596a0960946ba26fc3cbe4fe7b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1174349325186019103, guid: bc9a18596a0960946ba26fc3cbe4fe7b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5642623419894564109, guid: bc9a18596a0960946ba26fc3cbe4fe7b, type: 3}
+      propertyPath: m_Name
+      value: GreenField
+      objectReference: {fileID: 0}
+    - target: {fileID: 6076869236571630063, guid: bc9a18596a0960946ba26fc3cbe4fe7b, type: 3}
+      propertyPath: looping
+      value: 1
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: bc9a18596a0960946ba26fc3cbe4fe7b, type: 3}
+--- !u!4 &6667622289306872260 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1174349325186019103, guid: bc9a18596a0960946ba26fc3cbe4fe7b, type: 3}
+  m_PrefabInstance: {fileID: 5531554316914149083}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &7428191311373378815
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -397,6 +463,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 8811803747308620110, guid: c9e55352f2b5e4a419e7d70df8d36f01, type: 3}
       insertIndex: 0
       addedObject: {fileID: 8147196342347327074}
+    - targetCorrespondingSourceObject: {fileID: 8811803747308620110, guid: c9e55352f2b5e4a419e7d70df8d36f01, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6667622289306872260}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 995819236487107879, guid: c9e55352f2b5e4a419e7d70df8d36f01, type: 3}
       insertIndex: -1

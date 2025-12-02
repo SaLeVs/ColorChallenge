@@ -210,12 +210,6 @@
             "sceneName": "VFX_Lab_Stylized Shoot & Hit"
         },
         {
-            "colors": [],
-            "styles": [],
-            "showComponents": [],
-            "sceneName": "DemoScene"
-        },
-        {
             "colors": [
                 {
                     "objID": "Cutscene_MANAGERS_0",
@@ -274,46 +268,6 @@
         {
             "colors": [
                 {
-                    "objID": "Game_CANVASES_19",
-                    "colorValue": "BFBF40FF"
-                },
-                {
-                    "objID": "Game_ENVORIMENT_8",
-                    "colorValue": "40BF40FF"
-                },
-                {
-                    "objID": "Game_MANAGERS_0",
-                    "colorValue": "BF4040FF"
-                },
-                {
-                    "objID": "Game_ENEMYS_23",
-                    "colorValue": "4040BFFF"
-                }
-            ],
-            "styles": [
-                {
-                    "objID": "Game_CANVASES_19",
-                    "styleType": 1
-                },
-                {
-                    "objID": "Game_ENVORIMENT_8",
-                    "styleType": 1
-                },
-                {
-                    "objID": "Game_MANAGERS_0",
-                    "styleType": 1
-                },
-                {
-                    "objID": "Game_ENEMYS_23",
-                    "styleType": 1
-                }
-            ],
-            "showComponents": [],
-            "sceneName": "Game"
-        },
-        {
-            "colors": [
-                {
                     "objID": "Bootstrap_CANVASES_4",
                     "colorValue": "BFBF40FF"
                 },
@@ -366,6 +320,52 @@
             ],
             "showComponents": [],
             "sceneName": "Menu"
+        },
+        {
+            "colors": [],
+            "styles": [],
+            "showComponents": [],
+            "sceneName": "DemoScene"
+        },
+        {
+            "colors": [
+                {
+                    "objID": "Game_CANVASES_19",
+                    "colorValue": "BFBF40FF"
+                },
+                {
+                    "objID": "Game_ENVORIMENT_8",
+                    "colorValue": "40BF40FF"
+                },
+                {
+                    "objID": "Game_MANAGERS_0",
+                    "colorValue": "BF4040FF"
+                },
+                {
+                    "objID": "Game_ENEMYS_23",
+                    "colorValue": "4040BFFF"
+                }
+            ],
+            "styles": [
+                {
+                    "objID": "Game_CANVASES_19",
+                    "styleType": 1
+                },
+                {
+                    "objID": "Game_ENVORIMENT_8",
+                    "styleType": 1
+                },
+                {
+                    "objID": "Game_MANAGERS_0",
+                    "styleType": 1
+                },
+                {
+                    "objID": "Game_ENEMYS_23",
+                    "styleType": 1
+                }
+            ],
+            "showComponents": [],
+            "sceneName": "Game"
         }
     ]
 }
