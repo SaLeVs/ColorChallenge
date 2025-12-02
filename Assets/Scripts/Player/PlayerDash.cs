@@ -7,6 +7,7 @@ public class PlayerDash : NetworkBehaviour
 {
     
     public event Action<float> OnDashCooldownChanged;
+    public static event Action<Vector3> OnDashSound;
     [SerializeField] private float dashForce;
     [SerializeField] private float dashCooldown;
     [SerializeField] private float dashDuration;
@@ -59,6 +60,7 @@ public class PlayerDash : NetworkBehaviour
         {
             timer += Time.fixedDeltaTime;
             _playerContext.rb.AddForce(dashDirection * dashForce, ForceMode.VelocityChange);
+            OnDashSound?.Invoke(transform.position);
             yield return _waitForFixedDeltaTime;
         }
 
