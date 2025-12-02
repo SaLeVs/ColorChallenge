@@ -4029,6 +4029,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: ButtonCredits
       objectReference: {fileID: 0}
+    - target: {fileID: 4871582928924839007, guid: 8617134faeeb649178be9a5135649f84, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
