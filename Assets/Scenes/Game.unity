@@ -65608,22 +65608,10 @@ PrefabInstance:
       propertyPath: GlobalObjectIdHash
       value: 1476870131
       objectReference: {fileID: 0}
-    - target: {fileID: 2453872556902486911, guid: a08c9d28c3de91d4f9d77d991168d9de, type: 3}
-      propertyPath: InScenePlacedSourceGlobalObjectIdHash
-      value: 1087722564
-      objectReference: {fileID: 0}
-    - target: {fileID: 4781791834756652193, guid: a08c9d28c3de91d4f9d77d991168d9de, type: 3}
-      propertyPath: m_Name
-      value: FPSCounter
-      objectReference: {fileID: 0}
     - target: {fileID: 5589988473048901713, guid: a08c9d28c3de91d4f9d77d991168d9de, type: 3}
       propertyPath: winnerText
       value: 
       objectReference: {fileID: 727024762}
-    - target: {fileID: 5589988473048901713, guid: a08c9d28c3de91d4f9d77d991168d9de, type: 3}
-      propertyPath: victoryScore
-      value: 10000
-      objectReference: {fileID: 0}
     - target: {fileID: 5589988473048901713, guid: a08c9d28c3de91d4f9d77d991168d9de, type: 3}
       propertyPath: victoryScreen
       value: 

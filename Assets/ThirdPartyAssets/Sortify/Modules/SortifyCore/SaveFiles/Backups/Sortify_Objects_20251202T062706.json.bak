@@ -268,30 +268,6 @@
         {
             "colors": [
                 {
-                    "objID": "Bootstrap_CANVASES_4",
-                    "colorValue": "BFBF40FF"
-                },
-                {
-                    "objID": "Bootstrap_SYSTEMS_0",
-                    "colorValue": "BF4040FF"
-                }
-            ],
-            "styles": [
-                {
-                    "objID": "Bootstrap_CANVASES_4",
-                    "styleType": 1
-                },
-                {
-                    "objID": "Bootstrap_SYSTEMS_0",
-                    "styleType": 1
-                }
-            ],
-            "showComponents": [],
-            "sceneName": "Bootstrap"
-        },
-        {
-            "colors": [
-                {
                     "objID": "Menu_CANVASES_5",
                     "colorValue": "BFBF40FF"
                 },
@@ -320,6 +296,36 @@
             ],
             "showComponents": [],
             "sceneName": "Menu"
+        },
+        {
+            "colors": [],
+            "styles": [],
+            "showComponents": [],
+            "sceneName": "DemoScene"
+        },
+        {
+            "colors": [
+                {
+                    "objID": "Bootstrap_CANVASES_4",
+                    "colorValue": "BFBF40FF"
+                },
+                {
+                    "objID": "Bootstrap_SYSTEMS_0",
+                    "colorValue": "BF4040FF"
+                }
+            ],
+            "styles": [
+                {
+                    "objID": "Bootstrap_CANVASES_4",
+                    "styleType": 1
+                },
+                {
+                    "objID": "Bootstrap_SYSTEMS_0",
+                    "styleType": 1
+                }
+            ],
+            "showComponents": [],
+            "sceneName": "Bootstrap"
         },
         {
             "colors": [
@@ -360,12 +366,6 @@
             ],
             "showComponents": [],
             "sceneName": "Game"
-        },
-        {
-            "colors": [],
-            "styles": [],
-            "showComponents": [],
-            "sceneName": "DemoScene"
         }
     ]
 }
