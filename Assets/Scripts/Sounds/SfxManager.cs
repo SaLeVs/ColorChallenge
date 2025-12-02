@@ -104,14 +104,25 @@ public class SfxManager : MonoBehaviour
         if (audioClipArray == null || audioClipArray.Length == 0) return;
 
         if (position == Vector3.zero)
-        {
             position = mainCamera.position;
-        }
-        
-        audioSource.transform.position = position;
-        audioSource.clip = audioClipArray[Random.Range(0, audioClipArray.Length)];
-        audioSource.volume = volume;
-        audioSource.Play();
+
+        var clip = audioClipArray[Random.Range(0, audioClipArray.Length)];
+
+        GameObject tempGO = new GameObject("TempAudio");
+        tempGO.transform.position = position;
+
+        AudioSource aSource = tempGO.AddComponent<AudioSource>();
+        aSource.clip = clip;
+    
+        aSource.volume = volume;
+        aSource.spatialBlend = 1f;     
+        aSource.rolloffMode = AudioRolloffMode.Linear;
+        aSource.minDistance = 10f;           
+        aSource.maxDistance = 50f;            
+        aSource.playOnAwake = false;
+
+        aSource.Play();
+        Destroy(tempGO, clip.length);
     }
 
     private void OnDestroy()

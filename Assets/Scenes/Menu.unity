@@ -152951,6 +152951,22 @@ PrefabInstance:
       propertyPath: m_Name
       value: MusicManager
       objectReference: {fileID: 0}
+    - target: {fileID: 8473397241058645510, guid: 9c00caa98de5dc34791c556122b09cb0, type: 3}
+      propertyPath: gameTracks.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 8473397241058645510, guid: 9c00caa98de5dc34791c556122b09cb0, type: 3}
+      propertyPath: 'gameTracks.Array.data[0]'
+      value: 
+      objectReference: {fileID: 8300000, guid: 8c54d284990edfb4187310f20d844381, type: 3}
+    - target: {fileID: 8473397241058645510, guid: 9c00caa98de5dc34791c556122b09cb0, type: 3}
+      propertyPath: 'gameTracks.Array.data[1]'
+      value: 
+      objectReference: {fileID: 8300000, guid: 84dfd4d204e95a64e81977f5857a3512, type: 3}
+    - target: {fileID: 8473397241058645510, guid: 9c00caa98de5dc34791c556122b09cb0, type: 3}
+      propertyPath: 'gameTracks.Array.data[2]'
+      value: 
+      objectReference: {fileID: 8300000, guid: ea383162c2ab9134fb29223e2458b035, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
