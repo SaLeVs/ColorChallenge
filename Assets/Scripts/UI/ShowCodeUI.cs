@@ -1,13 +1,20 @@
 using System.Net.NetworkInformation;
 using System.Net.Sockets;
 using TMPro;
+using Unity.Netcode;
 using UnityEngine;
 
-public class ShowCodeUI : MonoBehaviour
+public class ShowCodeUI : NetworkBehaviour
 {
     [SerializeField] private TextMeshProUGUI codeText;
-    void Start()
+    [SerializeField] private GameObject codeUi;
+
+
+    public override void OnNetworkSpawn()
     {
+        if(!IsHost) return;
+        
+        codeUi.SetActive(true);
         string ipv4 = GetEthernetIPv4();
         codeText.SetText(ipv4);
     }
