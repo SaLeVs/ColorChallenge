@@ -17,7 +17,7 @@ AudioMixerController:
   m_UpdateMode: 0
   m_ExposedParameters:
   - guid: dd211257c3b7a3844af6333a2006c7d7
-    name: musicVolum
+    name: musicVolume
   m_AudioMixerGroupViews:
   - guids:
     - 2f82dddf950909141a79b48d268b3a7e

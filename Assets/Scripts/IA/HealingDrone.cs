@@ -1,11 +1,14 @@
+using System;
 using UnityEngine.AI;
 using System.Collections.Generic;
 using Unity.Netcode;
 using UnityEngine;
 using UnityEngine.UI;
+using Random = UnityEngine.Random;
 
 public class HealingDrone : NetworkBehaviour
 {
+    public static event Action<Vector3> OnDroneHealing;
     [SerializeField] private NavMeshAgent agent;
     [SerializeField] private Transform[] points;
     
@@ -146,6 +149,8 @@ public class HealingDrone : NetworkBehaviour
                 if(player.collectableWallet.totalCollectables.Value < coinsPerTick) continue;
                 
                 player.collectableWallet.SpendCoins(coinsPerTick);
+                
+                OnDroneHealing?.Invoke(transform.position);
                 player.playerHealth.RestoreHealth(healthPerTick);
                 
                 HealPower.Value -= 1;

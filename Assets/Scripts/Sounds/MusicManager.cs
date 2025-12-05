@@ -32,6 +32,7 @@ public class MusicManager : MonoBehaviour
     {
         currentTracks = null;
         SceneManager.sceneLoaded += SceneManagerOnSceneLoaded;
+        SceneManagerOnSceneLoaded(SceneManager.GetActiveScene(), LoadSceneMode.Single);
     }
     
     private void SceneManagerOnSceneLoaded(Scene scene, LoadSceneMode sceneMode)

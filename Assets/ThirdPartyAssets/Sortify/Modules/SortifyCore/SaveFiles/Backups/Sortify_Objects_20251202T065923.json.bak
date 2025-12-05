@@ -210,12 +210,6 @@
             "sceneName": "VFX_Lab_Stylized Shoot & Hit"
         },
         {
-            "colors": [],
-            "styles": [],
-            "showComponents": [],
-            "sceneName": "DemoScene"
-        },
-        {
             "colors": [
                 {
                     "objID": "Cutscene_MANAGERS_0",
@@ -250,6 +244,44 @@
         {
             "colors": [
                 {
+                    "objID": "Menu_CANVASES_5",
+                    "colorValue": "BFBF40FF"
+                },
+                {
+                    "objID": "Menu_MANAGERS_0",
+                    "colorValue": "BF4040FF"
+                },
+                {
+                    "objID": "Menu_ENVORIMENT_8",
+                    "colorValue": "40BF40FF"
+                }
+            ],
+            "styles": [
+                {
+                    "objID": "Menu_CANVASES_5",
+                    "styleType": 1
+                },
+                {
+                    "objID": "Menu_MANAGERS_0",
+                    "styleType": 1
+                },
+                {
+                    "objID": "Menu_ENVORIMENT_8",
+                    "styleType": 1
+                }
+            ],
+            "showComponents": [],
+            "sceneName": "Menu"
+        },
+        {
+            "colors": [],
+            "styles": [],
+            "showComponents": [],
+            "sceneName": "DemoScene"
+        },
+        {
+            "colors": [
+                {
                     "objID": "NetBootstrap_CANVASES_3",
                     "colorValue": "BFBF40FF"
                 },
@@ -270,30 +302,6 @@
             ],
             "showComponents": [],
             "sceneName": "NetBootstrap"
-        },
-        {
-            "colors": [
-                {
-                    "objID": "Bootstrap_CANVASES_4",
-                    "colorValue": "BFBF40FF"
-                },
-                {
-                    "objID": "Bootstrap_SYSTEMS_0",
-                    "colorValue": "BF4040FF"
-                }
-            ],
-            "styles": [
-                {
-                    "objID": "Bootstrap_CANVASES_4",
-                    "styleType": 1
-                },
-                {
-                    "objID": "Bootstrap_SYSTEMS_0",
-                    "styleType": 1
-                }
-            ],
-            "showComponents": [],
-            "sceneName": "Bootstrap"
         },
         {
             "colors": [
@@ -338,34 +346,26 @@
         {
             "colors": [
                 {
-                    "objID": "Menu_CANVASES_5",
+                    "objID": "Bootstrap_CANVASES_4",
                     "colorValue": "BFBF40FF"
                 },
                 {
-                    "objID": "Menu_MANAGERS_0",
+                    "objID": "Bootstrap_SYSTEMS_0",
                     "colorValue": "BF4040FF"
-                },
-                {
-                    "objID": "Menu_ENVORIMENT_8",
-                    "colorValue": "40BF40FF"
                 }
             ],
             "styles": [
                 {
-                    "objID": "Menu_CANVASES_5",
+                    "objID": "Bootstrap_CANVASES_4",
                     "styleType": 1
                 },
                 {
-                    "objID": "Menu_MANAGERS_0",
-                    "styleType": 1
-                },
-                {
-                    "objID": "Menu_ENVORIMENT_8",
+                    "objID": "Bootstrap_SYSTEMS_0",
                     "styleType": 1
                 }
             ],
             "showComponents": [],
-            "sceneName": "Menu"
+            "sceneName": "Bootstrap"
         }
     ]
 }

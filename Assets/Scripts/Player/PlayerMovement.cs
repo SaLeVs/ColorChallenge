@@ -10,8 +10,7 @@ public class PlayerMovement : NetworkBehaviour
     [SerializeField] private float airMovementSpeedMultiplier;
     [SerializeField] private float smoothMovementTime;
     [SerializeField] private float groundDrag;
-
-    public static event Action<Vector3> OnMovementSound;
+    
     public Vector3 MovementDirection => _moveDirection;
     public bool CanMove => _canMove;
     private Vector3 _moveDirection;
@@ -65,7 +64,6 @@ public class PlayerMovement : NetworkBehaviour
         if (_playerStateData.groundCheck.IsGrounded.Value)
         {
             _playerContext.rb.AddForce(_moveDirection * (_currentMovementSpeed * 10f), ForceMode.Force); 
-            OnMovementSound?.Invoke(transform.position);
         }
         else
         {

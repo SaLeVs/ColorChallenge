@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: SubmachineProjectile
   m_EditorClassIdentifier: 
   speed: 180
-  damage: 5
+  damage: 4
   knockback: 50
   hitEffectPrefab: {fileID: 686560194651972754, guid: a8129087bf0eb6045a341c938ae28009, type: 3}
   serverProjectilePrefab: {fileID: 3568795310273165169, guid: 8fa7b6e8d9e9f034e94a03299dc22fc1, type: 3}

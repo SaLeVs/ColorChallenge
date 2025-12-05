@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using Sortify;
 using Unity.Netcode;
@@ -5,6 +6,9 @@ using UnityEngine;
 
 public class PistolWeapon : BaseWeapons
 {
+    public static event Action<Vector3> OnPistolSound;
+    public static event Action<Vector3> OnNoAmmoSound;
+    
     [SerializeField] private GameObject muzzleFlash;
     
     [BetterHeader("Settings")]
@@ -82,6 +86,10 @@ public class PistolWeapon : BaseWeapons
         {
             _shootRoutine = StartCoroutine(ShootCoroutine());
         }
+        if (isShooting && _currentBullets <= 0)
+        {
+            OnNoAmmoSound?.Invoke(transform.position);
+        }
     } 
 
     private IEnumerator ShootCoroutine()
@@ -117,6 +125,7 @@ public class PistolWeapon : BaseWeapons
         _aimDirection = aimDirection;
         _currentColorIndex = currentColorIndex;
         SpawnDummyProjectile(aimDirection);
+        OnPistolSound?.Invoke(transform.position);
     }
     
     private void SpawnDummyProjectile(Vector3 aimDirection)

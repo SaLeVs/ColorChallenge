@@ -6,6 +6,7 @@ using UnityEngine.UI;
 
 public class PlayerAimCamera : NetworkBehaviour
 {
+    public static event Action<Vector3> OnPlayerAimSound;
     public static event Action<ulong, Vector3> OnWorldAimOriginChanged;
     
     [SerializeField] private CinemachineVirtualCameraBase cinemachineCamera;
@@ -22,6 +23,7 @@ public class PlayerAimCamera : NetworkBehaviour
     private Ray _aimRay;
     private Vector3 _worldAimOrigin;
     private bool _isAiming;
+    private bool _wasAiming;
     
     private InputReader inputReader;
     public override void OnNetworkSpawn()
@@ -36,7 +38,14 @@ public class PlayerAimCamera : NetworkBehaviour
 
     private void InputReader_OnAimEvent(bool isAiming)
     {
+        if (!_wasAiming && isAiming)
+        {
+            OnPlayerAimSound?.Invoke(transform.position);
+        }
+        
         _isAiming = isAiming;
+        _wasAiming = isAiming;
+        
         cinemachineCamera.gameObject.SetActive(isAiming);
         croshairImage.enabled = isAiming;
     }
@@ -78,7 +87,7 @@ public class PlayerAimCamera : NetworkBehaviour
         float targetY = Quaternion.LookRotation(aimDirection).eulerAngles.y;
         Vector3 currentEuler = orientation.eulerAngles;
         Quaternion targetRotation = Quaternion.Euler(currentEuler.x, targetY, currentEuler.z);
-
+        
         orientation.rotation = Quaternion.Slerp(orientation.rotation, targetRotation, Time.deltaTime * 20f);
     }
     

@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using Unity.Multiplayer.Widgets;
 using Unity.Netcode;
@@ -6,6 +7,8 @@ using UnityEngine.UI;
 
 public class WinController : NetworkBehaviour
 {
+    public static event Action OnWinSound;
+    
     [SerializeField] private Button leaveOnlineButton;
     [SerializeField] private Button leaveLanButton;
     
@@ -16,7 +19,7 @@ public class WinController : NetworkBehaviour
         Cursor.visible = true;
 
         SetButtonsForLeave();
-
+        OnWinSound?.Invoke();
     }
 
     private void SetButtonsForLeave()

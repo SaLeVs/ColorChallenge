@@ -8,44 +8,147 @@ public class SfxManager : MonoBehaviour
 
     private void Start()
     {
-        PlayerMovement.OnMovementSound += PlayerMovement_OnMovementSound;
         PlayerDash.OnDashSound += PlayerDash_OnDashSound;
         PlayerJump.OnPlayerJumpSound += PlayerJump_OnPlayerJumpSound;
+        
+        WinController.OnWinSound += WinControllerOnOnWinSound;
+        
+        AssaultWeapon.OnAssaultSound += AssaultWeapon_OnAssaultSound;
+        SubmachineWeapon.OnSubmachineSound += SubmachineWeapon_OnSubmachineSound;
+        PistolWeapon.OnPistolSound += PistolWeapon_OnPistolSound;
+        
+        PlayerAimCamera.OnPlayerAimSound += PlayerAimCameraOnOnPlayerAimSound;
+        
+        AssaultWeapon.OnNoAmmoSound += PlayerWeapons_NoAmmoSound;
+        PistolWeapon.OnNoAmmoSound += PlayerWeapons_NoAmmoSound;
+        SubmachineWeapon.OnNoAmmoSound += PlayerWeapons_NoAmmoSound;
+        
+        RespawnHandler.OnExplosionSound += RespawnHandler_OnExplosionSound;
+        
+        ItemBox.OnItemBoxCollectedSound += ItemBox_OnItemBoxCollectedSound;
+        CollectableSpawner.OnCollectableSound += CollectableSpawner_OnCollectableSound;
+        
+        HealingDrone.OnDroneHealing += HealingDrone_OnDroneHealing;
+        SpawnHitEffect.OnHitEffectSound += SpawnHitEffect_OnHitEffectSound;
     }
 
-    
-
-
-    private void PlayerMovement_OnMovementSound(Vector3 position)
+    private void SpawnHitEffect_OnHitEffectSound(Vector3 position)
     {
-        PlaySound(audioClipRefsSO.walk, position);
+        PlaySound(audioClipRefsSO.hitDestroySound, position);
+    }
+
+    private void HealingDrone_OnDroneHealing(Vector3 position)
+    {
+        PlaySound(audioClipRefsSO.healSound, position);
+    }
+
+
+    private void PlayerWeapons_NoAmmoSound(Vector3 position)
+    {
+        PlaySound(audioClipRefsSO.noAmmoInGun, position);
     }
     
-    private void PlayerDash_OnDashSound(Vector3 position)
+    private void PlayerDash_OnDashSound()
     {
-        PlaySound(audioClipRefsSO.dash, position);
+        PlaySound(audioClipRefsSO.dash, mainCamera.position);
     }
     
     private void PlayerJump_OnPlayerJumpSound(Vector3 position)
     {
         PlaySound(audioClipRefsSO.jump, position);
     }
+    
+    private void WinControllerOnOnWinSound()
+    {
+        PlaySound(audioClipRefsSO.gameEnd, Vector3.zero);
+    }
+    
+    private void AssaultWeapon_OnAssaultSound(Vector3 position)
+    {
+        PlaySound(audioClipRefsSO.shootRifle, position);
+    }
+    
+    private void SubmachineWeapon_OnSubmachineSound(Vector3 position)
+    {
+        PlaySound(audioClipRefsSO.shootSubmachine, position);
+    }
+    
+    private void PistolWeapon_OnPistolSound(Vector3 position)
+    {
+        PlaySound(audioClipRefsSO.shootPistol, position);
+    }
 
+    
+    private void PlayerAimCameraOnOnPlayerAimSound(Vector3 position)
+    {
+        PlaySound(audioClipRefsSO.aimGun, position);
+    }
+    
+    private void RespawnHandler_OnExplosionSound(Vector3 position)
+    {
+        PlaySound(audioClipRefsSO.explosionSound, position);
+    }
+    
+    private void ItemBox_OnItemBoxCollectedSound(Vector3 position)
+    {
+        PlaySound(audioClipRefsSO.pickupBox, position);
+    }
+    
+    private void CollectableSpawner_OnCollectableSound(Vector3 position)
+    {
+        PlaySound(audioClipRefsSO.pickupItem, position);
+    }
     
     public void PlaySound(AudioClip[] audioClipArray, Vector3 position, float volume = 1f)
     {
         if (audioClipArray == null || audioClipArray.Length == 0) return;
 
-        audioSource.transform.position = position;
-        audioSource.clip = audioClipArray[Random.Range(0, audioClipArray.Length)];
-        audioSource.volume = volume;
-        audioSource.Play();
+        if (position == Vector3.zero)
+            position = mainCamera.position;
+
+        var clip = audioClipArray[Random.Range(0, audioClipArray.Length)];
+
+        GameObject tempGO = new GameObject("TempAudio");
+        tempGO.transform.position = position;
+
+        AudioSource aSource = tempGO.AddComponent<AudioSource>();
+        aSource.clip = clip;
+    
+        aSource.volume = volume;
+        aSource.spatialBlend = 1f;     
+        aSource.rolloffMode = AudioRolloffMode.Linear;
+        aSource.minDistance = 10f;           
+        aSource.maxDistance = 50f;            
+        aSource.playOnAwake = false;
+
+        aSource.Play();
+        Destroy(tempGO, clip.length);
     }
 
     private void OnDestroy()
     {
-        PlayerMovement.OnMovementSound -= PlayerMovement_OnMovementSound;
+        
         PlayerDash.OnDashSound -= PlayerDash_OnDashSound;
         PlayerJump.OnPlayerJumpSound -= PlayerJump_OnPlayerJumpSound;
+        
+        WinController.OnWinSound -= WinControllerOnOnWinSound;
+        
+        AssaultWeapon.OnAssaultSound -= AssaultWeapon_OnAssaultSound;
+        SubmachineWeapon.OnSubmachineSound -= SubmachineWeapon_OnSubmachineSound;
+        PistolWeapon.OnPistolSound -= PistolWeapon_OnPistolSound;
+        
+        PlayerAimCamera.OnPlayerAimSound -= PlayerAimCameraOnOnPlayerAimSound;
+        
+        AssaultWeapon.OnNoAmmoSound -= PlayerWeapons_NoAmmoSound;
+        PistolWeapon.OnNoAmmoSound -= PlayerWeapons_NoAmmoSound;
+        SubmachineWeapon.OnNoAmmoSound -= PlayerWeapons_NoAmmoSound;
+        
+        RespawnHandler.OnExplosionSound -= RespawnHandler_OnExplosionSound;
+        
+        ItemBox.OnItemBoxCollectedSound -= ItemBox_OnItemBoxCollectedSound;
+        CollectableSpawner.OnCollectableSound -= CollectableSpawner_OnCollectableSound;
+        
+        HealingDrone.OnDroneHealing -= HealingDrone_OnDroneHealing;
+        SpawnHitEffect.OnHitEffectSound -= SpawnHitEffect_OnHitEffectSound;
     }
 }

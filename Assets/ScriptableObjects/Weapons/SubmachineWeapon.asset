@@ -16,7 +16,7 @@ MonoBehaviour:
   weaponName: Submachine
   image: {fileID: 21300000, guid: ef28e052eb0cf2b4d83b29a1e058be08, type: 3}
   rarity: 0
-  fireRate: 0.16
-  bullets: 30
+  fireRate: 0.14
+  bullets: 35
   projectileData: {fileID: 11400000, guid: 3100d4a9b4da38c4b93a2bfe8a32a5d8, type: 2}
   prefab: {fileID: 7983630981892726606, guid: 430423a8e918bcd4f8a12743359e37e1, type: 3}
