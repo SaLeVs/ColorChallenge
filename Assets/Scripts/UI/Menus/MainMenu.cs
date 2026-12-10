@@ -54,6 +54,7 @@ public class MainMenu : MonoBehaviour
     {
         mainMenu.SetActive(false);
         creditsMenu.SetActive(true);
+        menuButton.SetActive(true);
     }
     
     public void BackToMainMenu()

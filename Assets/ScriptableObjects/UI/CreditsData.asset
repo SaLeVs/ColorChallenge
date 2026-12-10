@@ -1,0 +1,80 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63d49bb6d9dc91d4390b854339026548, type: 3}
+  m_Name: CreditsData
+  m_EditorClassIdentifier: Assembly-CSharp::CreditsDataSO
+  sections:
+  - title: Art, Models & VFX
+    entries:
+    - name: GUI Pro - Casual Game
+      author: Layer Lab
+      note: 
+    - name: Water Guns Pack
+      author: Polygonal Studios
+      note: 
+    - name: Fantasy Pack
+      author: ithappy
+      note: 
+    - name: Platformer 2 - Obstacles
+      author: ithappy
+      note: 
+    - name: Prototype Map
+      author: 
+      note: 
+    - name: Master Stylized FX
+      author: 
+      note: 
+    - name: Stylized Shoot & Hit VFX
+      author: VFX Klaus
+      note: 
+  - title: Fonts
+    entries:
+    - name: Lilita One
+      author: Juan Montoreano
+      note: SIL Open Font License
+    - name: Liberation Sans
+      author: 
+      note: SIL Open Font License
+  - title: Tools
+    entries:
+    - name: Odin Inspector
+      author: Sirenix
+      note: 
+    - name: Text Animator for Unity
+      author: Febucci
+      note: 
+    - name: vFolders
+      author: kubacho lab
+      note: 
+    - name: Sortify
+      author: 
+      note: 
+  - title: Unity
+    entries:
+    - name: Starter Assets - Third Person
+      author: Unity Technologies
+      note: Unity Companion License
+    - name: Netcode for GameObjects
+      author: Unity Technologies
+      note: 
+    - name: Unity Multiplayer Services
+      author: Unity Technologies
+      note: 
+    - name: Cinemachine
+      author: Unity Technologies
+      note: 
+    - name: Universal Render Pipeline
+      author: Unity Technologies
+      note: 
+    - name: TextMesh Pro
+      author: Unity Technologies
+      note: 
