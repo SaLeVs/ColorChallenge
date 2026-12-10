@@ -38,6 +38,14 @@ public class PistolWeapon : BaseWeapons
         PlayerAimCamera.OnWorldAimOriginChanged += PlayerAimCamera_OnWorldAimOriginChanged;
         inputReader.OnShootEvent += InputReader_OnShootEvent;
         inputReader.OnAimEvent += InputReader_OnAimEvent;
+        
+        // If the weapon is picked up while already aiming, start in the aiming state.
+        _isAiming = false;
+        if (NetworkManager.LocalClient != null && NetworkManager.LocalClient.PlayerObject != null)
+        {
+            PlayerAimCamera aimCamera = NetworkManager.LocalClient.PlayerObject.GetComponentInChildren<PlayerAimCamera>();
+            if (aimCamera != null) _isAiming = aimCamera.IsAiming;
+        }
         ApplyMuzzleColor();
     }
     
@@ -51,7 +59,7 @@ public class PistolWeapon : BaseWeapons
         UpdateAimServerRpc(_aimDirection); 
     }
     
-    [Rpc(SendTo.Server, RequireOwnership = false)]
+    [Rpc(SendTo.Server, RequireOwnership = true)]
     private void UpdateAimServerRpc(Vector3 newAim)
     {
         _aimDirection = newAim;
@@ -59,15 +67,31 @@ public class PistolWeapon : BaseWeapons
     
     private void InputReader_OnShootEvent(bool isShooting)
     {
-        if (_isAiming)
+        // Always send "stop", otherwise releasing aim before the trigger kept the weapon firing until empty.
+        if (!isShooting)
         {
-            RequestShootToServerRpc(isShooting, _aimDirection);
+            RequestShootToServerRpc(false, _aimDirection);
+            return;
         }
+
+        if (!_isAiming) return;
+
+        // No-ammo sound plays on the shooter's machine (it used to play only on the host).
+        if (_currentBullets <= 0)
+        {
+            OnNoAmmoSound?.Invoke(transform.position);
+            return;
+        }
+
+        RequestShootToServerRpc(true, _aimDirection);
     }
-    
+
     private void InputReader_OnAimEvent(bool isAiming)
     {
         _isAiming = isAiming;
+
+        if (!isAiming)
+            RequestShootToServerRpc(false, _aimDirection);
     }
     public override void SetColorIndex(int colorIndex)
     {
@@ -76,7 +100,7 @@ public class PistolWeapon : BaseWeapons
     }
     
     
-    [Rpc(SendTo.Server)]
+    [Rpc(SendTo.Server, RequireOwnership = true)]
     private void RequestShootToServerRpc(bool isShooting, Vector3 aimDirection)
     {
         _serverIsShooting = isShooting;
@@ -86,11 +110,7 @@ public class PistolWeapon : BaseWeapons
         {
             _shootRoutine = StartCoroutine(ShootCoroutine());
         }
-        if (isShooting && _currentBullets <= 0)
-        {
-            OnNoAmmoSound?.Invoke(transform.position);
-        }
-    } 
+    }
 
     private IEnumerator ShootCoroutine()
     {
@@ -161,15 +181,28 @@ public class PistolWeapon : BaseWeapons
     
     public override void Uninitialize()
     {
+        // Stop firing on every machine (including the host for other players' weapons), so a weapon
+        // removed mid-burst does not keep _shootRoutine/_muzzleFlashRoutine stuck as non-null.
+        _serverIsShooting = false;
+        _isAiming = false;
+        
+        if (_shootRoutine != null)
+        {
+            StopCoroutine(_shootRoutine);
+            _shootRoutine = null;
+        }
+        
+        if (_muzzleFlashRoutine != null)
+        {
+            StopCoroutine(_muzzleFlashRoutine);
+            _muzzleFlashRoutine = null;
+        }
+        muzzleFlash.SetActive(false);
+        
         if (!IsOwner) return;
         
         inputReader.OnShootEvent -= InputReader_OnShootEvent;
+        inputReader.OnAimEvent -= InputReader_OnAimEvent;
         PlayerAimCamera.OnWorldAimOriginChanged -= PlayerAimCamera_OnWorldAimOriginChanged;
-        _currentColorIndex = 0;
-
-        if (_shootRoutine == null) return;
-        
-        StopCoroutine(_shootRoutine);
-        _shootRoutine = null;
     }
 }

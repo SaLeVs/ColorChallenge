@@ -56,7 +56,13 @@ public class NetworkServer : IDisposable
         
         if(!playerIdToColorIndex.TryGetValue(userData.userAuthId, out int existingColorIndex))
         {
-            existingColorIndex = playerIdToColorIndex.Count;
+            // Use the lowest free index. Using Count gave two players the same color after someone left
+            // (e.g. 0,1,2 -> player 1 leaves -> Count is 2 -> the next player also got color 2).
+            existingColorIndex = 0;
+            while (playerIdToColorIndex.ContainsValue(existingColorIndex))
+            {
+                existingColorIndex++;
+            }
             playerIdToColorIndex.Add(userData.userAuthId, existingColorIndex);
         }
         

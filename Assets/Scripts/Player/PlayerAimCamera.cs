@@ -60,15 +60,18 @@ public class PlayerAimCamera : NetworkBehaviour
     
     private void CalculateAimRay()
     {
-        _worldAimOrigin = Vector3.zero;
-        
+        // Recompute every frame so the crosshair stays centered if the window is resized.
+        _screenCenterPoint = new Vector2(Screen.width / 2f, Screen.height / 2f);
         _aimRay = Camera.main.ScreenPointToRay(_screenCenterPoint);
-        
-        if (Physics.Raycast(_aimRay, out RaycastHit hit, 1000, aimColliderMask))
-        {
-            _worldAimOrigin = hit.point;
+
+        // Aiming at the sky (nothing hit) used to leave the previous direction, so shots went the wrong way.
+        _worldAimOrigin = Physics.Raycast(_aimRay, out RaycastHit hit, 1000, aimColliderMask)
+            ? hit.point
+            : _aimRay.GetPoint(1000);
+
+        // Weapons only fire while aiming, so only then send the aim to the server (was an RPC every frame).
+        if (_isAiming)
             OnWorldAimOriginChanged?.Invoke(OwnerClientId, _worldAimOrigin);
-        }
     }
     
     private void SetAimDirection(bool isAiming)

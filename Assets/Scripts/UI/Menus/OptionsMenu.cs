@@ -30,8 +30,8 @@ public class OptionsMenu : MonoBehaviour
     private const string _sensibilityKey = "MouseSensibility";
     private const string _aimSensibilityKey = "AimMouseSensibility";
     
-    private const string _musicVolumeKey = "MusicVolume";
-    private const string _soundEffectsVolumeKey = "SoundEffectsVolume";
+    private const string _musicVolumeKey = AudioVolumeSettings.MusicVolumeKey;
+    private const string _soundEffectsVolumeKey = AudioVolumeSettings.SfxVolumeKey;
     
     
     private float _sensibility;
@@ -49,8 +49,8 @@ public class OptionsMenu : MonoBehaviour
         _musicVolume = PlayerPrefs.GetFloat(_musicVolumeKey, 1f);
         _soundEffectsVolume = PlayerPrefs.GetFloat(_soundEffectsVolumeKey, 1f);
         
-        musicMixer.SetFloat("musicVolume", LinearToDecibel(_musicVolume));
-        sfxMixer.SetFloat("sfxVolume", LinearToDecibel(_soundEffectsVolume));
+        AudioVolumeSettings.ApplyMusicVolume(musicMixer, _musicVolume);
+        AudioVolumeSettings.ApplySfxVolume(sfxMixer, _soundEffectsVolume);
         
         sensibilitySlider.value = _sensibility;
         aimSensibilitySlider.value = _aimSensibility;
@@ -87,14 +87,14 @@ public class OptionsMenu : MonoBehaviour
     {
         PlayerPrefs.SetFloat(_musicVolumeKey, volumeValue);
         UpdateVolumeText(musicVolumeValueText, volumeValue);
-        musicMixer.SetFloat("musicVolume", LinearToDecibel(volumeValue));
+        AudioVolumeSettings.ApplyMusicVolume(musicMixer, volumeValue);
     }
     
     public void SoundEffectsSlider_OnValueChanged(float volumeValue)
     {
         PlayerPrefs.SetFloat(_soundEffectsVolumeKey, volumeValue);
         UpdateVolumeText(soundEffectsVolumeValueText, volumeValue);   
-        sfxMixer.SetFloat("sfxVolume", LinearToDecibel(volumeValue));
+        AudioVolumeSettings.ApplySfxVolume(sfxMixer, volumeValue);
     }
 
     private void UpdateSensibilityText(TextMeshProUGUI sensibilityText,float savedSensibility)
@@ -109,12 +109,10 @@ public class OptionsMenu : MonoBehaviour
     }
     
     
-    private float LinearToDecibel(float linear)
+    private void OnDisable()
     {
-        if (linear <= 0.0001f)
-            return -80f;
-
-        return Mathf.Log10(linear) * 20f;
+        // Write settings to disk when the menu closes, so they survive a crash or stopping Play mode.
+        PlayerPrefs.Save();
     }
     
     public void CloseOptionsMenu()

@@ -8,6 +8,10 @@ public class SfxManager : MonoBehaviour
 
     private void Start()
     {
+        // Apply the saved SFX volume when the game starts, not only when the options menu opens.
+        if (audioSource != null && audioSource.outputAudioMixerGroup != null)
+            AudioVolumeSettings.ApplySfxVolume(audioSource.outputAudioMixerGroup.audioMixer, AudioVolumeSettings.GetSfxVolume());
+
         PlayerDash.OnDashSound += PlayerDash_OnDashSound;
         PlayerJump.OnPlayerJumpSound += PlayerJump_OnPlayerJumpSound;
         
@@ -113,6 +117,8 @@ public class SfxManager : MonoBehaviour
 
         AudioSource aSource = tempGO.AddComponent<AudioSource>();
         aSource.clip = clip;
+        // Route through the SFX mixer; without this the SFX volume slider does nothing.
+        aSource.outputAudioMixerGroup = audioSource != null ? audioSource.outputAudioMixerGroup : null;
     
         aSource.volume = volume;
         aSource.spatialBlend = 1f;     

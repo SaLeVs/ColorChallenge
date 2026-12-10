@@ -30,6 +30,10 @@ public class MusicManager : MonoBehaviour
     
     private void Start()
     {
+        // Apply the saved music volume when the game starts (AudioMixer.SetFloat is ignored in Awake).
+        if (musicSource != null && musicSource.outputAudioMixerGroup != null)
+            AudioVolumeSettings.ApplyMusicVolume(musicSource.outputAudioMixerGroup.audioMixer, AudioVolumeSettings.GetMusicVolume());
+
         currentTracks = null;
         SceneManager.sceneLoaded += SceneManagerOnSceneLoaded;
         SceneManagerOnSceneLoaded(SceneManager.GetActiveScene(), LoadSceneMode.Single);
